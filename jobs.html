@@ -182,7 +182,7 @@
   <header class="top">
     <div>
       <h1>공고 비교판</h1>
-      <div class="basis">2026-11-28 18:00 기준 · 후보 9건 · 중소 제외</div>
+      <div class="basis">2026-11-29 08:00 기준 · 후보 9건 · 중소 제외</div>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -227,7 +227,7 @@
 
   <div class="grid" id="kpiGrid">
     <div class="card"><div class="k">추적 공고</div><div class="v c-blue">9<small>건</small></div><div class="s">최우선 3 · 상시 1(ASM) · 패스 1 · 중소 11건 제외</div></div>
-    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">–</div><div class="s">도레이 D-1(제외) · 일지테크는 신입분 ~12/04</div></div>
+    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">–</div><div class="s">도레이 오늘 마감(제외) · 일지테크 신입분 D-5</div></div>
     <div class="card"><div class="k">내 표시</div><div class="v" id="vMine">0<small>/9</small></div><div class="s">관심 · 지원완료 · 패스 저장</div></div>
     <div class="card"><div class="k">요건 리스크</div><div class="v c-orange">6<small>건</small></div><div class="s">직무 불일치 2 · 교대 미기재 2 · 급여 미기재 1 · 신입 트랙 확인 2</div></div>
   </div>
@@ -258,11 +258,11 @@
     <div class="etc-body" id="etcList"></div>
   </details>
 
-  <footer>2026-11-28 18:00 기준 · 후보 9건 · 제외·보류 40건 · 검색 비공개 페이지</footer>
+  <footer>2026-11-29 08:00 기준 · 후보 9건 · 제외·보류 40건 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
-/* ── 공고 데이터 (11/20 비교표 + 11/23 18:00 재확인 · 신규 3건 추가, 아워홈 마감 제외 · 11/28 17:45 재확인 신규 0건) ── */
+/* ── 공고 데이터 (11/20 비교표 + 11/23 18:00 재확인 · 신규 3건 추가, 아워홈 마감 제외 · 11/29 08:00 D-Day 갱신) ── */
 const JOBS = [
   {
     id:"peace", name:"평화홀딩스(주)", kind:"코스피 010770 · 자동차부품 지주(평화그룹) · 본사 84명 · 대구 달성 논공",
@@ -425,18 +425,18 @@ const ETC = [
   {n:"(주)미래메탈테크", s:"생산관리팀 · 대구 달서 성서", d:"~2027-01-24", w:"경력 3년↑ 미달 + 08:00~18:00(주 50시간)·급여 미기재", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55671365"},
   {n:"(주)텍슨", s:"반도체 구미 생산관리 · 경북 구미", d:"~12/19", w:"생산관리 지원은 <b>경력 3~10년</b> 요건(통관·품질은 별도)", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55620491"},
   {n:"(유)엘링크링거코리아", s:"생산팀 Production Controller · 경북 구미", d:"~12/12", w:"<b>계약직 2년</b>(정규직 전환 가능) — 정규직 이직 조건과 불일치", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55276960"},
-  {n:"(주)새해성", s:"자재/생산관리 · 경북 칠곡", d:"~11/27 D-1", w:"4년제 대졸이나 <b>경력 5년↑</b> 요구 — 미달", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55568202"},
-  {n:"(주)금창", s:"생산관리(생산계획·생산성분석) · 경북 영천", d:"~11/27 D-1", w:"<b>경력 3년~13년</b> 요건 — 2년차 미달(인턴 3개월 후 정규직)", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55416430"},
+  {n:"(주)새해성", s:"자재/생산관리 · 경북 칠곡", d:"~11/27 마감", w:"4년제 대졸이나 <b>경력 5년↑</b> 요구 — 미달", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55568202"},
+  {n:"(주)금창", s:"생산관리(생산계획·생산성분석) · 경북 영천", d:"~11/27 마감", w:"<b>경력 3년~13년</b> 요건 — 2년차 미달(인턴 3개월 후 정규직)", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55416430"},
   {n:"(주)성보산업", s:"구매자재팀(관리직/생산직) · 경북 구미", d:"채용시(11/26 신규)", w:"고졸↑ 공고 + 상세요강 이미지가 비어 직무·급여 확인 불가 → 보류", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55640415"},
   {n:"(주)성우", s:"[2026 하반기] 부문별 인재채용 · 구미 5공단", d:"~2027-01-23", w:"모집부문이 금형·금형설계·PM팀 중심(프레스 금형 10년↑ 등) — 생산관리·자재 부문 확인 안 됨", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55666456"},
   {n:"한미에이디엠(주)", s:"[자동차부품] 공장 부서별 · 대구 달성 논공", d:"~12/25", w:"주조팀 관리자(다이캐스팅 2년↑)·공무·생산지원(5년↑) 등 현장·경력 직무 — 오피스 생산관리 아님", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55680418"},
   {n:"(주)화신 대리급", s:"생산관리팀 경력직(대리급) · 대구 달서", d:"~12/23", w:"경력 4~7년·초대졸↑ — 사원급(신입) 공고로 대체(11/25 제외 유지)", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55645756"},
   {n:"동원파이프(주)", s:"생산관리 계약직 · 대구 서구", d:"~11/30", w:"<b>계약직</b> — 정규직 아님(연봉 4,500만 명시는 충족)", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55657328"},
-  {n:"솔디펜스(주)", s:"구미사업장 생산지원팀 · 경북 구미", d:"~11/27 D-1", w:"신입 초봉 <b>3,811만</b> — 하한 미달", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55540851"},
+  {n:"솔디펜스(주)", s:"구미사업장 생산지원팀 · 경북 구미", d:"~11/27 마감", w:"신입 초봉 <b>3,811만</b> — 하한 미달", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55540851"},
   {n:"(주)지아이에스", s:"생산관리본부 구매팀 · 구미 산동", d:"~12/13", w:"신입 초봉 <b>3,400만</b>·고졸↑ — 미달", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55128252"},
   {n:"(주)마이크로인피니티", s:"생산관리·구매 · 수원·대전·칠곡", d:"~12/31", w:"대졸초임 4,200만(하한 충족)이나 근무지가 수원·대전 중심", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55606795"},
   {n:"(주)유림공업", s:"사업기획실 구매(신입) · 대구", d:"—", w:"평균 3,790만·부채비율 485% — 미달", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55640297"},
-  {n:"한화에어로스페이스(주)", s:"하반기 경력 — 생산관리·구매·사업기획 · 창원·아산·서울·분당", d:"~11/29 D-3 (11/25 제외 유지)", w:"경력 5년↑ 요건으로 2년차 미달 소지", u:"https://m.catch.co.kr/NCS/RecruitInfoDetails/581312"},
+  {n:"한화에어로스페이스(주)", s:"하반기 경력 — 생산관리·구매·사업기획 · 창원·아산·서울·분당", d:"~11/29 오늘 마감 (11/25 제외 유지)", w:"경력 5년↑ 요건으로 2년차 미달 소지", u:"https://m.catch.co.kr/NCS/RecruitInfoDetails/581312"},
   {n:"제트에프렘페더샤시(주)", s:"Material Planner(자재관리) · 구미 4공단", d:"채용 시 마감 (11/25 제외 유지)", w:"공고에 <b>휴일근무 가능 명시</b> → 주말 출근 배제 조건 저촉", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55267745"},
   {n:"(주)대주기계", s:"자재관리팀 · 대구 달성", d:"~11/30", w:"자재관리 <b>필수사항에 지게차 운전기능사</b> — 미보유라 서류에서 걸린다(연봉 4,700만 명시는 유효). 11/27 추적에서 제외로 내림", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55628840"},
   {n:"(주)삼화양행 구미2공장", s:"생산관리(명목) · 구미 5공단", d:"~2027-01-17 (11/27 보류)", w:"대졸4년↑·경력무관이지만 모집분야가 <b>품질관리·설비기술 중심</b>(생산관리는 이름만 병기)이고 급여·근무시간 미기재", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55610171"},
