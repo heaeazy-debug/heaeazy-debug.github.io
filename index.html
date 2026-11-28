@@ -779,26 +779,26 @@
 
 <script>
 const CHANNELS = [
-  {name:"리뷰노트", group:"contest", owners:["콩떡"], c13:true, total:340, done:3, wait:337, win:0, today:0, ann:"11/28~12/02", status:"발표 대기", st:"soon", exclude:"9+13", note:"잔여 후보 0 · 발표 구간 11/28~12/02"}
-  {name:"택배의여왕 · 뷰티의여왕", group:"contest", owners:["콩떡","인절미"], c13:true, total:63, done:19, wait:44, win:1, today:0, ann:"11/24~12/03", status:"미선정 18 · 대기 44", st:"", exclude:"1+", note:"발표 18건 전원 미선정 · 잡스 후기 12/10"}
-  {name:"지그재그", group:"contest", owners:["콩떡"], c13:true, total:292, done:69, wait:223, win:0, today:1, ann:"11/23~11/28", status:"대기 223 · 미당첨 69", st:"soon", exclude:"9", note:"오늘 +1(피캄 베어리사이클 토너패드 60매) · 미당첨 69 · 잔여 후보 0"}
+  {name:"리뷰노트", group:"contest", owners:["콩떡"], c13:true, total:340, done:3, wait:337, win:0, today:0, ann:"11/28~12/02", status:"발표 대기", st:"soon", exclude:"9+13", note:"잔여 후보 0 · 발표 구간 11/28~12/02"},
+  {name:"택배의여왕 · 뷰티의여왕", group:"contest", owners:["콩떡","인절미"], c13:true, total:63, done:19, wait:44, win:1, today:0, ann:"11/24~12/03", status:"미선정 18 · 대기 44", st:"", exclude:"1+", note:"발표 18건 전원 미선정 · 잡스 후기 12/10"},
+  {name:"지그재그", group:"contest", owners:["콩떡"], c13:true, total:292, done:69, wait:223, win:0, today:1, ann:"11/23~11/28", status:"대기 223 · 미당첨 69", st:"soon", exclude:"9", note:"오늘 +1(피캄 베어리사이클 토너패드 60매) · 미당첨 69 · 잔여 후보 0"},
   {name:"무신사", group:"contest", owners:["콩떡"], c13:true, total:253, done:66, wait:187, win:1, today:0, ann:"11/30 · 리뷰 12/07", status:"제외 (앱 전용)", st:"", exclude:"다수", note:"제외 확정(앱 전용) — 누적 253·당첨 1 이력만, 디베이저 2ml 후기만 관리"},
-  {name:"링블", group:"contest", owners:["콩떡"], c13:true, total:76, done:12, wait:64, win:0, today:0, ann:"사이트 공지", status:"대기 64 · 미선정 12", st:"", exclude:"5+", note:"대기 64 · 미선정 12 · 09:00 출석"}
-  {name:"레뷰 (HENO)", group:"contest", owners:["콩떡"], c13:true, total:75, done:13, wait:62, win:0, today:0, ann:"11/27~12/01", status:"대기 62 · 미선정 13", st:"soon", exclude:"20+", note:"신청 63·선정 0 유지 · 13건 오늘 재판정"}
-  {name:"티블", group:"contest", owners:["콩떡"], c13:true, total:18, done:0, wait:18, win:0, today:0, ann:"11/30~", status:"대기 18", st:"", exclude:"다수", note:"배송형 57건 대조 완료 · 적격 0 소진"}
+  {name:"링블", group:"contest", owners:["콩떡"], c13:true, total:76, done:12, wait:64, win:0, today:0, ann:"사이트 공지", status:"대기 64 · 미선정 12", st:"", exclude:"5+", note:"대기 64 · 미선정 12 · 09:00 출석"},
+  {name:"레뷰 (HENO)", group:"contest", owners:["콩떡"], c13:true, total:75, done:13, wait:62, win:0, today:0, ann:"11/27~12/01", status:"대기 62 · 미선정 13", st:"soon", exclude:"20+", note:"신청 63·선정 0 유지 · 13건 오늘 재판정"},
+  {name:"티블", group:"contest", owners:["콩떡"], c13:true, total:18, done:0, wait:18, win:0, today:0, ann:"11/30~", status:"대기 18", st:"", exclude:"다수", note:"배송형 57건 대조 완료 · 적격 0 소진"},
   {name:"체험뷰", group:"contest", owners:["콩떡"], c13:true, total:24, done:11, wait:13, win:1, today:0, ann:"리뷰 12/04", status:"당첨 1 · 미선정 11", st:"win", exclude:"11+", note:"당첨 1(도서) · 미선정 11 · 리뷰 마감 12/04"},
-  {name:"클립뷰", group:"contest", owners:["콩떡"], c13:true, total:45, done:0, wait:45, win:0, today:0, ann:"12/31 (상시)", status:"상시모집", st:"always", exclude:"다수", note:"사이트 신청 46 · 상시모집"}
+  {name:"클립뷰", group:"contest", owners:["콩떡"], c13:true, total:45, done:0, wait:45, win:0, today:0, ann:"12/31 (상시)", status:"상시모집", st:"always", exclude:"다수", note:"사이트 신청 46 · 상시모집"},
   {name:"네이버+ 무료체험", group:"contest", owners:["콩떡","인절미"], c13:true, total:20, done:4, wait:8, win:0, today:0, ann:"11/26~12/02", status:"진행 8 · 미당첨 4", st:"soon", exclude:"다수", note:"진행 8 · 미당첨 4 · 서비스 종료로 신규 없음"},
-  {name:"서울오빠", group:"contest", owners:["콩떡"], c13:true, total:25, done:0, wait:25, win:0, today:0, ann:"캠페인별", status:"대기", st:"", exclude:"—", note:"대기 25 · 출석 250P · 09:00 예정"}
-  {name:"강남맛집", group:"contest", owners:["콩떡"], c13:true, total:17, done:0, wait:17, win:0, today:0, ann:"11/30~", status:"대기 17", st:"", exclude:"—", note:"고가 경품 22% 부담 결정 대기"}
-  {name:"리뷰플레이스", group:"contest", owners:["콩떡"], c13:true, total:100, done:0, wait:100, win:0, today:0, ann:"캠페인별", status:"대기 100", st:"", exclude:"14", note:"약관 결정 대기"}
+  {name:"서울오빠", group:"contest", owners:["콩떡"], c13:true, total:25, done:0, wait:25, win:0, today:0, ann:"캠페인별", status:"대기", st:"", exclude:"—", note:"대기 25 · 출석 250P · 09:00 예정"},
+  {name:"강남맛집", group:"contest", owners:["콩떡"], c13:true, total:17, done:0, wait:17, win:0, today:0, ann:"11/30~", status:"대기 17", st:"", exclude:"—", note:"고가 경품 22% 부담 결정 대기"},
+  {name:"리뷰플레이스", group:"contest", owners:["콩떡"], c13:true, total:100, done:0, wait:100, win:0, today:0, ann:"캠페인별", status:"대기 100", st:"", exclude:"14", note:"약관 결정 대기"},
   {name:"11번가", group:"contest", owners:["콩떡"], c13:true, total:27, done:10, wait:17, win:0, today:0, ann:"캠페인별", status:"미당첨 10 · 대기 17", st:"fail", exclude:"—", note:"미당첨 10 · 대기 17"},
-  {name:"스타일씨", group:"contest", owners:["콩떡"], c13:true, total:50, done:4, wait:46, win:0, today:0, ann:"캠페인별", status:"신청중 44 · 미선정 4", st:"", exclude:"42", note:"사이트 신청중 44 · 잔여 후보 0 · 크린토 앰플 신청 확정"}
+  {name:"스타일씨", group:"contest", owners:["콩떡"], c13:true, total:50, done:4, wait:46, win:0, today:0, ann:"캠페인별", status:"신청중 44 · 미선정 4", st:"", exclude:"42", note:"사이트 신청중 44 · 잔여 후보 0 · 크린토 앰플 신청 확정"},
   {name:"SSG 테스터존", group:"contest", owners:["콩떡"], c13:true, total:11, done:8, wait:3, win:0, today:0, ann:"12/01", status:"미당첨 8 · 대기 3", st:"fail", exclude:"—", note:"셀다움 앰플 미당첨 확정 · 대기 3"},
-  {name:"아싸뷰", group:"contest", owners:["콩떡"], c13:true, total:41, done:0, wait:41, win:0, today:0, ann:"캠페인별", status:"대기 41", st:"", exclude:"14", note:"사이트 선정대기 39 · 루송탐폰 11/28 마감"}
-  {name:"클라우드리뷰", group:"contest", owners:["콩떡"], c13:false, total:243, done:0, wait:243, win:0, today:0, ann:"캠페인별", status:"신청중 212 · 잔여 0", st:"always", exclude:"안경 1", note:"사이트 신청중 212 · 잔여 후보 0 · 구매평 병행분은 선정 시 확인"}
+  {name:"아싸뷰", group:"contest", owners:["콩떡"], c13:true, total:41, done:0, wait:41, win:0, today:0, ann:"캠페인별", status:"대기 41", st:"", exclude:"14", note:"사이트 선정대기 39 · 루송탐폰 11/28 마감"},
+  {name:"클라우드리뷰", group:"contest", owners:["콩떡"], c13:false, total:243, done:0, wait:243, win:0, today:0, ann:"캠페인별", status:"신청중 212 · 잔여 0", st:"always", exclude:"안경 1", note:"사이트 신청중 212 · 잔여 후보 0 · 구매평 병행분은 선정 시 확인"},
   {name:"카카오 선물하기", group:"contest", owners:["인절미"], c13:false, total:483, done:null, wait:null, win:1, today:0, ann:"11/27~12/01", status:"당첨 1", st:"win", exclude:"107", note:"APPLIED 483 · 당첨 1(오르골)"},
-  {name:"포포몬", group:"contest", owners:["인절미","콩떡"], c13:false, total:16, done:0, wait:16, win:0, today:0, ann:"—", status:"지원 16 · 선정 0", st:"", exclude:"—", note:"사이트 지원 28 · 미확인 13 확인 · 350981 회신 4일째 없음"}
+  {name:"포포몬", group:"contest", owners:["인절미","콩떡"], c13:false, total:16, done:0, wait:16, win:0, today:0, ann:"—", status:"지원 16 · 선정 0", st:"", exclude:"—", note:"사이트 지원 28 · 미확인 13 확인 · 350981 회신 4일째 없음"},
   {name:"놀러와체험단", group:"contest", owners:["인절미"], c13:false, total:7, done:0, wait:7, win:0, today:0, ann:"—", status:"대기", st:"", exclude:"—", note:"신청 7 · 선정 0"},
   {name:"웹 경품 (설문·퀴즈)", group:"web", owners:["찰떡","인절미","콩떡"], c13:false, total:32, done:0, wait:32, win:0, today:0, ann:"11/24~12/11", status:"대기", st:"", exclude:"—", note:"11/17~11/23 32건 · 전부 대기"},
   {name:"웹 경품 (공공기관·설문)", group:"web", owners:["콩떡"], c13:false, total:48, done:1, wait:47, win:1, today:0, ann:"11/25·11/27·12/4·미정", status:"당첨 1 · 대기 47", st:"soon", exclude:"14", note:"당첨 1(투썸 1만원권) · 구글폼 20건+ 계정 연결 대기"},
