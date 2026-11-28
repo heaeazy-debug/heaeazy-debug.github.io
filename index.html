@@ -442,7 +442,7 @@
   <header class="top">
     <div>
       <h1>부수익 현황</h1>
-      <div class="basis">2026-11-29 (일) 08:00 기준 · 07:15 회차 진행 중</div>
+      <div class="basis">2026-11-29 (일) 08:00 기준 · 07:15 회차 +40 완료</div>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -524,7 +524,7 @@
     </div>
     <div class="rk-list" id="rList"></div>
     <div class="rk-zero"><b>제외</b><span>무신사 138건(앱 전용 · 이력만 보존) · 네이버+ 무료체험 서비스 종료(기존 8건 확인만)</span></div>
-    <div class="rk-zero"><b>진행·확인 대기</b><span>07:15 회차 1·2·3조 진행 중(4조 이어서) · 포포몬 상세페이지 JS 404 · 레뷰 데이터 서비스 다운</span></div>
+    <div class="rk-zero"><b>진행·확인 대기</b><span>07:15 회차 +40 완료 · 리뷰노트 적격 21건은 17:15 인계 · 리뷰플레이스 164건 추가분 추후 · 레뷰 데이터 장애</span></div>
     <div class="rk-zero"><b>잔여 0</b><span>스타일씨 13건 신청·12건 제외 — 잔여 후보 0</span></div>
     <div class="rk-zero"><b>통과 건 소진 (0건)</b><span id="rZero"></span></div>
   </section>
@@ -534,8 +534,8 @@
   <section class="grid" aria-label="전체 합산 요약">
     <div class="card result">
       <div class="k">총 제출</div>
-      <div class="v c-green" id="vTotal">2,306</div>
-      <div class="s">11/29 <b id="sToday">+1</b> · 체험단 <b id="sContest">2,226</b> · 웹 경품 <b id="sWeb">80</b></div>
+      <div class="v c-green" id="vTotal">2,345</div>
+      <div class="s">11/29 <b id="sToday">+40</b> · 체험단 <b id="sContest">2,265</b> · 웹 경품 <b id="sWeb">80</b></div>
     </div>
     <div class="card result">
       <div class="k">발표 완료</div>
@@ -554,13 +554,13 @@
     </div>
     <div class="card wide">
       <div class="k">발표 대기</div>
-      <div class="v" id="vWait">1,250<small>+</small></div>
-      <div class="s">관측 18개 채널 <b id="sWait13">1,250</b> · 7일 내 임박 <b id="sSoon">677</b></div>
+      <div class="v" id="vWait">1,269<small>+</small></div>
+      <div class="s">관측 18개 채널 <b id="sWait13">1,269</b> · 7일 내 임박 <b id="sSoon">690</b></div>
     </div>
     <div class="card wide">
       <div class="k">대표 할 일</div>
       <div class="v c-purple" id="vTodo">5</div>
-      <div class="s">07:15 회차 진행 · 카카오 3건 태그 · 포포몬 4일째 · 레뷰 13 재판정 · 무신사 <b>12/07</b></div>
+      <div class="s">07:15 회차 <b>+40</b> · 카카오 3건 태그 · 레뷰 재판정 · 리뷰노트 21건 17:15 · 무신사 <b>12/07</b></div>
     </div>
   </section>
 
@@ -593,8 +593,8 @@
       <div class="todo-item">
         <div class="todo-num">!</div>
         <div>
-          <div class="todo-t">07:15 회차 진행 중 — 1·2·3조, 이어서 4조</div>
-          <div class="todo-d">크린토 앰플 최우선 · 포포몬 미확인 13 · 레뷰 13 재판정.</div>
+          <div class="todo-t">07:15 회차 +40 완료 — 리뷰노트 잔여 21건 17:15 인계</div>
+          <div class="todo-d">리뷰플레이스 164건 추가분 · 레뷰 13건 재판정(데이터 장애).</div>
         </div>
       </div>
       <div class="todo-item">
@@ -621,8 +621,8 @@
       <div class="todo-item">
         <div class="todo-num">4</div>
         <div>
-          <div class="todo-t">스타일씨 크린토 앰플 — 신청 확정</div>
-          <div class="todo-d">07:15 회차에서 처리 중 · 잔여 후보 0.</div>
+          <div class="todo-t">스타일씨 크린토 앰플 — 신청 완료</div>
+          <div class="todo-d">휴오르 아로마오일까지 2건 · 잔여 후보 0.</div>
         </div>
       </div>
     </div>
@@ -774,31 +774,31 @@
     </div>
   </div><!-- /viewStock -->
 
-  <footer>2026-11-29 08:00 기준 · 총 <b>2,306건</b>(오늘 +1) · 당첨 5건 · 다음 갱신 11/29 18:00 · 검색 비공개 페이지</footer>
+  <footer>2026-11-29 08:00 기준 · 총 <b>2,345건</b>(오늘 +40) · 당첨 5건 · 다음 갱신 11/29 18:00 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
 const CHANNELS = [
-  {name:"리뷰노트", group:"contest", owners:["콩떡"], c13:true, total:340, done:3, wait:337, win:0, today:0, ann:"11/28~12/02", status:"발표 대기", st:"soon", exclude:"9+13", note:"잔여 후보 0 · 발표 구간 11/28~12/02"},
+  {name:"리뷰노트", group:"contest", owners:["콩떡"], c13:true, total:353, done:3, wait:350, win:0, today:13, ann:"11/28~12/02", status:"발표 대기", st:"soon", exclude:"9+13", note:"오늘 +13 · 적격 잔여 21건은 17:15 인계 · 발표 구간 11/28~12/02"},
   {name:"택배의여왕 · 뷰티의여왕", group:"contest", owners:["콩떡","인절미"], c13:true, total:63, done:19, wait:44, win:1, today:0, ann:"11/24~12/03", status:"미선정 18 · 대기 44", st:"", exclude:"1+", note:"발표 18건 전원 미선정 · 잡스 후기 12/10"},
-  {name:"지그재그", group:"contest", owners:["콩떡"], c13:true, total:292, done:69, wait:223, win:0, today:1, ann:"11/23~11/28", status:"대기 223 · 미당첨 69", st:"soon", exclude:"9", note:"오늘 +1(피캄 베어리사이클 토너패드 60매) · 미당첨 69 · 잔여 후보 0"},
+  {name:"지그재그", group:"contest", owners:["콩떡"], c13:true, total:292, done:69, wait:223, win:0, today:1, ann:"11/23~11/28", status:"대기 223 · 미당첨 69", st:"soon", exclude:"9", note:"오늘 +1(피캄 베어리사이클 토너패드 60매) · 잔여 후보 0"},
   {name:"무신사", group:"contest", owners:["콩떡"], c13:true, total:253, done:66, wait:187, win:1, today:0, ann:"11/30 · 리뷰 12/07", status:"제외 (앱 전용)", st:"", exclude:"다수", note:"제외 확정(앱 전용) — 누적 253·당첨 1 이력만, 디베이저 2ml 후기만 관리"},
-  {name:"링블", group:"contest", owners:["콩떡"], c13:true, total:76, done:12, wait:64, win:0, today:0, ann:"사이트 공지", status:"대기 64 · 미선정 12", st:"", exclude:"5+", note:"대기 64 · 미선정 12 · 09:00 출석"},
-  {name:"레뷰 (HENO)", group:"contest", owners:["콩떡"], c13:true, total:75, done:13, wait:62, win:0, today:0, ann:"11/27~12/01", status:"대기 62 · 미선정 13", st:"soon", exclude:"20+", note:"신청 63·선정 0 유지 · 13건 오늘 재판정"},
+  {name:"링블", group:"contest", owners:["콩떡"], c13:true, total:78, done:12, wait:66, win:0, today:2, ann:"사이트 공지", status:"대기 66 · 미선정 12", st:"", exclude:"5+", note:"오늘 +2 · 09:00 출석"},
+  {name:"레뷰 (HENO)", group:"contest", owners:["콩떡"], c13:true, total:75, done:13, wait:62, win:0, today:0, ann:"11/27~12/01", status:"대기 62 · 미선정 13", st:"soon", exclude:"20+", note:"데이터 서비스 장애(07:20~08:10) · 13건 재판정 대기"},
   {name:"티블", group:"contest", owners:["콩떡"], c13:true, total:18, done:0, wait:18, win:0, today:0, ann:"11/30~", status:"대기 18", st:"", exclude:"다수", note:"배송형 57건 대조 완료 · 적격 0 소진"},
   {name:"체험뷰", group:"contest", owners:["콩떡"], c13:true, total:24, done:11, wait:13, win:1, today:0, ann:"리뷰 12/04", status:"당첨 1 · 미선정 11", st:"win", exclude:"11+", note:"당첨 1(도서) · 미선정 11 · 리뷰 마감 12/04"},
   {name:"클립뷰", group:"contest", owners:["콩떡"], c13:true, total:45, done:0, wait:45, win:0, today:0, ann:"12/31 (상시)", status:"상시모집", st:"always", exclude:"다수", note:"사이트 신청 46 · 상시모집"},
   {name:"네이버+ 무료체험", group:"contest", owners:["콩떡","인절미"], c13:true, total:20, done:4, wait:8, win:0, today:0, ann:"11/26~12/02", status:"진행 8 · 미당첨 4", st:"soon", exclude:"다수", note:"진행 8 · 미당첨 4 · 서비스 종료로 신규 없음"},
-  {name:"서울오빠", group:"contest", owners:["콩떡"], c13:true, total:25, done:0, wait:25, win:0, today:0, ann:"캠페인별", status:"대기", st:"", exclude:"—", note:"대기 25 · 출석 250P · 09:00 예정"},
+  {name:"서울오빠", group:"contest", owners:["콩떡"], c13:true, total:26, done:0, wait:26, win:0, today:1, ann:"캠페인별", status:"대기 26", st:"", exclude:"—", note:"오늘 +1 · 출석 250P · 배송비 3,000원 2건 보류"},
   {name:"강남맛집", group:"contest", owners:["콩떡"], c13:true, total:17, done:0, wait:17, win:0, today:0, ann:"11/30~", status:"대기 17", st:"", exclude:"—", note:"고가 경품 22% 부담 결정 대기"},
-  {name:"리뷰플레이스", group:"contest", owners:["콩떡"], c13:true, total:100, done:0, wait:100, win:0, today:0, ann:"캠페인별", status:"대기 100", st:"", exclude:"14", note:"약관 결정 대기"},
-  {name:"11번가", group:"contest", owners:["콩떡"], c13:true, total:27, done:10, wait:17, win:0, today:0, ann:"캠페인별", status:"미당첨 10 · 대기 17", st:"fail", exclude:"—", note:"미당첨 10 · 대기 17"},
-  {name:"스타일씨", group:"contest", owners:["콩떡"], c13:true, total:50, done:4, wait:46, win:0, today:0, ann:"캠페인별", status:"신청중 44 · 미선정 4", st:"", exclude:"42", note:"사이트 신청중 44 · 잔여 후보 0 · 크린토 앰플 신청 확정"},
+  {name:"리뷰플레이스", group:"contest", owners:["콩떡"], c13:true, total:100, done:0, wait:100, win:0, today:0, ann:"캠페인별", status:"대기 100", st:"", exclude:"14", note:"164건 신규 확보 · 마감 임박순 신청 중(추가분 추후)"},
+  {name:"11번가", group:"contest", owners:["콩떡"], c13:true, total:27, done:10, wait:17, win:0, today:0, ann:"캠페인별", status:"미당첨 10 · 대기 17", st:"fail", exclude:"—", note:"미당첨 10 · 대기 17 확정"},
+  {name:"스타일씨", group:"contest", owners:["콩떡"], c13:true, total:52, done:4, wait:48, win:0, today:2, ann:"캠페인별", status:"신청중 46 · 미선정 4", st:"", exclude:"42", note:"오늘 +2(크린토 앰플 완료·휴오르 아로마오일) · 잔여 후보 0"},
   {name:"SSG 테스터존", group:"contest", owners:["콩떡"], c13:true, total:11, done:8, wait:3, win:0, today:0, ann:"12/01", status:"미당첨 8 · 대기 3", st:"fail", exclude:"—", note:"셀다움 앰플 미당첨 확정 · 대기 3"},
-  {name:"아싸뷰", group:"contest", owners:["콩떡"], c13:true, total:41, done:0, wait:41, win:0, today:0, ann:"캠페인별", status:"대기 41", st:"", exclude:"14", note:"사이트 선정대기 39 · 루송탐폰 11/28 마감"},
+  {name:"아싸뷰", group:"contest", owners:["콩떡"], c13:true, total:42, done:0, wait:42, win:0, today:1, ann:"캠페인별", status:"대기 42", st:"", exclude:"14", note:"오늘 +1 · 루송탐폰 1740800439 미신청(11/29 00:00 마감 경과)"},
   {name:"클라우드리뷰", group:"contest", owners:["콩떡"], c13:false, total:243, done:0, wait:243, win:0, today:0, ann:"캠페인별", status:"신청중 212 · 잔여 0", st:"always", exclude:"안경 1", note:"사이트 신청중 212 · 잔여 후보 0 · 구매평 병행분은 선정 시 확인"},
   {name:"카카오 선물하기", group:"contest", owners:["인절미"], c13:false, total:483, done:null, wait:null, win:1, today:0, ann:"11/27~12/01", status:"당첨 1", st:"win", exclude:"107", note:"APPLIED 483 · 당첨 1(오르골)"},
-  {name:"포포몬", group:"contest", owners:["인절미","콩떡"], c13:false, total:16, done:0, wait:16, win:0, today:0, ann:"—", status:"지원 16 · 선정 0", st:"", exclude:"—", note:"사이트 지원 28 · 미확인 13 확인 · 350981 회신 4일째 없음"},
+  {name:"포포몬", group:"contest", owners:["인절미","콩떡"], c13:false, total:36, done:0, wait:36, win:0, today:20, ann:"—", status:"지원 36 · 선정 0", st:"", exclude:"—", note:"오늘 +20(VELTA 아반떼 CN7 방향제 등) · 350981 회신 4일째 없음"},
   {name:"놀러와체험단", group:"contest", owners:["인절미"], c13:false, total:7, done:0, wait:7, win:0, today:0, ann:"—", status:"대기", st:"", exclude:"—", note:"신청 7 · 선정 0"},
   {name:"웹 경품 (설문·퀴즈)", group:"web", owners:["찰떡","인절미","콩떡"], c13:false, total:32, done:0, wait:32, win:0, today:0, ann:"11/24~12/11", status:"대기", st:"", exclude:"—", note:"11/17~11/23 32건 · 전부 대기"},
   {name:"웹 경품 (공공기관·설문)", group:"web", owners:["콩떡"], c13:false, total:48, done:1, wait:47, win:1, today:0, ann:"11/25·11/27·12/4·미정", status:"당첨 1 · 대기 47", st:"soon", exclude:"14", note:"당첨 1(투썸 1만원권) · 구글폼 20건+ 계정 연결 대기"},
@@ -823,7 +823,7 @@ function fmt(n){ return typeof n === "number" ? n.toLocaleString("ko-KR") : n; }
 /* 상단 전체 합산 — 카드 데이터에서 계산해 화면·카드·설명이 어긋나지 않게 */
 const c13 = CHANNELS.filter(c => c.c13);
 const sum = (arr, key) => arr.reduce((a, c) => a + (typeof c[key] === "number" ? c[key] : 0), 0);
-const TODAY_SUBMITTED = 1;    // 11/29분: 지그재그 +1(피캄 베어리사이클 토너패드 60매) — 07:15 중간 집계
+const TODAY_SUBMITTED = 40;   // 11/29 07:15 회차 확정: 리뷰노트 13·포포몬 20·스타일씨 2·링블 2·지그재그 1·서울오빠 1·아싸뷰 1
 const KAKAO_CONFIRMED = 1;     // 카카오는 오르골 당첨 1건만 발표 확인, 나머지 미집계
 
 const c13Total = sum(c13, "total");
