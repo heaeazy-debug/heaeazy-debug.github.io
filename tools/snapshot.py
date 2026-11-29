@@ -477,7 +477,7 @@ def main():
         elif ost.get("headline") and not nst.get("headline"):
             nst["headline"] = ost["headline"]
         for k in ("paid", "paidLabel", "remainTask"):
-            if old.get("meals", {}).get(k):
+            if old.get("meals", {}).get(k) and not snap["meals"].get(k):
                 snap["meals"][k] = old["meals"][k]
     with open(path, "w", encoding="utf-8") as f:
         json.dump(snap, f, ensure_ascii=False, indent=1)
