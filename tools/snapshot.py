@@ -366,6 +366,7 @@ def parse_stocks(html):
 
 def parse_meals(html):
     clean = strip_scripts(html)
+    wk_old = js_var(html, "WEEK_OLD") or []
     wk_prev = js_var(html, "WEEK_PREV") or []
     wk_cur = js_var(html, "WEEK_CUR") or []
     shop = js_var(html, "SHOP") or []
@@ -376,6 +377,7 @@ def parse_meals(html):
     remain = re.search(r'<div class="rm-t">(.*?)</div>\s*<div class="rm-d">(.*?)</div>', clean, re.S)
     return {
         "basis": text(basis.group(1)) if basis else "",
+        "weekOld": wk_old,
         "weekPrev": wk_prev,
         "weekCur": wk_cur,
         "shop": shop,
