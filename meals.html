@@ -356,7 +356,7 @@
   <header class="top">
     <div>
       <h1>주간 식단·장보기</h1>
-      <div class="basis">2026-11-29 19:30 기준 · 이번 주 11/23~29 · 다음 주 11/30~12/06</div>
+      <div class="basis">2026-11-29 19:30 기준 · 48주차(11/23~11/29) · 49주차(11/30~12/06)</div>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -570,7 +570,7 @@
   <!-- ── 탭 4: 통합 분석 ───────────────────────────────── -->
   <section id="panel-an" role="tabpanel" aria-labelledby="tab-an" class="hidden">
     <div class="an">
-      <h3>지난주(11/16~22) <span class="lb">통합 분석</span></h3>
+      <h3>47주차(11/16~11/22) <span class="lb">통합 분석</span></h3>
       <ul>
         <li>수·금 저녁은 <span class="good">균형 양호</span> — 단백질 + 채소 안정적.</li>
         <li>화·목 <span class="care">점심 주의</span> — 정제탄수·당류·나트륨 몰림.</li>
@@ -579,7 +579,7 @@
       <div class="an-foot">기준: 11/16 회사 식단표 + 집 식단(기기 캘린더).</div>
     </div>
     <div class="an">
-      <h3>이번 주(11/23~29) <span class="lb">건강 우선</span></h3>
+      <h3>48주차(11/23~11/29) <span class="lb">건강 우선</span></h3>
       <ul>
         <li><b>저지방 고단백 + 채소</b> 중심 — 훈제오리·양념육 제외.</li>
         <li>점심은 <b>채소 먼저</b>·밥 반 공기, 저녁은 <b>탄수 최소화</b>. 조리는 굽기·찜·샤브, 양념·소스 최소.</li>
@@ -588,7 +588,7 @@
       <div class="an-foot">매주 월요일 11:20 회사 식단표 캡처로 갱신됨.</div>
     </div>
     <div class="an">
-      <h3>다음 주(11/30~12/06) <span class="lb">냉털 7일</span></h3>
+      <h3>49주차(11/30~12/06) <span class="lb">냉털 확정</span></h3>
       <ul>
         <li><span class="care">우삼겹(D+10)</span>은 12/02 마라전골에서 소진 · 고등어·추어탕은 12/01에 먼저.</li>
         <li>단백질은 참치·우삼겹·골뱅이·고등어·추어탕·계란으로 매일 — 저녁 탄수는 소면 1일만.</li>
@@ -774,14 +774,28 @@ function weekRange(arr){
   if(!arr.length) return "";
   return arr[0].dn + "~" + arr[arr.length - 1].dn;
 }
+/* 월요일 시작 ISO 주차 — 날짜 칸 대신 "N주차(MM/DD~MM/DD)"로 표기 */
+function isoWeek(key){
+  const d = new Date(key + "T00:00:00Z");
+  const dow = (d.getUTCDay() + 6) % 7;
+  d.setUTCDate(d.getUTCDate() - dow + 3);
+  const first = new Date(Date.UTC(d.getUTCFullYear(), 0, 4));
+  const fdow = (first.getUTCDay() + 6) % 7;
+  first.setUTCDate(first.getUTCDate() - fdow + 3);
+  return 1 + Math.round((d - first) / (7 * 86400000));
+}
+function weekLabel(arr){
+  if(!arr.length) return "";
+  return weekName(arr) + " " + isoWeek(arr[0].key) + "주차(" + weekRange(arr) + ")";
+}
 function renderCal(){
   if(calMode === "month"){ renderMonth(); return; }
   calEl.className = "cal";
   calEl.setAttribute("aria-label", "2주 식단 달력");
   const head = DOW.map(d => `<div class="wd${d === "토" || d === "일" ? " we" : ""}">${d}</div>`).join("");
   calEl.innerHTML = head
-    + `<div class="wlab">${weekName(WEEK_PREV)} ${weekRange(WEEK_PREV)}</div>` + WEEK_PREV.map(cellHTML).join("")
-    + `<div class="wlab cur">${weekName(WEEK_CUR)} ${weekRange(WEEK_CUR)}</div>` + WEEK_CUR.map(cellHTML).join("");
+    + `<div class="wlab">${weekLabel(WEEK_PREV)}</div>` + WEEK_PREV.map(cellHTML).join("")
+    + `<div class="wlab cur">${weekLabel(WEEK_CUR)}</div>` + WEEK_CUR.map(cellHTML).join("");
 }
 
 /* 월간 보기 — 기록이 있는 날만 누르고, 기록 없는 주는 한 줄로 접어 모바일에서 짧게 */
@@ -857,7 +871,7 @@ function renderDetail(){
   const isWeek = WEEK_CUR.some(x => x.key === d.key);
   const weekTag = (() => {
     const arr = isWeek ? WEEK_CUR : (WEEK_PREV.some(x => x.key === d.key) ? WEEK_PREV : null);
-    return arr ? weekName(arr) : "";
+    return arr ? isoWeek(arr[0].key) + "주차" : "";
   })();
   const chips = []
     .concat((d.tags || []).map(t => `<span class="chip">${t}</span>`))
@@ -1055,7 +1069,7 @@ function archPaint(date, d){
   if(pageFooter) pageFooter.innerHTML = `${date} (${d.dw || ""}) 기록 그대로 · 기기 캘린더 실측 · 개인정보 표기 0건`;
   ARCH_BOX.innerHTML = `
     <div class="arch-date">🕘 그날 기준 · ${m.basis || date}</div>
-    <div class="arch-sum"><b>${(m.weekCur && m.weekCur.length ? weekRange(m.weekCur) + " · 확정 " + m.weekCur.filter(x => !x.off).length + "끼" : "")}${m.paid ? " · " + (m.paidLabel || "결제 완료") + " " + m.paid : ""}${m.remainTask ? " · " + m.remainTask.t : ""}</b>
+    <div class="arch-sum"><b>${(m.weekCur && m.weekCur.length ? isoWeek(m.weekCur[0].key) + "주차(" + weekRange(m.weekCur) + ")" + " · 확정 " + m.weekCur.filter(x => !x.off).length + "끼" : "")}${m.paid ? " · " + (m.paidLabel || "결제 완료") + " " + m.paid : ""}${m.remainTask ? " · " + m.remainTask.t : ""}</b>
       ${d.summary ? `<br><span style="color:var(--sub)">${d.summary}</span>` : ""}</div>`;
   ARCH_FOOT.innerHTML = (m.notes || []).map(n => `<div class="info"><b>${n.title || "메모"}</b><ul>${n.items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
   archToggle(true);
