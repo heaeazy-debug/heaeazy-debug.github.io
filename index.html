@@ -523,7 +523,7 @@
     </div>
     <div class="rk-list" id="rList"></div>
     <div class="rk-zero"><b>제외</b><span>무신사 138건(앱 전용 · 이력만 보존) · 네이버+ 무료체험 서비스 종료(기존 8건 확인만)</span></div>
-    <div class="rk-zero"><b>진행·확인 대기</b><span>레뷰 목록 90건 이후 판정 다음 회차 · SSG 당첨 확인 인증 대기 · 오늘 17:15 4조 결과는 내일 08:00 반영</span></div>
+    <div class="rk-zero"><b>진행·확인 대기</b><span>레뷰 목록 90건 이후 판정 다음 회차 · SSG 당첨 확인 인증 대기 · 강남맛집 미처리 2건(2370706·2370397)·보류 2건 다음 회차</span></div>
     <div class="rk-zero"><b>잔여 0</b><span>리뷰노트 21건·리뷰플레이스 6건 오늘 소진 · 스타일씨·클립뷰 후보 0</span></div>
     <div class="rk-zero"><b>통과 건 소진 (0건)</b><span id="rZero"></span></div>
   </section>
@@ -533,8 +533,8 @@
   <section class="grid" aria-label="전체 합산 요약">
     <div class="card result">
       <div class="k">총 제출</div>
-      <div class="v c-green" id="vTotal">2,399</div>
-      <div class="s">11/29 <b id="sToday">+94</b> · 체험단 <b id="sContest">2,308</b> · 웹 경품 <b id="sWeb">91</b></div>
+      <div class="v c-green" id="vTotal">2,406</div>
+      <div class="s">11/29 <b id="sToday">+101</b> · 체험단 <b id="sContest">2,315</b> · 웹 경품 <b id="sWeb">91</b></div>
     </div>
     <div class="card result">
       <div class="k">발표 완료</div>
@@ -553,8 +553,8 @@
     </div>
     <div class="card wide">
       <div class="k">발표 대기</div>
-      <div class="v" id="vWait">1,312<small>+</small></div>
-      <div class="s">관측 18개 채널 <b id="sWait13">1,312</b> · 7일 내 임박 <b id="sSoon">730</b></div>
+      <div class="v" id="vWait">1,319<small>+</small></div>
+      <div class="s">관측 18개 채널 <b id="sWait13">1,319</b> · 7일 내 임박 <b id="sSoon">730</b></div>
     </div>
     <div class="card wide">
       <div class="k">대표 할 일</div>
@@ -592,8 +592,8 @@
       <div class="todo-item">
         <div class="todo-num">!</div>
         <div>
-          <div class="todo-t">17:15 회차 1·2·3조 +35 완료 — 4조는 내일 08:00 합산</div>
-          <div class="todo-d">리뷰노트 21건 소진 · 리뷰플레이스 +6(사이트 107) · 지그재그 +5(297) · 레뷰 장애 복구 후 +3. 신규 당첨 0.</div>
+          <div class="todo-t">17:15 회차 42건 완료 — 1조 26 · 2조 9 · 4조 7</div>
+          <div class="todo-d">리뷰노트 21건 소진 · 리뷰플레이스 +6(사이트 107) · 지그재그 +5(297) · 레뷰 +3 · 강남맛집 +5(사이트 17) · 클립뷰 +2(사이트 51). 신규 당첨 0.</div>
         </div>
       </div>
       <div class="todo-item">
@@ -773,7 +773,7 @@
     </div>
   </div><!-- /viewStock -->
 
-  <footer>2026-11-29 18:00 기준 · 총 <b>2,399건</b>(오늘 +94) · 당첨 5건 · 다음 갱신 11/30 08:00 · 검색 비공개 페이지</footer>
+  <footer>2026-11-29 18:00 기준 · 총 <b>2,406건</b>(오늘 +101) · 당첨 5건 · 다음 갱신 11/30 08:00 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
@@ -786,10 +786,10 @@ const CHANNELS = [
   {name:"레뷰 (HENO)", group:"contest", owners:["콩떡"], c13:true, total:78, done:13, wait:65, win:0, today:3, ann:"11/27~12/01", status:"대기 65 · 미선정 13", st:"soon", exclude:"20+", note:"장애 복구 · 오늘 +3(주파집 멀티탭·qi2.2 거치대·에코두 욕실세정제) · 목록 90건 이후 판정 다음 회차"},
   {name:"티블", group:"contest", owners:["콩떡"], c13:true, total:18, done:0, wait:18, win:0, today:0, ann:"11/30~", status:"대기 18", st:"", exclude:"다수", note:"배송형 57건 대조 완료 · 적격 0 소진"},
   {name:"체험뷰", group:"contest", owners:["콩떡"], c13:true, total:24, done:11, wait:13, win:1, today:0, ann:"리뷰 12/04", status:"당첨 1 · 미선정 11", st:"win", exclude:"11+", note:"당첨 1(도서) · 미선정 11 · 리뷰 마감 12/04"},
-  {name:"클립뷰", group:"contest", owners:["콩떡"], c13:true, total:48, done:0, wait:48, win:0, today:3, ann:"12/31 (상시)", status:"상시모집", st:"always", exclude:"다수", note:"오늘 +3(릴 케이블·주차번호판·맥세이프 거치대) · 사이트 신청 49 · 상시모집"},
+  {name:"클립뷰", group:"contest", owners:["콩떡"], c13:true, total:50, done:0, wait:50, win:0, today:5, ann:"12/31 (상시)", status:"상시모집", st:"always", exclude:"다수", note:"오늘 +5(릴 케이블·주차번호판·맥세이프 거치대·항균 행주·볶은 돼지감자차) · 사이트 신청 51 · 상시모집"},
   {name:"네이버+ 무료체험", group:"contest", owners:["콩떡","인절미"], c13:true, total:20, done:4, wait:8, win:0, today:0, ann:"11/26~12/02", status:"진행 8 · 미당첨 4", st:"soon", exclude:"다수", note:"진행 8 · 미당첨 4 · 서비스 종료로 신규 없음"},
   {name:"서울오빠", group:"contest", owners:["콩떡"], c13:true, total:26, done:0, wait:26, win:0, today:1, ann:"캠페인별", status:"대기 26", st:"", exclude:"—", note:"오늘 +1 · 출석 350P · 배송비 3,000원 2건 내일 마감"},
-  {name:"강남맛집", group:"contest", owners:["콩떡"], c13:true, total:18, done:0, wait:18, win:0, today:1, ann:"11/30~", status:"대기 18", st:"", exclude:"—", note:"오늘 +1(닥터스시크릿 헤어토닉) · 사이트 신청 11 유지 · 고가 경품 22% 부담 결정 대기"},
+  {name:"강남맛집", group:"contest", owners:["콩떡"], c13:true, total:23, done:0, wait:23, win:0, today:6, ann:"11/30~", status:"대기 23", st:"", exclude:"—", note:"오늘 +6(닥터스시크릿 헤어토닉 + 17:15 5건) · 사이트 신청 17 · 보류 2건(벨트·주얼리 착용샷 확인)"},
   {name:"리뷰플레이스", group:"contest", owners:["콩떡"], c13:true, total:110, done:0, wait:110, win:0, today:10, ann:"캠페인별", status:"대기 110", st:"", exclude:"14", note:"오늘 +10(07:15 +4 · 17:15 +6) · 사이트 신청 107 · 미처리 0"},
   {name:"11번가", group:"contest", owners:["콩떡"], c13:true, total:27, done:10, wait:17, win:0, today:0, ann:"캠페인별", status:"미당첨 10 · 대기 17", st:"fail", exclude:"—", note:"미당첨 10 · 대기 17 확정"},
   {name:"스타일씨", group:"contest", owners:["콩떡"], c13:true, total:52, done:4, wait:48, win:0, today:2, ann:"캠페인별", status:"신청중 46 · 미선정 4", st:"", exclude:"42", note:"오늘 +2(크린토 앰플 완료·휴오르 아로마오일) · 잔여 후보 0"},
@@ -822,7 +822,7 @@ function fmt(n){ return typeof n === "number" ? n.toLocaleString("ko-KR") : n; }
 /* 상단 전체 합산 — 카드 데이터에서 계산해 화면·카드·설명이 어긋나지 않게 */
 const c13 = CHANNELS.filter(c => c.c13);
 const sum = (arr, key) => arr.reduce((a, c) => a + (typeof c[key] === "number" ? c[key] : 0), 0);
-const TODAY_SUBMITTED = 94;   // 11/29 누적 +94 = 07:15 회차 48 + 14:00 웹 경품 11 + 17:15 체험단 1·2·3조 35(리뷰노트 21·리뷰플레이스 6·지그재그 5·레뷰 3)
+const TODAY_SUBMITTED = 101;  // 11/29 누적 +101 = 07:15 회차 48 + 14:00 웹 경품 11 + 17:15 체험단 42(1조 26·2조 9·4조 7)
 const KAKAO_CONFIRMED = 1;     // 카카오는 오르골 당첨 1건만 발표 확인, 나머지 미집계
 
 const c13Total = sum(c13, "total");
