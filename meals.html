@@ -733,7 +733,7 @@ const detailEl = document.getElementById("detail");
 let selKey = TODAY;
 const DOW = ["월","화","수","목","금","토","일"];
 let calMode = "week";
-try{ calMode = localStorage.getItem("meal-board-calmode") === "week" ? "week" : "month"; }catch(e){ calMode = "month"; }
+try{ calMode = localStorage.getItem("meal-board-calmode-v2") === "week" ? "week" : "month"; }catch(e){ calMode = "month"; }
 
 /* ── 오늘·내일 끼니 요약 ───────────────────────────────── */
 function heroHTML(){
@@ -871,7 +871,7 @@ document.querySelectorAll(".vt button").forEach(btn => {
   btn.addEventListener("click", () => {
     calMode = btn.dataset.mode === "month" ? "month" : "week";
     document.querySelectorAll(".vt button").forEach(b => b.setAttribute("aria-selected", String(b === btn)));
-    try{ localStorage.setItem("meal-board-calmode", calMode); }catch(e){}
+    try{ localStorage.setItem("meal-board-calmode-v2", calMode); }catch(e){}
     renderCal();
   });
 });
