@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f6f8">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>부수익 현황</title>
+<title>수익 현황</title>
 <style>
   :root{
     --bg:#f4f5f7;
@@ -266,10 +266,9 @@
   .hidden{display:none !important}
 
   /* ── 상위 탭 (부수익 현황) ── */
-  nav.boards{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px}
-  nav.boards::-webkit-scrollbar{display:none}
-  nav.boards a{flex:0 0 auto;font-size:11px;font-weight:700;text-decoration:none;color:var(--sub2);
-    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 9px;letter-spacing:-.2px}
+  nav.boards{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 12px}
+  nav.boards a{display:block;text-align:center;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--sub2);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 2px;letter-spacing:-.2px;white-space:nowrap}
   nav.boards a.here{background:var(--pill);color:var(--pill-text);border-color:var(--pill)}
   .mtabs{display:flex;gap:4px;background:var(--chip-bg);border:1px solid var(--line);border-radius:13px;padding:4px;margin:0 0 6px}
   .mtabs button{flex:1;border:0;background:transparent;color:var(--sub2);font-size:12px;font-weight:800;letter-spacing:-.3px;
@@ -311,18 +310,6 @@
   .chk[data-on="1"] .box{background:var(--green);border-color:var(--green);color:#fff}
   .chk[data-on="1"] .chk-t{color:var(--sub);text-decoration:line-through}
   .chk + .chk{border-top:0;padding-top:0;margin-top:8px}
-
-  /* ── 부업 파이프라인 ── */
-  .pipe{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 13px;box-shadow:var(--shadow)}
-  .pipe + .pipe{margin-top:9px}
-  .pn{flex:0 0 22px;height:22px;border-radius:7px;background:var(--chip-bg);color:var(--sub2);font-size:11.5px;
-    font-weight:800;display:grid;place-items:center;margin-top:1px}
-  .pt{font-size:13.5px;font-weight:800;letter-spacing:-.3px}
-  .pd{font-size:11.5px;color:var(--sub);margin-top:3px;line-height:1.45;letter-spacing:-.15px}
-  .pill{display:inline-block;font-size:10px;font-weight:800;border-radius:5px;padding:2px 5px;margin-left:5px;
-    vertical-align:middle;background:var(--chip-bg);border:1px solid var(--line);color:var(--sub2);letter-spacing:-.1px}
-  .pill.wait{background:#eef4ff;border-color:#c9dcff;color:#2554b8}
-  [data-theme="dark"] .pill.wait{background:#1b2a45;border-color:#2b4470;color:#a8c6ff}
 
   /* ── 공모주 일정 달력 ── */
   .sumline{display:flex;align-items:center;gap:5px 6px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);
@@ -495,15 +482,15 @@
 
   <header class="top">
     <div>
-      <h1>부수익 현황</h1>
+      <h1>수익 현황</h1>
       <div class="basis">2026-11-29 (일) 19:55 기준 · 17:15 회차 +42 · 웹 경품 +11 · 추가 +8</div>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐</button>
   </header>
 
   <nav class="boards" aria-label="다른 보드">
-    <a href="today.html">오늘</a>
-    <a href="index.html" class="here">부수익</a>
+    <a href="today.html">종합</a>
+    <a href="index.html" class="here">수익</a>
     <a href="jobs.html">공고</a>
     <a href="meals.html">식단</a>
     <a href="flights.html">항공권</a>
@@ -531,11 +518,10 @@
 
   <button class="isachip" id="isaChip" type="button" aria-label="ISA 주식 보기"></button>
 
-  <div class="mtabs" role="tablist" aria-label="부수익 보기">
-    <button type="button" data-v="contest" aria-selected="true">체험단 응모</button>
-    <button type="button" data-v="money" aria-selected="false">짠테크·리뷰</button>
-    <button type="button" data-v="isa" aria-selected="false">주식·ISA</button>
-    <button type="button" data-v="stock" aria-selected="false">공모주·부업</button>
+  <div class="mtabs" role="tablist" aria-label="수익 보기">
+    <button type="button" data-v="contest" aria-selected="true">체험단</button>
+    <button type="button" data-v="money" aria-selected="false">포인트·리뷰</button>
+    <button type="button" data-v="isa" aria-selected="false">주식</button>
   </div>
 
   <div id="viewContest">
@@ -611,7 +597,7 @@
     <div class="card wide">
       <div class="k">발표 대기</div>
       <div class="v" id="vWait">1,327<small>+</small></div>
-      <div class="s">관측 18개 채널 <b id="sWait13">1,327</b> · 7일 내 임박 <b id="sSoon">731</b></div>
+      <div class="s">관측 18개 채널 <b id="sWait13">1,322</b> · 웹 경품 +5 · 7일 내 임박 <b id="sSoon">736</b></div>
     </div>
     <div class="card wide">
       <div class="k">대표 할 일</div>
@@ -778,10 +764,10 @@
     </div>
   </div><!-- /viewMoney -->
 
-  <!-- ══ 주식·ISA ══ -->
+  <!-- ══ 주식 (ISA · 공모주 · 증권사) ══ -->
   <div id="viewIsa" class="hidden">
 
-    <div class="sec-label">삼성증권 중개형 ISA <span class="sub">· 11/27(금) 종가 · 주말 휴장</span></div>
+    <div class="sec-label">ISA <span class="sub">· 삼성증권 중개형 · 11/27(금) 종가 · 주말 휴장</span></div>
     <section class="grid" id="isaKpi" aria-label="ISA 요약"></section>
 
     <div class="sec-label">보유 <span class="sub" id="isaHoldCount"></span></div>
@@ -793,16 +779,7 @@
     <div class="sec-label">직전 거래일 지수 <span class="sub">· 11/27 종가</span></div>
     <div class="sigb" id="isaMarket"></div>
 
-    <div class="sec-label">보유 증권사 <span class="sub" id="isaBrokerHead"></span></div>
-    <div class="sigb" id="isaBrokers"></div>
-
-    <div class="stknote" id="isaNote"></div>
-  </div><!-- /viewIsa -->
-
-  <!-- ══ 공모주·부업 ══ -->
-  <div id="viewStock" class="hidden">
-
-    <div class="sec-label">공모주 일정 달력 <span class="sub">· 11/23(월)~12/6(일) · 11/29 07:30 확인</span></div>
+    <div class="sec-label">공모주 일정 <span class="sub">· 11/23(월)~12/6(일) · 11/29 07:30 확인</span></div>
     <div class="sumline">
       <span>오늘(11/29) <b>청약·상장 없음</b></span><span class="dot"></span>
       <span><b>엔키화이트햇</b> 확정 11/30 · 청약 12/1~2</span><span class="dot"></span>
@@ -834,22 +811,11 @@
       </div>
     </div>
 
-    <div class="sec-label">부업 파이프라인 <span class="sub">· 2건</span></div>
-    <div class="pipe">
-      <div class="pn">1</div>
-      <div>
-        <div class="pt">체험단 리뷰 블로그<span class="pill wait">12월 말 착수</span></div>
-        <div class="pd">키워드 맞춤 <b>임시저장 초안</b>까지 만들고 <b>발행은 직접</b> 누름(AI 발행은 저품질·계정 위험).</div>
-      </div>
-    </div>
-    <div class="pipe">
-      <div class="pn">2</div>
-      <div>
-        <div class="pt">생산관리 엑셀 템플릿 (크몽)<span class="pill wait">주제 선택 대기</span></div>
-        <div class="pd">크몽 22건 확인 — 수주생산·방산 특화, Power Query 템플릿은 <b>공급 0건</b>. 추천 ①납기·진척 ②자재수불·BOM ③생산 KPI. 판매가 <b>49,000~99,000원</b>.</div>
-      </div>
-    </div>
-  </div><!-- /viewStock -->
+    <div class="sec-label">보유 증권사 <span class="sub" id="isaBrokerHead"></span></div>
+    <div class="sigb" id="isaBrokers"></div>
+
+    <div class="stknote" id="isaNote"></div>
+  </div><!-- /viewIsa -->
 
   <footer>2026-11-29 19:55 기준 · 총 <b>2,414건</b>(오늘 +109) · 당첨 5건 · 다음 갱신 11/30 08:00 · 검색 비공개 페이지</footer>
 </div>
@@ -861,7 +827,7 @@ const CHANNELS = [
   {name:"지그재그", group:"contest", owners:["콩떡"], c13:true, total:297, done:69, wait:228, win:0, today:6, ann:"11/23~11/28", status:"대기 228 · 미당첨 69", st:"soon", exclude:"9", note:"오늘 +6(피캄 토너패드·투킹콩 5건) · 남은 의류 18건 다음 회차"},
   {name:"무신사", group:"contest", owners:["콩떡"], c13:true, total:253, done:66, wait:187, win:1, today:0, ann:"11/30 · 리뷰 12/07", status:"제외 (앱 전용)", st:"", exclude:"다수", note:"제외 확정(앱 전용) — 누적 253·당첨 1 이력만, 디베이저 2ml 후기만 관리"},
   {name:"링블", group:"contest", owners:["콩떡"], c13:true, total:78, done:12, wait:66, win:0, today:2, ann:"사이트 공지", status:"대기 66 · 미선정 12", st:"", exclude:"5+", note:"오늘 +2 · 09:00 출석"},
-  {name:"레뷰 (HENO)", group:"contest", owners:["콩떡"], c13:true, total:78, done:13, wait:65, win:0, today:3, ann:"11/27~12/01", status:"대기 65 · 미선정 13", st:"soon", exclude:"20+", note:"장애 복구 · 오늘 +3(주파집 멀티탭·qi2.2 거치대·에코두 욕실세정제) · 목록 90건 이후 판정 다음 회차"},
+  {name:"레뷰 (HENO)", group:"contest", owners:["콩떡"], c13:true, total:79, done:13, wait:66, win:0, today:4, ann:"11/27~12/01", status:"대기 66 · 미선정 13", st:"soon", exclude:"20+", note:"장애 복구 · 오늘 +4(주파집 멀티탭·qi2.2 거치대·에코두 욕실세정제·무아스 드라이기) · 목록 90건 이후 판정 다음 회차"},
   {name:"티블", group:"contest", owners:["콩떡"], c13:true, total:18, done:0, wait:18, win:0, today:0, ann:"11/30~", status:"대기 18", st:"", exclude:"다수", note:"배송형 57건 대조 완료 · 적격 0 소진"},
   {name:"체험뷰", group:"contest", owners:["콩떡"], c13:true, total:24, done:11, wait:13, win:1, today:0, ann:"리뷰 12/04", status:"당첨 1 · 미선정 11", st:"win", exclude:"11+", note:"당첨 1(도서) · 미선정 11 · 리뷰 마감 12/04"},
   {name:"클립뷰", group:"contest", owners:["콩떡"], c13:true, total:50, done:0, wait:50, win:0, today:5, ann:"12/31 (상시)", status:"상시모집", st:"always", exclude:"다수", note:"오늘 +5(릴 케이블·주차번호판·맥세이프 거치대·항균 행주·볶은 돼지감자차) · 사이트 신청 51 · 상시모집"},
@@ -917,7 +883,9 @@ document.getElementById("vDone").textContent  = fmt(doneAll);
 document.getElementById("vWin").textContent   = fmt(winAll);
 document.getElementById("vRate").innerHTML    = (doneAll ? (Math.round(winAll / doneAll * 1000) / 10).toFixed(1) : "–") + "<small>%</small>";
 document.getElementById("vRate").className    = "v " + (winAll > 0 ? "c-green" : "c-orange");
-document.getElementById("vWait").innerHTML    = fmt(c13Wait) + "<small>+</small>";
+/* 웹 경품(공공기관·설문) 19:55 추가 5건은 관측 18개 채널 밖 — 발표 대기에 더해 표기 */
+const WEB_PENDING_EXTRA = 5;
+document.getElementById("vWait").innerHTML    = fmt(c13Wait + WEB_PENDING_EXTRA) + "<small>+</small>";
 document.getElementById("sWait13").textContent = fmt(c13Wait);
 document.getElementById("sSoon").textContent   = fmt(soonSum);
 document.getElementById("sToday").textContent  = "+" + fmt(TODAY_SUBMITTED);
@@ -1053,8 +1021,8 @@ themeBtn.addEventListener("click", () => {
   });
 })();
 
-/* ── 상위 탭: 체험단 / 짠테크·리뷰 / 주식·ISA / 공모주·부업 ───── */
-const MTAB_VIEWS = {contest:"viewContest", money:"viewMoney", isa:"viewIsa", stock:"viewStock"};
+/* ── 상위 탭: 체험단 / 포인트·리뷰 / 주식 ──────────────── */
+const MTAB_VIEWS = {contest:"viewContest", money:"viewMoney", isa:"viewIsa"};
 const mtabBtns = document.querySelectorAll(".mtabs button");
 function showView(v){
   mtabBtns.forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === v)));
@@ -1090,6 +1058,8 @@ document.addEventListener("change", e => {
 paintChk();
 let savedView = "contest";
 try{ savedView = localStorage.getItem("bonus-board-view") || "contest"; }catch(e){}
+if(savedView === "bonus") savedView = "contest";
+if(savedView === "stock") savedView = "isa";
 if(MTAB_VIEWS[savedView]) showView(savedView);
 
 /* ── 공모주 일정 달력 (11/23~12/6) ───────────────────────── */
@@ -1385,7 +1355,7 @@ let ARCH_LATEST = "2026-11-26";
 let archCur = null, archStockSel = null;
 
 function archToggle(on){
-  [".mtabs", ".hero1", ".isachip", ".wtrack", "#viewContest", "#viewMoney", "#viewIsa", "#viewStock"].forEach(s => {
+  [".mtabs", ".hero1", ".isachip", ".wtrack", "#viewContest", "#viewMoney", "#viewIsa"].forEach(s => {
     const el = document.querySelector(s);
     if(el) el.classList.toggle("hidden", on);
   });

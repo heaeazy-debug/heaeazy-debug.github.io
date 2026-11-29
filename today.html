@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#f5f6f8">
 <meta name="robots" content="noindex, nofollow, noarchive">
-<title>오늘 브리핑</title>
+<title>종합 브리핑</title>
 <style>
   :root{
     --bg:#f4f5f7;--card:#ffffff;--line:#eceef2;--text:#1c1f26;--sub:#8a909c;--sub2:#5f6570;
@@ -33,10 +33,9 @@
   .basis{font-size:11.5px;color:var(--sub);margin-top:4px;letter-spacing:-.1px}
   .theme-btn{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);
     color:var(--sub2);font-size:16px;display:grid;place-items:center;cursor:pointer;box-shadow:var(--shadow)}
-  nav.boards{display:flex;gap:5px;overflow-x:auto;scrollbar-width:none;margin:0 0 12px;padding-bottom:2px}
-  nav.boards::-webkit-scrollbar{display:none}
-  nav.boards a{flex:0 0 auto;font-size:11px;font-weight:700;text-decoration:none;color:var(--sub2);
-    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 9px;letter-spacing:-.2px}
+  nav.boards{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:0 0 12px}
+  nav.boards a{display:block;text-align:center;font-size:11.5px;font-weight:700;text-decoration:none;color:var(--sub2);
+    background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 2px;letter-spacing:-.2px;white-space:nowrap}
   nav.boards a.here{background:var(--pill);color:var(--pill-text);border-color:var(--pill)}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
   .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:var(--shadow)}
@@ -244,15 +243,15 @@
 
   <header class="top">
     <div>
-      <h1>오늘 브리핑</h1>
+      <h1>종합 브리핑</h1>
       <div class="basis">2026-11-29 (일) 19:55 기준 · 저녁 통합</div>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐</button>
   </header>
 
   <nav class="boards" aria-label="다른 보드">
-    <a href="today.html" class="here">오늘</a>
-    <a href="index.html">부수익</a>
+    <a href="today.html" class="here">종합</a>
+    <a href="index.html">수익</a>
     <a href="jobs.html">공고</a>
     <a href="meals.html">식단</a>
     <a href="flights.html">항공권</a>
@@ -398,6 +397,7 @@ const BRIEF = {
       "VIX 23.81 · 환율 1,337.9원 · 다음 변동은 12/1 국내장"
     ],
     signal:{head:"물타기 3대 신호 2/3", items:["①저점 지지 ○","②환율·VIX ○","③악재 미해소"], note:"삼성증권 유출·황 청문회 12/1·12/3 경계 · 실행은 본인 결정 · 시초 추격 금지"},
+    brokers:["KB","대신","미래에셋","삼성(ISA)","신한","키움","하나","한국투자","토스","카카오페이","신영"],
     stocks:[
       "오늘(11/29) 청약·상장 없음 — 주말 휴장",
       "엔키화이트햇 11/30 확정공고 → 12/1~2 신영 단독",
@@ -472,7 +472,9 @@ function isaHTML(isa){
     : (isa.signal ? `<div class="sxl">판단</div>${splitPhrase(isa.signal).map(x => `<div class="sxt">${esc(x)}</div>`).join("")}` : "");
   const st = Array.isArray(isa.stocks) ? isa.stocks : splitPhrase(isa.stocks);
   const stockHTML = st.length ? `<div class="sxl">공모주</div>${st.map(x => `<div class="sxt">${esc(x)}</div>`).join("")}` : "";
-  return rowsHTML + sumHTML + outlookHTML + sigHTML + stockHTML;
+  const br = isa.brokers || [];
+  const brHTML = br.length ? `<div class="sxl">보유 증권사 ${br.length}곳</div><div class="sxm">${br.map(x => `<span>${esc(x)}</span>`).join("")}</div>` : "";
+  return rowsHTML + sumHTML + outlookHTML + sigHTML + stockHTML + brHTML;
 }
 
 /* ── 7. 공고 — 모바일 요약 ─────────────────────────────── */
@@ -733,13 +735,13 @@ function briefHTML(b){
        <div class="line">${esc(ct.detail)}</div>
        ${ct.web12 ? `<div class="line"><span class="tag b">웹 경품</span>${esc(ct.web12)}</div>` : ""}
        <div class="line"><span class="tag o">남은 일</span>${esc(ct.todo)}</div>`,
-      {href:"index.html", text:"부수익"}, false),
+      {href:"index.html", text:"수익"}, false),
     blkHTML("5. 리뷰 · 포인트", revSum,
       (rv.items || []).map(r => `<div class="li"><span class="lk">${esc(r.n)}</span><span class="lv"><b>${esc(r.v)}</b><span class="d">${esc(r.d)}</span></span></div>`).join(""),
       null, false),
-    blkHTML("6. 공모주 · ISA", isaSum,
+    blkHTML("6. 주식", isaSum,
       isaHTML(isa),
-      {href:"index.html", text:"부수익 · ISA"}, false, isaBadge),
+      {href:"index.html", text:"주식"}, false, isaBadge),
     blkHTML("7. 공고", jobSum,
       jobsHTML(jb),
       {href:"jobs.html", text:"공고 보드"}, false, jobBadge),
