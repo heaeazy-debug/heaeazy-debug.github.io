@@ -82,6 +82,8 @@
   .cell.sel .cl{color:var(--pill-text)}
   .cell.off{opacity:.55}
   .cell.off .cm{font-weight:700;color:var(--sub)}
+  .cell.past{background:#f4faf7;border-color:#e6f1ea}
+  [data-theme="dark"] .cell.past{background:#141a17;border-color:#1e2a24}
   .cell.today{box-shadow:inset 0 0 0 1.5px var(--blue)}
   .cell.sel{background:var(--pill);border-color:var(--pill)}
   .cell.sel .cd,.cell.sel .cm{color:var(--pill-text)}
@@ -641,9 +643,9 @@ let WEEK_OLD = [
   {key:"2026-11-13", dw:"금", dn:"11/13", kw:"삼겹살", menu:"삼겹살", time:"18:00", src:"cal", tags:["구이"]},
   {key:"2026-11-14", dw:"토", dn:"11/14", kw:"대구뽈찜", menu:"울산 · 대구뽈찜", time:"16:00", src:"cal", tags:["주말","외식"], note:"11/14~11/15 울산행 · 16:00 대구뽈찜."},
   {key:"2026-11-15", dw:"일", dn:"11/15", kw:"치킨", menu:"치킨", time:"18:00", src:"cal", tags:["주말"]},
-  {key:"2026-11-16", dw:"월", dn:"11/16", kw:"김치볶음밥", menu:"삼겹김치볶음밥", time:"18:00", src:"cal", tags:["집밥"]},
+  {key:"2026-11-16", dw:"월", dn:"11/16", kw:"김치볶음", menu:"삼겹김치볶음밥", time:"18:00", src:"cal", tags:["집밥"]},
   {key:"2026-11-17", dw:"화", dn:"11/17", kw:"우기 회식", menu:"우기 회식 (1조)", time:"18:00", src:"cal", tags:["회식"], note:"우기 회식(1조) — 내 저녁은 기록 없음."},
-  {key:"2026-11-18", dw:"수", dn:"11/18", kw:"라구파스타", menu:"파스타데이 — 라구파스타 + 스테이크", time:"18:00", src:"cal", tags:["기념일","양식"], note:"4주년 — 라구파스타 + 스테이크."},
+  {key:"2026-11-18", dw:"수", dn:"11/18", kw:"라구", menu:"파스타데이 — 라구파스타 + 스테이크", time:"18:00", src:"cal", tags:["기념일","양식"], note:"4주년 — 라구파스타 + 스테이크."},
   {key:"2026-11-19", dw:"목", dn:"11/19", kw:"에그인헬", menu:"냉털 — 에그인헬", time:"18:00", src:"cal", tags:["냉털","양식"]},
   {key:"2026-11-20", dw:"금", dn:"11/20", kw:"대게", menu:"대게 + 가리비구이", time:"18:00", src:"cal", lunch:"배키우동", lunchNote:"금요일 낮 기록", tags:["해물","외식"]},
   {key:"2026-11-21", dw:"토", dn:"11/21", kw:"방어회", menu:"방어회", time:"18:00", src:"cal", tags:["주말","생선"]},
@@ -791,8 +793,10 @@ function paintHero(){
 
 function cellHTML(d){
   const eaten = !!(log[d.key] && log[d.key].eaten);
+  const done = d.key < TODAY && !d.off;
   const cls = ["cell"];
   if(d.off) cls.push("off");
+  if(d.key < TODAY) cls.push("past");
   if(d.key === TODAY) cls.push("today");
   if(d.key === selKey) cls.push("sel");
   if(eaten) cls.push("eaten");
@@ -801,7 +805,7 @@ function cellHTML(d){
   const dots = `${d.mMain ? `<i class="dt l" title="내 점심"></i>` : ""}${d.woogi ? `<i class="dt u" title="우기 점심"></i>` : ""}`;
   return `<button type="button" class="${cls.join(" ")}" data-key="${d.key}" role="gridcell"
       aria-selected="${d.key === selKey}" aria-label="${d.dn} ${d.dw} 저녁 ${d.menu}${d.mMain ? ", 내 점심 " + d.mMain : ""}${d.woogi ? ", 우기 점심 " + d.woogi : ""}${eaten ? ", 먹음" : ""}">
-    <span class="crow"><span class="cd">${d.dn}</span>${eaten ? `<span class="cs">✓</span>` : ""}</span>
+    <span class="crow"><span class="cd">${d.dn}</span>${(eaten || done) ? `<span class="cs">✓</span>` : ""}</span>
     <span class="cm">${dish}</span>
     <span class="dots">${dots}</span>
   </button>`;
