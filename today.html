@@ -253,7 +253,6 @@
   <nav class="boards" aria-label="다른 보드">
     <a href="today.html" class="here">오늘</a>
     <a href="index.html">부수익</a>
-    <a href="stocks.html">주식</a>
     <a href="jobs.html">공고</a>
     <a href="meals.html">식단</a>
     <a href="flights.html">항공권</a>
@@ -358,11 +357,11 @@ const BRIEF = {
     ]
   },
   meals: {
-    basis:"오늘 18:00 오븐구이 치킨 · 다음 주 2일 확정",
+    basis:"오늘 18:00 오븐구이 치킨 · 다음 주 냉털 7일 확정",
     dinner:"오늘 저녁 오븐구이 치킨",
     lunch:"점심 — 일요일, 회사 식단 없음",
-    todo:"다음 주 식단 — 11/30(월) 11:20 회사 식단표 캡처 뒤 편성",
-    tomorrow:"12/01 샤브샤브 · 12/04 삼겹살 확정 · 11/30·12/02·12/03·12/05는 냉털 조율 중 · 12/06 JLPT"
+    todo:"다음 주 냉털 확정 — 냉장고 재고 72종, 우삼겹 4팩(D+10)을 12/01·12/02에 먼저 소진",
+    tomorrow:"11/30 참치마요 덮밥+미역국 · 12/01 우삼겹 마라전골 · 12/02 우삼겹 알배추찜 · 12/03 카레+닭가슴살 · 12/04 골뱅이소면 · 12/05 고등어+추어탕 · 12/06 JLPT(점심 외식·저녁 부대찌개)"
   },
   contests: {
     basis:"2026-11-29 18:00 · 17:15 회차 최종 42건 + 웹 경품 반영",
@@ -740,7 +739,7 @@ function briefHTML(b){
       null, false),
     blkHTML("6. 공모주 · ISA", isaSum,
       isaHTML(isa),
-      {href:"stocks.html", text:"주식 보드"}, false, isaBadge),
+      {href:"index.html", text:"부수익 · ISA"}, false, isaBadge),
     blkHTML("7. 공고", jobSum,
       jobsHTML(jb),
       {href:"jobs.html", text:"공고 보드"}, false, jobBadge),

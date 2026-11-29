@@ -349,12 +349,12 @@ def parse_jobs(html):
 
 
 def parse_stocks(html):
-    """stocks.html — 삼성증권 ISA 보유·물타기 신호·공모주 일정(STK)"""
+    """삼성증권 ISA 보유·물타기 신호·증권사 — index.html의 ISA(통합분) 또는 stocks.html의 STK"""
     clean = strip_scripts(html)
-    stk = js_var(html, "STK") or {}
+    stk = js_var(html, "STK") or js_var(html, "ISA") or {}
     basis = re.search(r'class="basis"[^>]*>(.*?)</div>', clean, re.S)
     return {
-        "basis": text(basis.group(1)) if basis else "",
+        "basis": stk.get("basis") or (text(basis.group(1)) if basis else ""),
         "isa": stk.get("isa") or {},
         "holdings": stk.get("holdings") or [],
         "market": stk.get("market") or [],
@@ -425,8 +425,9 @@ def build(date, src_dir):
     if tdy:
         snap["today"] = parse_today(tdy)
     stk_path = os.path.join(src_dir, "stocks.html")
-    if os.path.exists(stk_path):
-        snap["stocks"] = parse_stocks(read(stk_path))
+    stk_src = read(stk_path) if os.path.exists(stk_path) else idx   # 통합 후에는 index.html의 ISA
+    if js_var(stk_src, "STK") or js_var(stk_src, "ISA"):
+        snap["stocks"] = parse_stocks(stk_src)
     k = snap["bonus"]["kpi"]
     parts = []
     if k.get("total") is not None:
@@ -476,6 +477,11 @@ def main():
             snap["bonus"]["stock"] = ost
         elif ost.get("headline") and not nst.get("headline"):
             nst["headline"] = ost["headline"]
+        # ISA 공모주 목록은 11/29 stocks.html 폐지로 사라짐 — 그날 기록은 그대로 둔다
+        old_stk = old.get("stocks") or {}
+        new_stk = snap.get("stocks")
+        if new_stk is not None and old_stk.get("ipos") and not new_stk.get("ipos"):
+            new_stk["ipos"] = old_stk["ipos"]
         for k in ("paid", "paidLabel", "remainTask"):
             if old.get("meals", {}).get(k) and not snap["meals"].get(k):
                 snap["meals"][k] = old["meals"][k]
