@@ -182,7 +182,7 @@
   <header class="top">
     <div>
       <h1>공고 비교판</h1>
-      <div class="basis">2026-11-29 08:00 기준 · 후보 9건 · 중소 제외</div>
+      <div class="basis">2026-11-29 18:00 기준 · 후보 8건 · 중소 제외</div>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -226,15 +226,15 @@
   </details>
 
   <div class="grid" id="kpiGrid">
-    <div class="card"><div class="k">추적 공고</div><div class="v c-blue">9<small>건</small></div><div class="s">최우선 3 · 상시 1(ASM) · 패스 1 · 중소 11건 제외</div></div>
-    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">–</div><div class="s">도레이 오늘 마감(제외) · 일지테크 신입분 D-5</div></div>
-    <div class="card"><div class="k">내 표시</div><div class="v" id="vMine">0<small>/9</small></div><div class="s">관심 · 지원완료 · 패스 저장</div></div>
-    <div class="card"><div class="k">요건 리스크</div><div class="v c-orange">6<small>건</small></div><div class="s">직무 불일치 2 · 교대 미기재 2 · 급여 미기재 1 · 신입 트랙 확인 2</div></div>
+    <div class="card"><div class="k">추적 공고</div><div class="v c-blue">8<small>건</small></div><div class="s">최우선 3 · 상시 1(ASM) · 패스 1 · 제외권장 1(도레이)</div></div>
+    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">–</div><div class="s">도레이 오늘 23:59(제외 권장) · 일지테크 신입분 D-5</div></div>
+    <div class="card"><div class="k">내 표시</div><div class="v" id="vMine">0<small>/8</small></div><div class="s">관심 · 지원완료 · 패스 저장</div></div>
+    <div class="card"><div class="k">요건 리스크</div><div class="v c-orange">5<small>건</small></div><div class="s">직무 불일치 2 · 교대 미기재 2 · 급여 미기재 1</div></div>
   </div>
 
   <div class="controls">
     <div class="fbar" role="tablist" aria-label="상태 필터">
-      <button class="tab fchip" data-tab="all" role="tab" aria-selected="true">전체<span class="fc" id="cAll">9</span></button>
+      <button class="tab fchip" data-tab="all" role="tab" aria-selected="true">전체<span class="fc" id="cAll">8</span></button>
       <button class="tab fchip urg" data-tab="soon" role="tab" aria-selected="false">마감임박<span class="fc" id="cSoon">2</span></button>
       <button class="tab fchip" data-tab="track" role="tab" aria-selected="false">추적중<span class="fc" id="cTrack">0</span></button>
       <button class="tab fchip" data-tab="done" role="tab" aria-selected="false">지원완료<span class="fc" id="cDone">0</span></button>
@@ -254,15 +254,15 @@
 
   <div class="sec-label" id="etcLabel">보류·제외 참고</div>
   <details class="etc">
-    <summary><span>40건</span><span class="cnt">펼치기 ▾</span></summary>
+    <summary><span>41건</span><span class="cnt">펼치기 ▾</span></summary>
     <div class="etc-body" id="etcList"></div>
   </details>
 
-  <footer>2026-11-29 08:00 기준 · 후보 9건 · 제외·보류 40건 · 검색 비공개 페이지</footer>
+  <footer>2026-11-29 18:00 기준 · 후보 8건 · 제외·보류 41건 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
-/* ── 공고 데이터 (11/20 비교표 + 11/23 18:00 재확인 · 신규 3건 추가, 아워홈 마감 제외 · 11/29 08:00 D-Day 갱신) ── */
+/* ── 공고 데이터 (11/20 비교표 + 11/29 18:00 D-Day 갱신 · 이수페타시스 제외 목록 이동) ── */
 const JOBS = [
   {
     id:"peace", name:"평화홀딩스(주)", kind:"코스피 010770 · 자동차부품 지주(평화그룹) · 본사 84명 · 대구 달성 논공",
@@ -280,21 +280,6 @@ const JOBS = [
     url:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55666607"
   },
   {
-    id:"isu", name:"(주)이수페타시스", kind:"코스피 007660 · 대구 달성 논공 · 1,511명",
-    title:"2026 하반기 경력직 공개채용(부문별 모집) — 상세요강에 직무표가 없어 생산관리·SCM 부문 개설 여부는 미확인",
-    place:"대구 달성군 논공읍",
-    end:"2027-01-02T23:59:00+09:00",
-    salary:"★연봉 5,000만 원 명시(주 40시간) — 공고 확인",
-    salary2:"공시 평균 9,849만(11/25 조회) · 매출 1조 880억 · 영업이익 2,047억(2024)",
-    shape:"정규직 · 경력 1년 ↑ · 대졸(4년) ↑ · 주 5일(월~금) — 공고 표기 ✓ · 어학 요건 없음",
-    fit:{edu:"ok", pay:"ok", payTxt:"연봉 5,000만", loc:"ok", locTxt:"대구 달성", week:"ok"},
-    jp:"미확인", jpn:"—", bl:"미확인",
-    rev:"1조 880억",
-    op:"영업이익 2,047억(2024)",
-    note:'<span class="warn">최우선 2순위</span> — 연봉 5,000만 · 대졸4년↑ · 경력 1년↑. 리스크: 부문별 채용이라 <b>생산관리 부문 개설 미확인</b>(홈페이지 확인).',
-    url:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55465042"
-  },
-  {
     id:"coors", name:"쿠어스텍코리아(유)", kind:"외국계 대기업 계열(CoorsTek 100% 투자) · 240~325명 · 구미 4공단", 
     title:"생산관리팀 Production Plan Specialist — 외주 발주·납기, ERP, MRP/MSW 스케줄링, 수불·재고, KPI",
     place:"경북 구미시 4공단로7길 23-28 (공단동에서 통근 5분)",
@@ -306,7 +291,7 @@ const JOBS = [
     jp:"3.3", jpn:"95", bl:"3.2 (9건)",
     rev:"1,123억(2025)",
     op:"152.8억(2025)",
-    note:'<span class="warn">최우선 3순위</span> — APICS·ERP 우대, 탄력근무·야근 없음 명시, 구미 4공단(통근 5분). 리스크: <b>교대 여부 미기재</b> → 전화 확인.',
+    note:'<span class="warn">최우선 2순위</span> — APICS·ERP 우대, 탄력근무·야근 없음 명시, 구미 4공단(통근 5분). 리스크: <b>교대 여부 미기재</b> → 전화 확인.',
     url:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55301150"
   },
   {
@@ -321,7 +306,7 @@ const JOBS = [
     jp:"미확인", jpn:"—", bl:"미확인",
     rev:"미확인",
     op:"미확인",
-    note:'<span class="warn">신규</span> — 애경 계열 · 대졸4년↑ · 경력무관. 리스크: 김천 35분 · 근무일시·급여 미기재(교대 확인).',
+    note:'<span class="warn">최우선 3순위</span> — 애경 계열 · 대졸4년↑ · 경력무관. 리스크: 김천 35분 · 근무일시·급여 미기재(교대 확인).',
     url:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55667829"
   },
   {
@@ -402,9 +387,10 @@ const JOBS = [
   }
 ];
 
-/* ── 보류·제외 (11/27 23:00 누적 40건 = 11/26 22건 + 11/27 7건 + 중소 11건) ─────── */
+/* ── 보류·제외 (11/29 18:00 누적 41건 = 11/27 40건 + 이수페타시스) ─────── */
 
 const ETC = [
+  {n:"(주)이수페타시스", s:"2026 하반기 경력직 공개채용 · 대구 달성 논공", d:"~2027-01-02 (사용자 제외)", w:"11/24 <b>사용자 제외 결정</b> — 부문별 모집이라 생산관리 개설 미확인. 연봉 5,000만·대졸4년↑로 요건은 맞았으나 추적 해제", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55465042"},
   {n:"(주)엘씨텍", s:"생산팀 생산관리 · 경북 구미 1공단", d:"~12/01 (중소 제외)", w:"<b>중소기업</b>(방산 전기식 구동장치·158명) — 11/27 새 기준(중견 이상)에서 제외. 방산 중소도 제외 대상", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55452200"},
   {n:"(주)아데나", s:"방산부문 자재관리 · 경북 구미", d:"~12/24 (중소 제외)", w:"<b>중소기업</b>(방산 전원공급장치·110명) — 새 기준에서 제외", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55386987"},
   {n:"(주)씨엠티엑스", s:"생산관리팀 공정관리 · 경북 구미 5공단", d:"~11/30 (중소 제외)", w:"<b>중소기업</b>(333명·5공단) — 새 기준에서 제외", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55568077"},
