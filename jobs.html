@@ -182,7 +182,7 @@
   <header class="top">
     <div>
       <h1>공고 비교판</h1>
-      <div class="basis">2026-11-29 18:00 기준 · 후보 8건 · 중소 제외</div>
+      <div class="basis">2026-11-29 19:30 기준 · 후보 7건 · 중소 제외</div>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -190,6 +190,7 @@
   <nav class="boards" aria-label="다른 보드">
     <a href="today.html">오늘</a>
     <a href="index.html">부수익</a>
+    <a href="stocks.html">주식</a>
     <a href="jobs.html" class="here">공고</a>
     <a href="meals.html">식단</a>
     <a href="flights.html">항공권</a>
@@ -226,20 +227,20 @@
   </details>
 
   <div class="grid" id="kpiGrid">
-    <div class="card"><div class="k">추적 공고</div><div class="v c-blue">8<small>건</small></div><div class="s">최우선 3 · 상시 1(ASM) · 패스 1 · 제외권장 1(도레이)</div></div>
-    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">–</div><div class="s">도레이 오늘 23:59(제외 권장) · 일지테크 신입분 D-5</div></div>
+    <div class="card"><div class="k">추적 공고</div><div class="v c-blue">7<small>건</small></div><div class="s">최우선 3 · 상시 1(ASM) · 패스 1 · 도레이는 제외 이동</div></div>
+    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">–</div><div class="s">일지테크 신입분 D-5</div></div>
     <div class="card"><div class="k">내 표시</div><div class="v" id="vMine">0<small>/8</small></div><div class="s">관심 · 지원완료 · 패스 저장</div></div>
     <div class="card"><div class="k">요건 리스크</div><div class="v c-orange">5<small>건</small></div><div class="s">직무 불일치 2 · 교대 미기재 2 · 급여 미기재 1</div></div>
   </div>
 
   <div class="controls">
     <div class="fbar" role="tablist" aria-label="상태 필터">
-      <button class="tab fchip" data-tab="all" role="tab" aria-selected="true">전체<span class="fc" id="cAll">8</span></button>
+      <button class="tab fchip" data-tab="all" role="tab" aria-selected="true">전체<span class="fc" id="cAll">7</span></button>
       <button class="tab fchip urg" data-tab="soon" role="tab" aria-selected="false">마감임박<span class="fc" id="cSoon">2</span></button>
       <button class="tab fchip" data-tab="track" role="tab" aria-selected="false">추적중<span class="fc" id="cTrack">0</span></button>
       <button class="tab fchip" data-tab="done" role="tab" aria-selected="false">지원완료<span class="fc" id="cDone">0</span></button>
       <button class="tab fchip" data-tab="pass" role="tab" aria-selected="false">패스<span class="fc" id="cPass">1</span></button>
-      <button class="tab fchip" data-tab="long" role="tab" aria-selected="false">장기·상시<span class="fc" id="cLong">7</span></button>
+      <button class="tab fchip" data-tab="long" role="tab" aria-selected="false">장기·상시<span class="fc" id="cLong">6</span></button>
       <button class="tab fchip" data-tab="mine" role="tab" aria-selected="false">내 표시<span class="fc" id="cMine">0</span></button>
     </div>
     <div class="search">
@@ -254,15 +255,15 @@
 
   <div class="sec-label" id="etcLabel">보류·제외 참고</div>
   <details class="etc">
-    <summary><span>41건</span><span class="cnt">펼치기 ▾</span></summary>
+    <summary><span>42건</span><span class="cnt">펼치기 ▾</span></summary>
     <div class="etc-body" id="etcList"></div>
   </details>
 
-  <footer>2026-11-29 18:00 기준 · 후보 8건 · 제외·보류 41건 · 검색 비공개 페이지</footer>
+  <footer>2026-11-29 19:30 기준 · 후보 7건 · 제외·보류 42건 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
-/* ── 공고 데이터 (11/20 비교표 + 11/29 18:00 D-Day 갱신 · 이수페타시스 제외 목록 이동) ── */
+/* ── 공고 데이터 (11/20 비교표 + 11/29 19:30 D-Day 갱신 · 이수페타시스·도레이 제외 목록 이동) ── */
 const JOBS = [
   {
     id:"peace", name:"평화홀딩스(주)", kind:"코스피 010770 · 자동차부품 지주(평화그룹) · 본사 84명 · 대구 달성 논공",
@@ -326,21 +327,6 @@ const JOBS = [
     url:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55659850"
   },
   {
-    id:"toray", name:"도레이첨단소재(주)", kind:"대기업(도레이그룹) · 구미 3공단 · 연결 매출 2조 5,254억",
-    title:"2026 하반기 채용 — 상세요강 실제 직무는 <b>동력/전력 유틸리티 설비 운영·보전</b>(에너지 절감·공급계획, PSM/TMS 법규 대응). 생산관리·공정관리 아님",
-    place:"경북 구미시 3공단 (도레이첨단소재 구미공장)",
-    end:"2026-11-29T23:59:00+09:00",
-    salary:"신입 초봉 4,000만(11/25 조사값) · 공고 미기재",
-    salary2:"공시 1인 평균 7,010만(성과급 포함) · 연결 영업이익 1,256억",
-    shape:"정규직 · 신입 · 대졸(4년)↑(2027.2 졸업예정 포함) · <b>전공 필수: 기계공학·전기공학 계열</b> · 주간 상주",
-    fit:{edu:"ok", pay:"ok", payTxt:"초봉 4,000", loc:"ok", locTxt:"구미", week:"ok"},
-    jp:"—", jpn:"평점 미확인", bl:"미확인",
-    rev:"연결 2조 5,254억",
-    op:"영업이익 1,256억",
-    note:'<span class="warn">제외 권장</span> — 실제 직무는 설비 운영·보전(기계·전기 필수), 생산관리 아님. 11/29 마감.',
-    url:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55593408"
-  },
-  {
     id:"hwashin", name:"(주)화신", kind:"코스피 011690 · 자동차부품 · 대구 달서 성서",
     title:"생산관리팀 사원급(신입) — 자재 구매·납품 일정, 생산 일정·납기, 현장 인원 관리",
     place:"대구 달서구 성서공단북로 105",
@@ -387,9 +373,10 @@ const JOBS = [
   }
 ];
 
-/* ── 보류·제외 (11/29 18:00 누적 41건 = 11/27 40건 + 이수페타시스) ─────── */
+/* ── 보류·제외 (11/29 19:30 누적 42건 = 11/27 40건 + 이수페타시스 + 도레이) ─────── */
 
 const ETC = [
+  {n:"도레이첨단소재(주)", s:"2026 하반기 채용 — 설비 운영·보전(동력/전력 유틸리티) · 구미 3공단", d:"~11/29 마감 (사용자 제외)", w:"<b>11/29 사용자 제외 결정</b> — 실제 직무가 동력·전력 유틸리티 설비 운영·보전(기계·전기 전공 필수)이라 생산관리·공정관리 아님. 초봉 4,000만·구미·주간 상주 요건은 맞았지만 직무 불일치", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55593408"},
   {n:"(주)이수페타시스", s:"2026 하반기 경력직 공개채용 · 대구 달성 논공", d:"~2027-01-02 (사용자 제외)", w:"11/24 <b>사용자 제외 결정</b> — 부문별 모집이라 생산관리 개설 미확인. 연봉 5,000만·대졸4년↑로 요건은 맞았으나 추적 해제", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55465042"},
   {n:"(주)엘씨텍", s:"생산팀 생산관리 · 경북 구미 1공단", d:"~12/01 (중소 제외)", w:"<b>중소기업</b>(방산 전기식 구동장치·158명) — 11/27 새 기준(중견 이상)에서 제외. 방산 중소도 제외 대상", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55452200"},
   {n:"(주)아데나", s:"방산부문 자재관리 · 경북 구미", d:"~12/24 (중소 제외)", w:"<b>중소기업</b>(방산 전원공급장치·110명) — 새 기준에서 제외", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55386987"},

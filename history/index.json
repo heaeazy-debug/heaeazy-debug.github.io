@@ -12,7 +12,8 @@
    "hasJobs": true,
    "hasMeals": true,
    "hasFlights": true,
-   "hasToday": true
+   "hasToday": true,
+   "hasStocks": true
   },
   {
    "date": "2026-11-28",
@@ -24,7 +25,8 @@
    "hasJobs": true,
    "hasMeals": true,
    "hasFlights": true,
-   "hasToday": true
+   "hasToday": true,
+   "hasStocks": false
   },
   {
    "date": "2026-11-27",
@@ -36,7 +38,8 @@
    "hasJobs": true,
    "hasMeals": true,
    "hasFlights": true,
-   "hasToday": true
+   "hasToday": true,
+   "hasStocks": false
   },
   {
    "date": "2026-11-26",
@@ -48,7 +51,8 @@
    "hasJobs": true,
    "hasMeals": true,
    "hasFlights": true,
-   "hasToday": true
+   "hasToday": true,
+   "hasStocks": false
   },
   {
    "date": "2026-11-25",
@@ -60,7 +64,8 @@
    "hasJobs": true,
    "hasMeals": true,
    "hasFlights": true,
-   "hasToday": true
+   "hasToday": true,
+   "hasStocks": false
   },
   {
    "date": "2026-11-24",
@@ -72,7 +77,8 @@
    "hasJobs": true,
    "hasMeals": true,
    "hasFlights": false,
-   "hasToday": false
+   "hasToday": false,
+   "hasStocks": false
   },
   {
    "date": "2026-11-23",
@@ -84,7 +90,8 @@
    "hasJobs": true,
    "hasMeals": true,
    "hasFlights": false,
-   "hasToday": false
+   "hasToday": false,
+   "hasStocks": false
   },
   {
    "date": "2026-11-22",
@@ -96,7 +103,8 @@
    "hasJobs": true,
    "hasMeals": true,
    "hasFlights": false,
-   "hasToday": false
+   "hasToday": false,
+   "hasStocks": false
   }
  ]
 }

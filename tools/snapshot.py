@@ -348,6 +348,22 @@ def parse_jobs(html):
     }
 
 
+def parse_stocks(html):
+    """stocks.html — 삼성증권 ISA 보유·물타기 신호·공모주 일정(STK)"""
+    clean = strip_scripts(html)
+    stk = js_var(html, "STK") or {}
+    basis = re.search(r'class="basis"[^>]*>(.*?)</div>', clean, re.S)
+    return {
+        "basis": text(basis.group(1)) if basis else "",
+        "isa": stk.get("isa") or {},
+        "holdings": stk.get("holdings") or [],
+        "market": stk.get("market") or [],
+        "signal": stk.get("signal") or {},
+        "ipos": stk.get("ipos") or [],
+        "brokers": stk.get("brokers") or {},
+    }
+
+
 def parse_meals(html):
     clean = strip_scripts(html)
     wk_prev = js_var(html, "WEEK_PREV") or []
@@ -408,6 +424,9 @@ def build(date, src_dir):
         snap["flights"] = parse_flights(flg)
     if tdy:
         snap["today"] = parse_today(tdy)
+    stk_path = os.path.join(src_dir, "stocks.html")
+    if os.path.exists(stk_path):
+        snap["stocks"] = parse_stocks(read(stk_path))
     k = snap["bonus"]["kpi"]
     parts = []
     if k.get("total") is not None:
@@ -487,6 +506,7 @@ def sync_index():
             "hasMeals": bool(s.get("meals", {}).get("weekCur")),
             "hasFlights": bool(s.get("flights", {}).get("routesList")),
             "hasToday": bool(s.get("today", {}).get("brief")),
+            "hasStocks": bool(s.get("stocks", {}).get("holdings")),
         })
     rows.sort(key=lambda r: r["date"], reverse=True)
     if rows:
