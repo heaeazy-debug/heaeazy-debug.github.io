@@ -679,7 +679,7 @@ let WEEK_PREV = [
    mMain:"마파두부덮밥", mShort:"마파두부",
    note:"바지락 11/26 주문분 · 목요일→금요일 이동 · 오늘 안에 사용, 해감 소금물 1시간.",
    tags:["해물"], warn:["11/26 주문분"]},
-  {key:"2026-11-28", dw:"토", dn:"11/28", kw:"비움", menu:"비움 (울산행)", time:"—", off:true, lunch:null,
+  {key:"2026-11-28", dw:"토", dn:"11/28", kw:"울산", menu:"비움 (울산행)", time:"—", off:true, lunch:null,
    note:"울산행 — 식단 비움.", tags:["식단 없음"]},
   {key:"2026-11-29", dw:"일", dn:"11/29", kw:"치킨", menu:"오븐구이 치킨", time:"18:00", off:false, noLunch:true, lunch:null,
    note:"저녁 오븐구이 치킨 확정 · 남은 재료는 11/30(월)부터 냉털로 편성.", tags:["주말","간단"]}
@@ -871,7 +871,7 @@ function renderMonth(){
     const eaten = !!(log[key] && log[key].eaten);
     const past = key < TODAY;              // 지나간 날 — 기록 완료 톤
     const done = past && !d.off;
-    const dish = d.off ? "비움" : (d.kw || d.menu || "—").split("·")[0].trim();
+    const dish = (d.off ? (d.kw || "비움") : (d.kw || d.menu || "—")).split("·")[0].trim();
     const dots = `${d.mMain ? `<i class="l" title="내 점심"></i>` : ""}${d.woogi ? `<i class="u" title="우기 점심"></i>` : ""}`;
     const exam = (d.tags || []).some(t => /시험/.test(t));
     const cls = ["mcell"];
