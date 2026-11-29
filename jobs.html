@@ -227,8 +227,8 @@
   </details>
 
   <div class="grid" id="kpiGrid">
-    <div class="card"><div class="k">추적 공고</div><div class="v c-blue">7<small>건</small></div><div class="s">최우선 3 · 상시 1(ASM) · 패스 1 · 도레이는 제외 이동</div></div>
-    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">–</div><div class="s">일지테크 신입분 D-5</div></div>
+    <div class="card"><div class="k">추적 공고</div><div class="v c-blue">7<small>건</small></div><div class="s">최우선 3 · 상시 1(ASM) · 도레이는 제외 이동</div></div>
+    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">–</div><div class="s">일지테크 신입분 D-5 · 경력분은 패스</div></div>
     <div class="card"><div class="k">내 표시</div><div class="v" id="vMine">0<small>/8</small></div><div class="s">관심 · 지원완료 · 패스 저장</div></div>
     <div class="card"><div class="k">요건 리스크</div><div class="v c-orange">5<small>건</small></div><div class="s">직무 불일치 2 · 교대 미기재 2 · 급여 미기재 1</div></div>
   </div>
@@ -239,7 +239,7 @@
       <button class="tab fchip urg" data-tab="soon" role="tab" aria-selected="false">마감임박<span class="fc" id="cSoon">2</span></button>
       <button class="tab fchip" data-tab="track" role="tab" aria-selected="false">추적중<span class="fc" id="cTrack">0</span></button>
       <button class="tab fchip" data-tab="done" role="tab" aria-selected="false">지원완료<span class="fc" id="cDone">0</span></button>
-      <button class="tab fchip" data-tab="pass" role="tab" aria-selected="false">패스<span class="fc" id="cPass">1</span></button>
+      <button class="tab fchip" data-tab="pass" role="tab" aria-selected="false">패스<span class="fc" id="cPass">0</span></button>
       <button class="tab fchip" data-tab="long" role="tab" aria-selected="false">장기·상시<span class="fc" id="cLong">6</span></button>
       <button class="tab fchip" data-tab="mine" role="tab" aria-selected="false">내 표시<span class="fc" id="cMine">0</span></button>
     </div>
@@ -315,7 +315,7 @@ const JOBS = [
     title:"11월 사무직 수시채용 — 생산관리1팀·원자재관리팀(신입) / 경력(생산관리·구매관리·공정/금형설계)은 별도",
     place:"경북 경산시 진량읍 공단4로 50 (대구 인접)",
     end:"2026-12-04T23:59:00+09:00",
-    pass:"경력 사무직(11/26 마감) 지원 패스 확정 — 신입 수시(~12/04)만 남음",
+    band:"경력 사무직(11/26 마감)은 지원 패스 — 신입 수시(~12/04)만 추적 중",
     salary:"회사 내규(공고 미기재) · 정규직",
     salary2:"2025 공시 1인 평균급여 6,109만(성과급 포함·근속 5.8년) · 국민연금 추정 6,708만",
     shape:"정규직 · 대졸(4년)↑ · 신입 수시(경력무관) · 홈페이지 지원 · 주간 사무(교대·주말 언급 없음)",
@@ -495,7 +495,7 @@ function cardHTML(j){
       <div class="dd ${dd.cls}">${dd.text}<small>${dd.small || monthDay(j.end)}</small></div>
     </div>
     <div class="job-title">${j.title}</div>
-    ${j.pass ? `<div class="passband">${j.pass}</div>` : ""}
+    ${(j.pass || j.band) ? `<div class="passband">${j.pass || j.band}</div>` : ""}
     ${j.fit ? `<div class="fit" aria-label="내 4대 조건 충족 여부">${fitHTML(j.fit)}</div>` : ""}
     <div class="rows">
       <div class="row"><div class="rk">근무지</div><div class="rv">${j.place}</div></div>
