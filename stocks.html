@@ -297,7 +297,7 @@ function pageHTML(stk){
 
   <div class="sec-label">보유 증권사 ${(br.own || []).length}곳 <span>· 청약은 계좌 있는 곳만</span></div>
   <div class="blk">
-    <div class="chips">${(br.own || []).map(n => `<span class="own">${esc(n)}</span>`).join("")}</div>
+    <div class="chips">${(br.own || []).map(n => `<span${/삼성/.test(n) ? " class=\"own\"" : ""}>${esc(n)}</span>`).join("")}</div>
     ${(br.none || []).length ? `<div class="sig-note">미보유 — ${(br.none || []).map(esc).join(" · ")}</div>` : ""}
   </div>
 

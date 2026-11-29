@@ -461,7 +461,7 @@
 
   <div id="archiveFoot" class="hidden"></div>
 
-  <footer>2026-11-29 18:00 기준 · 오늘 오븐구이 치킨 · 11/30 미정 · 검색 비공개 페이지</footer>
+  <footer>2026-11-29 19:30 기준 · 다음 주 12/01 샤브샤브·12/04 삼겹살 확정 · 4일 냉털 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
@@ -497,7 +497,7 @@ let WEEK_PREV = [
    tags:["해물"], warn:["11/26 주문분"]},
   {key:"2026-11-28", dw:"토", dn:"11/28", kw:"비움", menu:"비움 (울산행)", time:"—", off:true, lunch:null,
    note:"울산행 — 식단 비움.", tags:["식단 없음"]},
-  {key:"2026-11-29", dw:"일", dn:"11/29", kw:"치킨", menu:"오븐구이 치킨", time:"18:00", lunch:null,
+  {key:"2026-11-29", dw:"일", dn:"11/29", kw:"치킨", menu:"오븐구이 치킨", time:"18:00", off:false, noLunch:true, lunch:null,
    note:"저녁 오븐구이 치킨 확정 · 남은 재료로 11/30(월) 냉털 조율.", tags:["주말","간단"]}
 ];
 
@@ -592,7 +592,7 @@ function heroHTML(){
     <div class="hero-day">
       <div class="hero-dw">${label}<em>${d.dn} ${d.dw}</em></div>
       <div class="hero-meals">
-        <div class="hrow"><span class="hlabel l">내 점심</span><span class="hval${d.mMain ? "" : " mut"}">${d.mMain || (d.off ? "회사 식단 없음" : "식단표 미확인")}${d.mMain && (d.my || "").split(" · ").length > 2 ? `<em>외 ${(d.my || "").split(" · ").length - 1}</em>` : ""}</span></div>
+        <div class="hrow"><span class="hlabel l">내 점심</span><span class="hval${d.mMain ? "" : " mut"}">${d.mMain || (d.off || d.noLunch ? "회사 식단 없음" : "식단표 미확인")}${d.mMain && (d.my || "").split(" · ").length > 2 ? `<em>외 ${(d.my || "").split(" · ").length - 1}</em>` : ""}</span></div>
         <div class="hrow"><span class="hlabel u">우기 점심</span><span class="hval${d.woogi ? "" : " mut"}">${d.woogi || "회사 식단 없음"}</span></div>
         <div class="hrow"><span class="hlabel d">집 저녁</span><span class="hval">${d.menu || "—"}${d.time && d.time !== "—" ? `<em>${d.time}</em>` : ""}</span></div>
       </div>
