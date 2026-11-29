@@ -283,6 +283,18 @@
   .mcell.today{box-shadow:inset 0 0 0 1.5px var(--blue)}
   .mcell.sel{background:var(--pill);border-color:var(--pill)}
   .mcell.sel .md,.mcell.sel .mm{color:var(--pill-text)}
+  .mcal .mnav, .mcal .mwdrow{grid-column:1 / -1}
+  .mnav{display:flex;align-items:center;gap:8px;margin:0 2px 2px}
+  .mnav button{width:28px;height:28px;border-radius:9px;border:1px solid var(--line);background:var(--bg);
+    color:var(--sub2);font-size:15px;font-weight:800;line-height:1;cursor:pointer;font-family:inherit;padding:0}
+  .mnav b{font-size:12.5px;font-weight:800;letter-spacing:-.3px}
+  .mwdrow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+  .mwdrow .wd{font-size:8.5px;font-weight:800;color:var(--sub);text-align:center;letter-spacing:-.2px;padding:2px 0}
+  .mwdrow .wd.we{color:var(--orange)}
+  .mcal .mt{display:inline-block;font-size:7px;font-weight:900;color:#fff;background:var(--blue);
+    border-radius:3px;padding:1px 2px;line-height:1.1;margin:1px 0 0;letter-spacing:-.2px}
+  .mcell.exam{box-shadow:inset 0 0 0 1px rgba(37,99,235,.4)}
+  .mcell.nod{min-height:44px}
   .mcell .mdots{display:flex;align-items:center;justify-content:center;gap:1.5px;height:4px}
   .mcell .mdots i{display:block;width:3.5px;height:3.5px;border-radius:50%}
   .mcell .mdots i.l{background:var(--blue)}
@@ -403,8 +415,8 @@
     <div class="cal-head">
       <span class="ch-t">식단 달력</span>
       <div class="vt" role="tablist" aria-label="달력 보기 전환">
-        <button type="button" role="tab" data-mode="week" aria-selected="true">주간</button>
-        <button type="button" role="tab" data-mode="month" aria-selected="false">월간</button>
+        <button type="button" role="tab" data-mode="week" aria-selected="false">주간</button>
+        <button type="button" role="tab" data-mode="month" aria-selected="true">월간</button>
       </div>
     </div>
     <div class="cal" id="cal" role="grid" aria-label="2주 식단 달력"></div>
@@ -721,7 +733,7 @@ const detailEl = document.getElementById("detail");
 let selKey = TODAY;
 const DOW = ["월","화","수","목","금","토","일"];
 let calMode = "week";
-try{ calMode = localStorage.getItem("meal-board-calmode") === "month" ? "month" : "week"; }catch(e){ calMode = "week"; }
+try{ calMode = localStorage.getItem("meal-board-calmode") === "week" ? "week" : "month"; }catch(e){ calMode = "month"; }
 
 /* ── 오늘·내일 끼니 요약 ───────────────────────────────── */
 function heroHTML(){
@@ -798,9 +810,17 @@ function renderCal(){
 }
 
 /* 월간 보기 — 기록이 있는 날만 누르고, 기록 없는 주는 한 줄로 접어 모바일에서 짧게 */
+let calMonth = null;   // "YYYY-MM" · 비어 있으면 TODAY가 속한 달
+function shiftMonth(ym, d){
+  const [y, m] = ym.split("-").map(Number);
+  const dt = new Date(Date.UTC(y, m - 1 + d, 1));
+  return dt.getUTCFullYear() + "-" + String(dt.getUTCMonth() + 1).padStart(2, "0");
+}
+
+/* 월간 달력 — 월요일 시작 7열, 확정 식단·JLPT·점심 유무 표시. 날짜를 누르면 아래 상세 카드 */
 function renderMonth(){
   const anchor = ALL.find(x => x.key === TODAY) || ALL[0];
-  const base = (anchor && anchor.key) || "2026-11-24";
+  const base = calMonth || (anchor ? anchor.key.slice(0, 7) : "2026-11");
   const [y, m] = base.split("-").map(Number);
   const lead = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7;
   const last = new Date(Date.UTC(y, m, 0)).getUTCDate();
@@ -811,44 +831,40 @@ function renderMonth(){
 
   const cellOf = day => {
     const key = keyOf(day), d = map[key];
-    if(!d) return `<span class="mcell nod"><span class="md">${day}</span></span>`;
+    if(!d) return `<span class="mcell nod" aria-hidden="true"><span class="md">${day}</span></span>`;
     const eaten = !!(log[key] && log[key].eaten);
-    const dish = d.off ? "—" : (d.kw || d.menu || "—").split("·")[0].trim();
+    const dish = d.off ? "비움" : (d.kw || d.menu || "—").split("·")[0].trim();
     const dots = `${d.mMain ? `<i class="l" title="내 점심"></i>` : ""}${d.woogi ? `<i class="u" title="우기 점심"></i>` : ""}`;
+    const exam = (d.tags || []).some(t => /시험/.test(t));
     const cls = ["mcell"];
     if(d.off) cls.push("off");
+    if(exam) cls.push("exam");
     if(key === TODAY) cls.push("today");
     if(key === selKey) cls.push("sel");
     return `<button type="button" class="${cls.join(" ")}" data-key="${key}" role="gridcell" aria-selected="${key === selKey}"
-      aria-label="${d.dn} ${d.dw} 저녁 ${d.menu}${eaten ? ", 먹음" : ""}">
-      <span class="md">${day}${eaten ? " ✓" : ""}</span><span class="mm">${dish}</span><span class="mdots">${dots}</span></button>`;
+      aria-label="${d.dn} ${d.dw} 저녁 ${d.menu}${d.mMain ? ", 내 점심 " + d.mMain : ""}${exam ? ", JLPT N1" : ""}${eaten ? ", 먹음" : ""}">
+      <span class="md">${day}${eaten ? " ✓" : ""}</span><span class="mm">${dish}</span>${exam ? `<span class="mt">JLPT</span>` : ""}<span class="mdots">${dots}</span></button>`;
   };
 
-  let day = 1;
-  const rows = [];
-  let cur = [];
-  for(let i = 0; i < lead; i++) cur.push(null);
-  while(day <= last){
-    cur.push(day);
-    if(cur.length === 7){ rows.push(cur); cur = []; }
-    day++;
-  }
-  if(cur.length){ while(cur.length < 7) cur.push(null); rows.push(cur); }
-
-  const body = rows.map(r => {
-    const nums = r.filter(x => x !== null);
-    const hasData = nums.some(n => map[keyOf(n)]);
-    if(!hasData){
-      const a = nums[0], b = nums[nums.length - 1];
-      return `<div class="mempty">${m}/${a}${a === b ? "" : "~" + b} · 기록 없음</div>`;
-    }
-    return r.map(n => n === null ? `<span class="mcell nod" aria-hidden="true"></span>` : cellOf(n)).join("");
-  }).join("");
+  // 1일 앞 빈칸 + 말일까지 7열로 채움
+  const cells = [];
+  for(let i = 0; i < lead; i++) cells.push(null);
+  for(let day = 1; day <= last; day++) cells.push(day);
+  while(cells.length % 7) cells.push(null);
+  const body = cells.map(n => n === null ? `<span class="mcell nod" aria-hidden="true"></span>` : cellOf(n)).join("");
 
   const head = DOW.map(d => `<div class="wd${d === "토" || d === "일" ? " we" : ""}">${d}</div>`).join("");
+  const hasData = Object.keys(map).some(k => k.slice(0, 7) === base);
   calEl.className = "mcal";
   calEl.setAttribute("aria-label", `${y}년 ${m}월 식단 달력`);
-  calEl.innerHTML = `<div class="wlab">${y}년 ${m}월 <span style="font-weight:600">· 기록이 있는 날만 열립니다</span></div>` + head + body;
+  calEl.innerHTML = `<div class="mnav">
+      <button type="button" data-mv="-1" aria-label="이전 달">‹</button>
+      <b>${y}년 ${m}월</b>
+      <button type="button" data-mv="1" aria-label="다음 달">›</button>
+    </div>
+    <div class="mwdrow">${head}</div>
+    ${body}
+    ${hasData ? "" : `<div class="mempty">이 달은 식단 기록이 없음 · ‹ ›로 달을 옮겨 확인</div>`}`;
 }
 
 document.querySelectorAll(".vt button").forEach(btn => {
@@ -971,12 +987,21 @@ document.querySelectorAll(".mtabs button").forEach(btn => {
 
 /* ── 이벤트: 날짜 선택 ───────────────────────────────────── */
 calEl.addEventListener("click", e => {
+  const mv = e.target.closest("[data-mv]");
+  if(mv){
+    const anchor = ALL.find(x => x.key === TODAY) || ALL[0];
+    const base = calMonth || (anchor ? anchor.key.slice(0, 7) : "2026-11");
+    calMonth = shiftMonth(base, Number(mv.dataset.mv));
+    renderCal();
+    return;
+  }
   const c = e.target.closest(".cell, .mcell");
   if(!c || !c.dataset.key) return;
   if(!ALL.some(x => x.key === c.dataset.key)) return;
   selKey = c.dataset.key;
   renderCal();
   renderDetail();
+  if(calMode === "month") detailEl.scrollIntoView({block: "start", behavior: "smooth"});
 });
 
 /* ── 이벤트: 먹음·메모 ───────────────────────────────────── */

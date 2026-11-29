@@ -522,6 +522,7 @@
     <button type="button" data-v="contest" aria-selected="true">체험단</button>
     <button type="button" data-v="money" aria-selected="false">포인트·리뷰</button>
     <button type="button" data-v="isa" aria-selected="false">주식</button>
+    <button type="button" data-v="biz" aria-selected="false">부업</button>
   </div>
 
   <div id="viewContest">
@@ -817,6 +818,34 @@
     <div class="stknote" id="isaNote"></div>
   </div><!-- /viewIsa -->
 
+  <!-- ══ 부업 ══ -->
+  <div id="viewBiz" class="hidden">
+
+    <div class="sec-label">부업·수익화 <span class="sub">· JLPT 끝난 12월 말부터 착수</span></div>
+    <div class="mcard">
+      <div class="mc-h"><div class="mc-name">블로그 hee_journal</div><div class="mc-val">12월 말</div></div>
+      <div class="mc-b">1~2인 가구 살림·뷰티 리뷰 메인 + 생활·재테크 팁 서브 · 주 2회. 임시저장 3편(온포·알뜰폰·히카리)은 <b>발행만 직접</b> 누르면 됨.</div>
+    </div>
+    <div class="mcard">
+      <div class="mc-h"><div class="mc-name">크몽 생산관리 엑셀 템플릿</div><div class="mc-val">주제 선택 대기</div></div>
+      <div class="mc-b">크몽 22건 전수조사 완료 — 수주생산·방산 특화·Power Query 템플릿은 <b>공급 0건</b>. 추천 ①납기·진척 ②자재수불·BOM ③생산 KPI · 판매가 49,000~99,000원.</div>
+    </div>
+    <div class="mcard">
+      <div class="mc-h"><div class="mc-name">네이버 쇼핑 커넥트</div><div class="mc-val">준비</div></div>
+      <div class="mc-b">이웃 0명도 개설 가능 · 살림·뷰티 리뷰 글에서 <b>구매 고민 키워드</b>로 링크. 내돈내산 글과 제휴 링크는 분리.</div>
+    </div>
+    <div class="mcard">
+      <div class="mc-h"><div class="mc-name">네이버 클립</div><div class="mc-val">준비</div></div>
+      <div class="mc-b">팔로워 없이 5분 컷 숏폼 · 체험단 제품으로 촬영. 업로드는 앱 전용이라 <b>폰에서 직접</b>.</div>
+    </div>
+    <div class="mcard">
+      <div class="mc-h"><div class="mc-name">경품·중고 현금화</div><div class="mc-val">12월 말</div></div>
+      <div class="mc-b">당첨 물건은 <b>당근 판매글 초안</b>까지 써두고 직접 올림 · 시세는 올릴 때 다시 확인.</div>
+    </div>
+
+    <div class="stknote">부업은 <b>12월 중순 JLPT 이후</b> 순서로 진행 · 진행 상태는 그때그때 이 탭에서 갱신</div>
+  </div><!-- /viewBiz -->
+
   <footer>2026-11-29 19:55 기준 · 총 <b>2,414건</b>(오늘 +109) · 당첨 5건 · 다음 갱신 11/30 08:00 · 검색 비공개 페이지</footer>
 </div>
 
@@ -1021,8 +1050,8 @@ themeBtn.addEventListener("click", () => {
   });
 })();
 
-/* ── 상위 탭: 체험단 / 포인트·리뷰 / 주식 ──────────────── */
-const MTAB_VIEWS = {contest:"viewContest", money:"viewMoney", isa:"viewIsa"};
+/* ── 상위 탭: 체험단 / 포인트·리뷰 / 주식 / 부업 ─────────── */
+const MTAB_VIEWS = {contest:"viewContest", money:"viewMoney", isa:"viewIsa", biz:"viewBiz"};
 const mtabBtns = document.querySelectorAll(".mtabs button");
 function showView(v){
   mtabBtns.forEach(b => b.setAttribute("aria-selected", String(b.dataset.v === v)));
@@ -1355,7 +1384,7 @@ let ARCH_LATEST = "2026-11-26";
 let archCur = null, archStockSel = null;
 
 function archToggle(on){
-  [".mtabs", ".hero1", ".isachip", ".wtrack", "#viewContest", "#viewMoney", "#viewIsa"].forEach(s => {
+  [".mtabs", ".hero1", ".isachip", ".wtrack", "#viewContest", "#viewMoney", "#viewIsa", "#viewBiz"].forEach(s => {
     const el = document.querySelector(s);
     if(el) el.classList.toggle("hidden", on);
   });
