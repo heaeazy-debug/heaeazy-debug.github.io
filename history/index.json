@@ -1,13 +1,26 @@
 {
- "updated": "2026-11-30",
- "count": 9,
+ "updated": "2026-12-01",
+ "count": 10,
  "dates": [
+  {
+   "date": "2026-12-01",
+   "dw": "화",
+   "label": "2026-12-01 (화)",
+   "summary": "총 2,490건(오늘 +40) · ISA 34,219,165원(-20.80%·물타기 2/3) · 엔키화이트햇 청약 1일차(09:30·50주 412,500원) · 발표 완료 247 · 이월 7건 중 5건 미선정 · 공고 후보 8건 · 항공 6노선 추천 없음 · JLPT 12/6 비 86%",
+   "isLatest": true,
+   "hasBonus": true,
+   "hasJobs": true,
+   "hasMeals": true,
+   "hasFlights": true,
+   "hasToday": true,
+   "hasStocks": true
+  },
   {
    "date": "2026-11-30",
    "dw": "월",
    "label": "2026-11-30 (월)",
    "summary": "총 2,450건(오늘 +36) · ISA 34,219,165원(-20.80%) · 엔키 청약 12/1 확정 · 일지테크 패스 · 공고 후보 8건",
-   "isLatest": true,
+   "isLatest": false,
    "hasBonus": true,
    "hasJobs": true,
    "hasMeals": true,
