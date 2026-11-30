@@ -568,7 +568,7 @@
   <header class="top">
     <div>
       <h1>수익 현황</h1>
-      <div class="basis">2026-11-30 (월) 18:00 기준 · 총 2,450건(오늘 +36) · ISA 34,219,165원(-20.80%)</div>
+      <div class="basis">2026-11-30 (월) 18:00 기준 · 19:40 결정 반영 · 총 2,450건(오늘 +36) · ISA 34,219,165원(-20.80%)</div>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -707,7 +707,7 @@
     <div class="card wide">
       <div class="k">대표 할 일</div>
       <div class="v c-purple" id="vTodo">5</div>
-      <div class="s">18:00 회차 — 일지테크 <b>12/04</b> · 엔키 청약 12/1 · 마라전골 재료</div>
+      <div class="s">19:40 결정 — 일지테크 <b>패스</b> · 엔키 청약 12/1 확정 · 마라전골 담는 중</div>
     </div>
   </section>
 
@@ -974,7 +974,7 @@
     <div class="sec-label">공모주 일정 <span class="sub">· 11/23(월)~12/6(일) · 11/30 18:00 확인</span></div>
     <div class="sumline">
       <span>오늘(11/30) <b>유캐스트</b> 종가 13,560원(-28.63%)</span><span class="dot"></span>
-      <span><b>엔키화이트햇</b> 확정 16,500원 · 기관 934:1 · 청약 12/1~2</span><span class="dot"></span>
+      <span><b>엔키화이트햇</b> 확정 16,500원 · 기관 934:1 · <b>청약 12/1 진행 확정</b></span><span class="dot"></span>
       <span><b>다비오·인터엑스</b> 수요예측 11/30~12/4</span><span class="dot"></span>
       <span><b>신영스팩12호</b> 12/3 상장</span>
     </div>
@@ -988,9 +988,9 @@
       <span class="evb t-cheol">철</span><span class="lg">철회</span>
     </div>
     <div class="nextact" aria-label="공모주 다음 액션">
-      <div class="na-h"><span class="na-b">다음 액션 1건</span><span class="na-d">12/1(화)~2(수) · D-1</span></div>
-      <div class="na-t">엔키화이트햇 청약 — 확정 16,500원·기관 934:1</div>
-      <div class="na-s"><b>엔키화이트햇</b> — 확정공모가 <b>16,500원</b>(밴드 상단) · 기관 경쟁률 <b>934:1</b> · 의무보유확약 <b>1.78%</b> · 유통 37.95% · 최소 증거금 <b>412,500원</b> · 환불 12/4 · 상장 12/11. 신영 단독이라 <b>보유 계좌로 바로 청약 가능</b>. 단 최근 10건이 모두 첫날 시초가를 밑돌았음 — 단기 차익 기대는 낮춤.</div>
+      <div class="na-h"><span class="na-b">청약 결정 완료</span><span class="na-d">12/1(화)~2(수) · D-1</span></div>
+      <div class="na-t">엔키화이트햇 청약 — 12/1 진행 확정 · 16,500원</div>
+      <div class="na-s"><b>12/1 10:00 청약 진행 확정</b>(11/30 19:31 결정). 확정공모가 <b>16,500원</b>(밴드 상단) · 기관 경쟁률 <b>934:1</b> · 의무보유확약 <b>1.78%</b> · 유통 37.95% · 최소 증거금 <b>412,500원</b> · 환불 12/4 · 상장 12/11. 신영 단독이라 <b>보유 계좌로 바로 청약 가능</b>. 단 최근 10건이 모두 첫날 시초가를 밑돌았음 — 단기 차익 기대는 낮춤.</div>
       <div class="na-n">그다음 · <b>11/30~12/4</b> 다비오·인터엑스 수요예측 · <b>12/2~3</b> 우리투자스팩1호(미보유·유통 94.89% 메리트 없음) · <b>12/2~8</b> KTE·데스틴파워 · <b>12/7~8</b> 이노보테라퓨틱스 · <b>12/8~9</b> 마더스제약</div>
     </div>
     <div class="detail" id="stockDetail"></div>
@@ -1368,9 +1368,9 @@ const STOCK = [
   {d:"2026-11-30", type:"수요예측", name:"인터엑스", short:"인터엑스", merit:"hold", meritTxt:"수요예측 11/30~12/4",
    host:"한국투자·BNK", price:"희망 10,000~13,000원", dep:"—", sched:"수요예측 11/30(월)~12/4(금) · 청약 12/9~10",
    judge:"수요예측 시작. 확정공고 전이라 판단 보류."},
-  {d:"2026-12-01", type:"청약", name:"엔키화이트햇", short:"엔키", merit:"hold", meritTxt:"확정 16,500원 · 청약 판단",
+  {d:"2026-12-01", type:"청약", name:"엔키화이트햇", short:"엔키", merit:"info", meritTxt:"청약 진행 확정 · 16,500원",
    host:"신영 단독", price:"16,500원 확정", dep:"412,500원", sched:"청약 12/1(화)~2(수) · 환불 12/4 · 상장 12/11",
-   judge:"신영 단독 주관 · 유통 37.95% · 기관 934:1·확약 1.78%. 신영 계좌는 11/25 개설 완료 — 보유 계좌로 바로 청약 가능.",
+   judge:"<b>11/30 19:31 청약 결정 완료</b> — 12/1 10:00 청약 진행. 신영 단독 주관 · 유통 37.95% · 기관 934:1·확약 1.78%. 신영 계좌는 11/25 개설 완료 — 보유 계좌로 바로 청약 가능.",
    task:{id:"sub-enkey", label:"엔키화이트햇 청약 완료"}},
   {d:"2026-12-02", type:"청약", name:"엔키화이트햇", short:"엔키", merit:"hold", meritTxt:"청약 마감",
    host:"신영 단독", price:"16,500원 확정", dep:"412,500원", sched:"12/2(수) 청약 마감",

@@ -198,7 +198,7 @@
   <header class="top">
     <div>
       <h1>공고 비교판</h1>
-      <div class="basis">2026-11-30 18:00 기준 · 후보 9건 · 제외·보류 43건</div>
+      <div class="basis">2026-11-30 18:00 기준 · 19:40 결정 반영 · 후보 8건 · 제외·보류 44건</div>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -242,19 +242,19 @@
   </details>
 
   <div class="grid" id="kpiGrid">
-    <div class="card"><div class="k">추적 공고</div><div class="v c-blue">9<small>건</small></div><div class="s">최우선 3 · 신규 2 · 상시 1(ASM)</div></div>
-    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">1<small>건</small></div><div class="s">일지테크 D-4 · 그다음 선진햄 D-9</div></div>
-    <div class="card"><div class="k">내 표시</div><div class="v" id="vMine">0<small>/9</small></div><div class="s">관심 · 지원완료 · 패스 저장</div></div>
+    <div class="card"><div class="k">추적 공고</div><div class="v c-blue">8<small>건</small></div><div class="s">최우선 3 · 신규 2 · 상시 1(ASM)</div></div>
+    <div class="card"><div class="k">마감 임박</div><div class="v c-red" id="vSoon">0<small>건</small></div><div class="s">D-7 이내 없음 · 그다음 선진햄 D-9</div></div>
+    <div class="card"><div class="k">내 표시</div><div class="v" id="vMine">0<small>/8</small></div><div class="s">관심 · 지원완료 · 패스 저장</div></div>
     <div class="card"><div class="k">요건 리스크</div><div class="v c-orange">6<small>건</small></div><div class="s">교대·근무일시 미기재 3 · 직무 불일치 2 · 모집부문 미확인 1</div></div>
   </div>
 
-  <div class="sec-label" id="kbLabel">지원 현황 <span class="sub">· 11/30 기준 · 제출 기록 없음</span></div>
+  <div class="sec-label" id="kbLabel">지원 현황 <span class="sub">· 11/30 기준 · 후보 8건 · 제출 기록 없음</span></div>
   <section class="kb" id="jobKanban" aria-label="지원 현황"></section>
 
   <div class="controls">
     <div class="fbar" role="tablist" aria-label="상태 필터">
-      <button class="tab fchip" data-tab="all" role="tab" aria-selected="true">전체<span class="fc" id="cAll">7</span></button>
-      <button class="tab fchip urg" data-tab="soon" role="tab" aria-selected="false">마감임박<span class="fc" id="cSoon">2</span></button>
+      <button class="tab fchip" data-tab="all" role="tab" aria-selected="true">전체<span class="fc" id="cAll">8</span></button>
+      <button class="tab fchip urg" data-tab="soon" role="tab" aria-selected="false">마감임박<span class="fc" id="cSoon">0</span></button>
       <button class="tab fchip" data-tab="track" role="tab" aria-selected="false">추적중<span class="fc" id="cTrack">0</span></button>
       <button class="tab fchip" data-tab="done" role="tab" aria-selected="false">지원완료<span class="fc" id="cDone">0</span></button>
       <button class="tab fchip" data-tab="pass" role="tab" aria-selected="false">패스<span class="fc" id="cPass">0</span></button>
@@ -271,17 +271,17 @@
   <div class="list" id="list"></div>
   <div class="empty hidden" id="empty">조건에 맞는 공고가 없어요.</div>
 
-  <div class="sec-label" id="etcLabel">보류·제외 참고</div>
+  <div class="sec-label" id="etcLabel">보류·제외 참고 <span>· 44건</span></div>
   <details class="etc">
-    <summary><span>43건</span><span class="cnt">펼치기 ▾</span></summary>
+    <summary><span>44건</span><span class="cnt">펼치기 ▾</span></summary>
     <div class="etc-body" id="etcList"></div>
   </details>
 
-  <footer>2026-11-30 18:00 기준 · 후보 9건 · 제외·보류 43건 · 검색 비공개 페이지</footer>
+  <footer>2026-11-30 18:00 기준 · 19:40 결정 반영 · 후보 8건 · 제외·보류 44건 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
-/* ── 공고 데이터 (11/20 비교표 + 11/30 18:00 D-Day 갱신 · 선진햄·월덱스 신규 · LS이모빌리티 보류) ── */
+/* ── 공고 데이터 (11/20 비교표 + 11/30 18:00 D-Day 갱신 · 선진햄·월덱스 신규 · LS이모빌리티 보류 · 19:40 일지테크 패스) ── */
 const JOBS = [
   {
     id:"peace", name:"평화홀딩스(주)", kind:"코스피 010770 · 자동차부품 지주(평화그룹) · 본사 84명 · 대구 달성 논공",
@@ -327,22 +327,6 @@ const JOBS = [
     op:"미확인",
     note:'<span class="warn">최우선 3순위</span> — 애경 계열 · 대졸4년↑ · 경력무관. 리스크: 김천 35분 · 근무일시·급여 미기재(교대 확인).',
     url:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55667829"
-  },
-  {
-    id:"ilji", name:"(주)일지테크", kind:"코스닥 019540 · 중견(현대차 1차 협력사) · 445명 · 경산 진량",
-    title:"11월 사무직 수시채용 — 생산관리1팀·원자재관리팀(신입) / 경력(생산관리·구매관리·공정/금형설계)은 별도",
-    place:"경북 경산시 진량읍 공단4로 50 (대구 인접)",
-    end:"2026-12-04T23:59:00+09:00",
-    band:"경력 사무직(11/26 마감)은 지원 패스 — 신입 수시(~12/04)만 추적 중",
-    salary:"회사 내규(공고 미기재) · 정규직",
-    salary2:"2025 공시 1인 평균급여 6,109만(성과급 포함·근속 5.8년) · 국민연금 추정 6,708만",
-    shape:"정규직 · 대졸(4년)↑ · 신입 수시(경력무관) · 홈페이지 지원 · 주간 사무(교대·주말 언급 없음)",
-    fit:{edu:"ok", pay:"ok", payTxt:"초봉 4,000 추정", loc:"ok", locTxt:"경산(대구권)", week:"need"},
-    jp:"2.4", jpn:"210", bl:"미확인",
-    rev:"연결 8,550억(2025, +12.9%) / 별도 4,436억",
-    op:"연결 480억(2025) · 순이익 456억 · 부채비율 237%",
-    note:'신입 수시(~12/04)만 남음 — 경력분은 패스 확정(11/26). 리스크: 초임 미공개 · 잡플래닛 2.4 · 경산 40분.',
-    url:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55659850"
   },
   {
     id:"hwashin", name:"(주)화신", kind:"코스피 011690 · 자동차부품 · 대구 달서 성서",
@@ -421,9 +405,10 @@ const JOBS = [
   }
 ];
 
-/* ── 보류·제외 (11/30 18:00 누적 43건 = 11/29 42건 + 엘에스이모빌리티솔루션) ─────── */
+/* ── 보류·제외 (11/30 19:40 누적 44건 = 18:00 43건 + 일지테크 패스) ─────── */
 
 const ETC = [
+  {n:"(주)일지테크", s:"11월 사무직 수시채용 — 생산관리1팀·원자재관리팀(신입) · 경산 진량", d:"~12/04 마감 (사용자 패스)", w:"<b>11/30 19:31 사용자 패스 결정</b> — 잡플래닛 <b>2.4</b>(리뷰 210건)로 낮음. 초임 미공개·경산 40분도 겹쳐 지원하지 않음. 경력 사무직(11/26 마감) 패스에 이어 신입 수시분까지 추적 해제", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55659850"},
   {n:"엘에스이모빌리티솔루션(주)", s:"생산관리 추정 — 대졸4년↑·경력 년수무관 · 충북 청주 흥덕", d:"~12/25 (보류)", w:"대기업(LS그룹 계열)·요건은 부합하나 2025 <b>영업손실 -226억·순손실 -230억</b>(3년 연속 적자 확대)으로 기존 보류 기준(대진오토모티브 -82억) 초과 → 보류", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55670348"},
   {n:"도레이첨단소재(주)", s:"2026 하반기 채용 — 설비 운영·보전(동력/전력 유틸리티) · 구미 3공단", d:"~11/29 마감 (사용자 제외)", w:"<b>11/29 사용자 제외 결정</b> — 실제 직무가 동력·전력 유틸리티 설비 운영·보전(기계·전기 전공 필수)이라 생산관리·공정관리 아님. 초봉 4,000만·구미·주간 상주 요건은 맞았지만 직무 불일치", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55593408"},
   {n:"(주)이수페타시스", s:"2026 하반기 경력직 공개채용 · 대구 달성 논공", d:"~2027-01-02 (사용자 제외)", w:"11/24 <b>사용자 제외 결정</b> — 부문별 모집이라 생산관리 개설 미확인. 연봉 5,000만·대졸4년↑로 요건은 맞았으나 추적 해제", u:"https://www.saramin.co.kr/zf_user/jobs/relay/view?rec_idx=55465042"},
