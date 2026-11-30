@@ -1552,7 +1552,7 @@ function renderIsa(){
     <div class="card result"><div class="k">평가손익</div><div class="v" style="font-size:19.5px;${isaNeg(d.pl) ? "color:var(--red)" : "color:var(--green)"}">${d.pl || "–"}</div>
       <div class="s">${d.rate || ""}</div></div>
     <div class="card result"><div class="k">전일 대비</div><div class="v" style="font-size:19.5px;${isaNeg(d.day) ? "color:var(--red)" : "color:var(--green)"}">${d.day || "–"}</div>
-      <div class="s">${d.dayRate || ""} · 11/27 국내장</div></div>
+      <div class="s">${d.dayRate || ""} · 11/30 국내장</div></div>
     <div class="card result"><div class="k">물타기 신호</div><div class="v" style="color:var(--orange)">${sigOn}<small>/${sigTot}</small></div>
       <div class="s">${(sg.items || []).filter(x => !x.ok).map(x => x.t).join(" · ") || "전부 해소"}</div></div>`);
   setH("isaHoldCount", `${holds.length}종목 · 삼성증권 중개형 ISA`);
