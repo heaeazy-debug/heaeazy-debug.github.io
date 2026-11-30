@@ -535,6 +535,28 @@
     background:var(--chip-bg);border:1px solid var(--line);color:var(--sub2);white-space:nowrap}
   .chips span.own{color:#2554b8;background:#eef4ff;border-color:#c9dcff}
   [data-theme="dark"] .chips span.own{color:#a8c6ff;background:#1b2a45;border-color:#2b4470}
+
+  /* ── 채널별 신청·선정 ── */
+  .chx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 13px 9px;box-shadow:var(--shadow)}
+  .chx-h,.chx-r{display:grid;grid-template-columns:1fr 58px 44px;gap:6px;align-items:baseline}
+  .chx-h{padding:7px 0 5px;font-size:9.5px;font-weight:800;color:var(--sub);letter-spacing:-.1px;border-bottom:1px solid var(--line)}
+  .chx-h span:not(:first-child),.chx-v,.chx-w{text-align:right;font-variant-numeric:tabular-nums}
+  .chx-r{padding:5px 0;border-top:1px solid var(--line)}
+  .chx-r:nth-child(2){border-top:0}
+  .chx-n{min-width:0;font-size:12px;font-weight:800;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .chx-v{font-size:12px;font-weight:800;letter-spacing:-.3px;color:var(--text)}
+  .chx-v.sm{font-size:10.5px;font-weight:700;color:var(--sub)}
+  .chx-w{font-size:12px;font-weight:800;letter-spacing:-.3px;color:var(--sub)}
+  .chx-w.on{color:var(--green)}
+  .chx-f{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:10px;font-weight:600;color:var(--sub);letter-spacing:-.2px;line-height:1.45}
+
+  /* ── 블로그 발행 파이프라인 ── */
+  .bpl{display:flex;gap:8px;align-items:baseline;padding:6px 0;border-top:1px solid var(--line);font-size:11.5px;letter-spacing:-.2px;line-height:1.4}
+  .bpl:first-of-type{border-top:0;padding-top:2px}
+  .bpl-k{flex:0 0 56px;font-size:10px;font-weight:800;color:var(--sub);letter-spacing:-.2px}
+  .bpl-b{min-width:0;flex:1}
+  .bpl-b b{display:block;font-weight:800;letter-spacing:-.2px}
+  .bpl-b span{display:block;font-size:10.5px;font-weight:600;color:var(--sub2);letter-spacing:-.2px;margin-top:1px}
   .stknote{font-size:11.5px;color:var(--sub);letter-spacing:-.15px;line-height:1.5;margin-top:9px;
     padding-top:9px;border-top:1px dashed var(--line)}
 </style>
@@ -631,6 +653,26 @@
     <div class="rk-zero"><b>진행·확인 대기</b><span>레뷰 목록 90건 이후 판정 다음 회차 · SSG 로그아웃 인증 대기 · 강남맛집 2370397 다음 회차 · 지그재그 남은 의류 18건</span></div>
     <div class="rk-zero"><b>잔여 0</b><span>리뷰노트 21건·리뷰플레이스 6건 11/29 소진 · 스타일씨·클립뷰 후보 0</span></div>
     <div class="rk-zero"><b>통과 건 소진 (0건)</b><span id="rZero"></span></div>
+  </section>
+
+  <!-- 체험단 채널별 신청·선정 -->
+  <div class="sec-label">채널별 신청·선정 <span class="sub">· 11/30 12:46</span></div>
+  <section class="chx" aria-label="채널별 신청·선정 현황">
+    <div class="chx-h"><span>채널</span><span>신청</span><span>선정</span></div>
+    <div class="chx-r"><span class="chx-n">지그재그</span><span class="chx-v">314</span><span class="chx-w">0</span></div>
+    <div class="chx-r"><span class="chx-n">클라우드리뷰</span><span class="chx-v">118</span><span class="chx-w">0</span></div>
+    <div class="chx-r"><span class="chx-n">리뷰플레이스</span><span class="chx-v">108</span><span class="chx-w">0</span></div>
+    <div class="chx-r"><span class="chx-n">레뷰</span><span class="chx-v">68</span><span class="chx-w">0</span></div>
+    <div class="chx-r"><span class="chx-n">클립뷰</span><span class="chx-v">53</span><span class="chx-w">0</span></div>
+    <div class="chx-r"><span class="chx-n">스타일씨</span><span class="chx-v">44</span><span class="chx-w">—</span></div>
+    <div class="chx-r"><span class="chx-n">포포몬</span><span class="chx-v">42</span><span class="chx-w">0</span></div>
+    <div class="chx-r"><span class="chx-n">아싸뷰</span><span class="chx-v">40</span><span class="chx-w">0</span></div>
+    <div class="chx-r"><span class="chx-n">택배·뷰티의여왕</span><span class="chx-v">36</span><span class="chx-w on">1</span></div>
+    <div class="chx-r"><span class="chx-n">서울오빠</span><span class="chx-v">28</span><span class="chx-w">—</span></div>
+    <div class="chx-r"><span class="chx-n">체험뷰</span><span class="chx-v">24</span><span class="chx-w on">1</span></div>
+    <div class="chx-r"><span class="chx-n">강남맛집</span><span class="chx-v">18</span><span class="chx-w">0</span></div>
+    <div class="chx-r"><span class="chx-n">SSG 테스터존</span><span class="chx-v sm">확인 중</span><span class="chx-w">—</span></div>
+    <div class="chx-f">포포몬 미선정 25 · 레뷰 미선정 21 · SSG 발표 5건 미당첨 · 스타일씨 11/28 기준</div>
   </section>
 
   <!-- 상단 전체 합산 (한 세트) -->
@@ -973,6 +1015,12 @@
     <div class="mcard">
       <div class="mc-h"><div class="mc-name">블로그 hee_journal</div><div class="mc-val">12월 말</div></div>
       <div class="mc-b">1~2인 가구 살림·뷰티 리뷰 메인 + 생활·재테크 팁 서브 · 주 2회. 임시저장 3편(온포·알뜰폰·히카리)은 <b>발행만 직접</b> 누르면 됨.</div>
+    </div>
+    <div class="mcard">
+      <div class="mc-h"><div class="mc-name">발행 파이프라인</div><div class="mc-val">3단계</div></div>
+      <div class="bpl"><span class="bpl-k">임시저장</span><div class="bpl-b"><b>구미 상모동 히카리</b><span>사진 11 · 영상 3 · 19:39 초안 유지</span></div></div>
+      <div class="bpl"><span class="bpl-k">체험단 연동</span><div class="bpl-b"><b>유다의 어머니 12/04 · 잡스 바퀴살충제 12/10</b><span>리뷰 마감일</span></div></div>
+      <div class="bpl"><span class="bpl-k">자동 운영</span><div class="bpl-b"><b>이웃 공감·서이추</b><span>매일 22:00 실행 중</span></div></div>
     </div>
     <div class="mcard">
       <div class="mc-h"><div class="mc-name">크몽 생산관리 엑셀 템플릿</div><div class="mc-val">주제 선택 대기</div></div>
