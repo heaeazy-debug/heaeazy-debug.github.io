@@ -288,6 +288,32 @@
   .mc-b .o{color:var(--orange);font-weight:700}
   .mc-b .r{color:var(--red);font-weight:700}
 
+  /* ── 당첨 마감 D-Day ── */
+  .dtr{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 5px;box-shadow:var(--shadow);margin:0 0 10px}
+  .dtr-h{display:flex;align-items:baseline;gap:7px}
+  .dtr-h b{font-size:13.5px;font-weight:800;letter-spacing:-.35px}
+  .dtr-h span{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:-.2px;white-space:nowrap}
+  .dtr-i{padding:8px 0;border-top:1px solid var(--line)}
+  .dtr-i:first-of-type{border-top:0;padding-top:7px}
+  .dtr-t{display:flex;align-items:baseline;gap:8px;min-width:0}
+  .dtr-n{font-size:12.5px;font-weight:800;letter-spacing:-.35px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dtr-d{flex:0 0 auto;margin-left:auto;font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.2px;
+    border-radius:6px;padding:2px 6px;border:1px solid var(--line);background:var(--chip-bg);color:var(--sub2);white-space:nowrap}
+  .dtr-d.em{color:#b3261e;background:#fdecec;border-color:#f6cfcd}
+  .dtr-d.warn{color:#8a5a00;background:#fff5e0;border-color:#ffe2ad}
+  .dtr-d.ok{color:var(--green)}
+  [data-theme="dark"] .dtr-d.em{color:#ffb3b3;background:#3a1c1c;border-color:#5c2b29}
+  [data-theme="dark"] .dtr-d.warn{color:#ffd08a;background:#3a2c12;border-color:#5a4419}
+  .dtr-p{display:flex;align-items:center;gap:4px;margin-top:5px;min-width:0}
+  .dtr-p i{flex:0 0 auto;font-style:normal;font-size:9px;color:var(--sub);opacity:.65}
+  .stp{flex:0 0 auto;font-size:10px;font-weight:800;letter-spacing:-.2px;border-radius:5px;padding:2px 5px;
+    background:var(--chip-bg);border:1px solid var(--line);color:var(--sub)}
+  .stp.done{color:var(--sub2)}
+  .stp.on{background:#eef4ff;border-color:#c9dcff;color:#2554b8}
+  [data-theme="dark"] .stp.on{background:#1b2a45;border-color:#2b4470;color:#a8c6ff}
+  .dtr-c{margin-left:auto;min-width:0;padding-left:4px;font-size:10px;font-weight:700;color:var(--sub);letter-spacing:-.2px;
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
   /* ── 쿠팡 리뷰 점수·등수 추이 ── */
   .trc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;box-shadow:var(--shadow);margin-top:9px}
   .trc-h{display:flex;align-items:baseline;gap:8px}
@@ -315,6 +341,10 @@
   .cv .vl.hi{fill:var(--blue);font-weight:800}
   .cv .dl{font-size:9.5px;font-weight:700;fill:var(--sub);letter-spacing:-.2px}
   .cv .dl.hi{fill:var(--text);font-weight:800}
+  .cv .trk{fill:var(--chip-bg)}
+  .cv .s1{fill:var(--green)} .cv .s2{fill:var(--blue)} .cv .s3{fill:var(--purple)} .cv .s4{fill:var(--orange)}
+  .cv .lb{font-size:10px;font-weight:700;fill:var(--sub2);letter-spacing:-.2px}
+  .cv .nb{font-size:10px;font-weight:800;fill:var(--text);letter-spacing:-.3px;font-variant-numeric:tabular-nums}
   .rkc{display:flex;align-items:baseline;gap:6px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
   .rkc .a{font-size:11.5px;font-weight:800;letter-spacing:-.2px}
   .rkc .b{font-size:10px;font-weight:700;color:var(--sub);letter-spacing:-.2px}
@@ -550,6 +580,31 @@
 
   <button class="isachip" id="isaChip" type="button" aria-label="ISA 주식 보기"></button>
 
+  <!-- 당첨 마감 D-Day (도착 → 작성 → 완료) -->
+  <section class="dtr" aria-label="당첨 마감 D-Day">
+    <div class="dtr-h"><b>당첨 마감 D-Day</b><span>5건 · 12/04부터</span></div>
+    <div class="dtr-i">
+      <div class="dtr-t"><span class="dtr-n">체험뷰 유다의 어머니 (도서)</span><span class="dtr-d" data-due="2026-12-04">D-4</span></div>
+      <div class="dtr-p"><span class="stp on">도착</span><i>›</i><span class="stp">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">배송중 · 도서 후기</span></div>
+    </div>
+    <div class="dtr-i">
+      <div class="dtr-t"><span class="dtr-n">무신사 디에스앤더가 디베이저 2ml</span><span class="dtr-d" data-due="2026-12-07">D-7</span></div>
+      <div class="dtr-p"><span class="stp done">도착</span><i>›</i><span class="stp on">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">사진 필수 · 10,400원</span></div>
+    </div>
+    <div class="dtr-i">
+      <div class="dtr-t"><span class="dtr-n">택배의여왕 잡스 바퀴살충제</span><span class="dtr-d" data-due="2026-12-10">D-10</span></div>
+      <div class="dtr-p"><span class="stp done">도착</span><i>›</i><span class="stp on">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">영상 1 · 사진 15 · 800자</span></div>
+    </div>
+    <div class="dtr-i">
+      <div class="dtr-t"><span class="dtr-n">웹경품 투썸 1만 원권</span><span class="dtr-d ok">유효 2027-01-26</span></div>
+      <div class="dtr-p"><span class="stp done">수령</span><i>›</i><span class="stp done">완료</span><span class="dtr-c">후기 의무 없음</span></div>
+    </div>
+    <div class="dtr-i">
+      <div class="dtr-t"><span class="dtr-n">카카오 오르골 무드등</span><span class="dtr-d ok">완료</span></div>
+      <div class="dtr-p"><span class="stp done">도착</span><i>›</i><span class="stp done">작성</span><i>›</i><span class="stp done">완료</span><span class="dtr-c">후기 등록 완료</span></div>
+    </div>
+  </section>
+
   <div class="mtabs" role="tablist" aria-label="수익 보기">
     <button type="button" data-v="contest" aria-selected="true">체험단</button>
     <button type="button" data-v="money" aria-selected="false">포인트·리뷰</button>
@@ -559,32 +614,6 @@
 
   <div id="viewContest">
 
-  <!-- 당첨 후기 진행 (배송중 → 도착 → 초안 → 마감) -->
-  <section class="wtrack" aria-label="당첨 후기 진행 단계">
-    <div class="wt-h"><b>당첨 후기 3건</b><span>배송 → 초안 → 마감</span><span class="wt-n">등록 전 확인</span></div>
-    <div class="wt">
-      <div class="wt-b">
-        <div class="wt-t">체험뷰 유다의 어머니 <span class="wt-d">도서</span><span class="wt-d" data-due="2026-12-04">마감 12/04 · D-8</span></div>
-        <div class="steps"><span class="step done">당첨</span><span class="step on">배송중</span><span class="step">도착</span><span class="step">초안 → 등록</span><span class="step end" data-due="2026-12-04" data-due-fmt="step">마감 D-8</span></div>
-        <div class="wt-s">책이 아직 도착 전 — 도착하면 <b>초안·첨부를 확인받고</b> 등록</div>
-      </div>
-    </div>
-    <div class="wt">
-      <div class="wt-b">
-        <div class="wt-t">디에스앤더가 [샘플] 디베이저 2ml <span class="wt-d">11/26 도착</span><span class="wt-d" data-due="2026-12-07">마감 12/07</span></div>
-        <div class="steps"><span class="step done">당첨</span><span class="step done">배송</span><span class="step done">도착</span><span class="step on">초안 → 등록</span><span class="step end" data-due="2026-12-07" data-due-fmt="step">마감 D-7</span></div>
-        <div class="wt-s">무신사 판매가 10,400원 · <b>~에용</b>체 초안 · 확인 후 등록</div>
-      </div>
-    </div>
-    <div class="wt">
-      <div class="wt-b">
-        <div class="wt-t">잡스 바퀴살충제 캐치맨 울트라에어로솔 <span class="wt-d">택배의여왕</span><span class="wt-d" data-due="2026-12-10">마감 12/10 · D-10</span></div>
-        <div class="steps"><span class="step done">당첨</span><span class="step on">배송대기</span><span class="step">도착</span><span class="step">초안 → 등록</span><span class="step end" data-due="2026-12-10" data-due-fmt="step">마감 D-10</span></div>
-        <div class="wt-s">블로그 리뷰 · 마감 <b>12/10</b> — 영상 1개 필수 · 사진 15장 · 800자</div>
-      </div>
-    </div>
-  </section>
-  <div class="sum-note">※ 웹 경품 당첨 <b>투썸플레이스 1만원권</b>은 후기 의무 없음 · 유효기간 2027-01-26</div>
   <!-- 남은 신청 가능 (신청 대기) -->
   <div class="sec-label">남은 신청 가능 <span class="sub">· 2026-11-30 기준</span></div>
   <section class="remain" aria-label="남은 신청 가능 건수">
@@ -770,6 +799,30 @@
         <div class="s">이벤트·출석·클릭 <b>426</b> + 리뷰 <b>1,750</b> + 틱톡라이트 전환 <b>5,000</b> · 결제적립 <b>11,823</b> 제외 → 포인트 9,081원</div>
       </div>
     </section>
+
+    <div class="sec-label">11월 짠테크 수익 <span class="sub">· 실측 누적</span></div>
+    <div class="trc">
+      <div class="trc-h"><div class="trc-t">11월 수익 구성</div><div class="trc-w">항목별 · 11/30 기준</div></div>
+      <svg class="cv" viewBox="0 0 330 126" role="img" aria-label="11월 수익: 체험단 가액 71,720원, 네이버페이 적립 39,316원, 웹 경품 10,000원, 출석 포인트 610P">
+        <rect class="trk" x="86" y="7" width="176" height="13" rx="3.5"/>
+        <rect class="s1" x="86" y="7" width="176" height="13" rx="3.5"/>
+        <text class="lb" x="0" y="18">체험단 가액</text>
+        <text class="nb" x="326" y="18" text-anchor="end">71,720원</text>
+        <rect class="trk" x="86" y="37" width="176" height="13" rx="3.5"/>
+        <rect class="s2" x="86" y="37" width="96.5" height="13" rx="3.5"/>
+        <text class="lb" x="0" y="48">네이버페이</text>
+        <text class="nb" x="326" y="48" text-anchor="end">39,316원</text>
+        <rect class="trk" x="86" y="67" width="176" height="13" rx="3.5"/>
+        <rect class="s3" x="86" y="67" width="24.5" height="13" rx="3.5"/>
+        <text class="lb" x="0" y="78">웹 경품</text>
+        <text class="nb" x="326" y="78" text-anchor="end">10,000원</text>
+        <rect class="trk" x="86" y="97" width="176" height="13" rx="3.5"/>
+        <rect class="s4" x="86" y="97" width="4" height="13" rx="2"/>
+        <text class="lb" x="0" y="108">출석 포인트</text>
+        <text class="nb" x="326" y="108" text-anchor="end">610P</text>
+      </svg>
+      <div class="trc-f">네이버페이는 11월 적립 화면 기준(결제적립 11,823 포함) · 순수 7,178만 부수익 합산 · 1P=1원</div>
+    </div>
 
     <div class="sec-label">리뷰 포인트 현황</div>
     <div class="mcard">
@@ -1131,17 +1184,18 @@ themeBtn.addEventListener("click", () => {
   setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
 });
 
-/* ── 당첨 후기 마감 D-day — 기준일 대비 남은 날로 계산해 D-3 이하면 긴급 색 ── */
+/* ── 당첨 마감 D-day — 오늘 기준 남은 날 계산, D-3 이하 긴급 · D-4~7 임박 색 ── */
 (function postDue(){
-  const base = new Date("2026-11-30T00:00:00+09:00");
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   document.querySelectorAll("[data-due]").forEach(el => {
-    const due = new Date(el.dataset.due + "T00:00:00+09:00");
+    const due = new Date(el.dataset.due + "T00:00:00");
     if(isNaN(due.getTime())) return;
     const n = Math.round((due - base) / 86400000);
-    const md = el.dataset.due.slice(5).replace("-", "/");
     const left = n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "+" + Math.abs(n);
-    el.textContent = el.dataset.dueFmt === "step" ? "마감 " + left : "마감 " + md + " · " + left;
-    if(n <= 3) el.classList.add("em");
+    el.textContent = left;
+    el.classList.toggle("em", n <= 3);
+    el.classList.toggle("warn", n > 3 && n <= 7);
   });
 })();
 
@@ -1479,7 +1533,7 @@ let ARCH_LATEST = "2026-11-26";
 let archCur = null, archStockSel = null;
 
 function archToggle(on){
-  [".mtabs", ".hero1", ".isachip", ".wtrack", "#viewContest", "#viewMoney", "#viewIsa", "#viewBiz"].forEach(s => {
+  [".mtabs", ".hero1", ".isachip", ".dtr", "#viewContest", "#viewMoney", "#viewIsa", "#viewBiz"].forEach(s => {
     const el = document.querySelector(s);
     if(el) el.classList.toggle("hidden", on);
   });

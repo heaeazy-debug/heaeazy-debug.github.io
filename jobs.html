@@ -58,6 +58,23 @@
   .c-green{color:var(--green)}.c-orange{color:var(--orange)}.c-blue{color:var(--blue)}.c-red{color:var(--red)}
   .sec-label{font-size:12px;font-weight:700;color:var(--sub);letter-spacing:.2px;margin:20px 2px 8px;display:flex;align-items:center;gap:6px}
   .sec-label span{font-weight:500}
+  /* ── 지원 현황 칸반 ────────────────────────────── */
+  .kb{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 13px 6px;box-shadow:var(--shadow);margin:0 0 12px}
+  .kb-s{display:flex;gap:5px;margin-bottom:8px}
+  .kbs{flex:1;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:-.2px;border-radius:8px;padding:5px 2px;
+    border:1px solid var(--line);background:var(--chip-bg);color:var(--sub);white-space:nowrap}
+  .kbs b{margin-left:3px;font-variant-numeric:tabular-nums}
+  .kbs.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+  .kb-g + .kb-g{margin-top:8px;padding-top:8px;border-top:1px solid var(--line)}
+  .kb-h{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:800;letter-spacing:-.2px;margin-bottom:1px}
+  .kb-h b{margin-left:auto;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums}
+  .kbd{flex:0 0 auto;width:6px;height:6px;border-radius:50%;background:var(--sub)}
+  .kbd.p{background:var(--blue)} .kbd.s{background:var(--orange)} .kbd.w{background:var(--green)}
+  .kb-c{display:flex;align-items:center;gap:8px;padding:4px 0}
+  .kb-n{min-width:0;font-size:12px;font-weight:800;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .kb-d{flex:0 0 auto;margin-left:auto;font-size:10.5px;font-weight:800;letter-spacing:-.2px;color:var(--sub2);
+    font-variant-numeric:tabular-nums;white-space:nowrap}
+  .kb-d.urgent{color:var(--red)} .kb-d.soon{color:var(--orange)}
   .controls{position:sticky;top:0;z-index:20;background:var(--bg);padding:10px 0 8px;margin-top:18px}
   /* ── 상태 필터 칩 ─────────────────────────────────────── */
   .fbar{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -230,6 +247,9 @@
     <div class="card"><div class="k">내 표시</div><div class="v" id="vMine">0<small>/8</small></div><div class="s">관심 · 지원완료 · 패스 저장</div></div>
     <div class="card"><div class="k">요건 리스크</div><div class="v c-orange">5<small>건</small></div><div class="s">직무 불일치 2 · 교대 미기재 2 · 급여 미기재 1</div></div>
   </div>
+
+  <div class="sec-label" id="kbLabel">지원 현황 <span class="sub">· 11/30 기준 · 제출 기록 없음</span></div>
+  <section class="kb" id="jobKanban" aria-label="지원 현황"></section>
 
   <div class="controls">
     <div class="fbar" role="tablist" aria-label="상태 필터">
@@ -595,6 +615,34 @@ themeBtn.addEventListener("click", () => setTheme(root.getAttribute("data-theme"
 
 render();
 
+/* ── 지원 현황 칸반 — 지원 예정 / 서류 제출 / 결과 대기 ─────────── */
+const APPLY_ST = [
+  ["plan", "지원 예정", "p"],
+  ["submit", "서류 제출", "s"],
+  ["wait", "결과 대기", "w"]
+];
+const APPLY = {};   /* 제출·결과 기록이 생기면 id: "submit" | "wait" 로 적는다 */
+function renderKanban(){
+  const box = document.getElementById("jobKanban");
+  if(!box) return;
+  const st = j => APPLY[j.id] || "plan";
+  const cnt = {};
+  APPLY_ST.forEach(x => cnt[x[0]] = 0);
+  JOBS.forEach(j => cnt[st(j)] = (cnt[st(j)] || 0) + 1);
+  const strip = APPLY_ST.map(x => `<span class="kbs${cnt[x[0]] ? " on" : ""}">${x[1]}<b>${cnt[x[0]]}</b></span>`).join("");
+  const groups = APPLY_ST.filter(x => cnt[x[0]]).map(x => {
+    const rows = JOBS.filter(j => st(j) === x[0]).sort((a, b) => (a.end || "9999").localeCompare(b.end || "9999"));
+    return `<div class="kb-g"><div class="kb-h"><span class="kbd ${x[2]}"></span>${x[1]}<b>${cnt[x[0]]}건</b></div>
+      ${rows.map(j => {
+        const d = j.pass ? {text: "패스", cls: "over"} : dday(j.end);
+        return `<div class="kb-c"><span class="kb-n">${j.name}</span><span class="kb-d ${d.cls}">${d.text}</span></div>`;
+      }).join("")}
+    </div>`;
+  }).join("");
+  box.innerHTML = `<div class="kb-s">${strip}</div>${groups}`;
+}
+renderKanban();
+
 /* ── 날짜별 기록(아카이브) ───────────────────────────────── */
 const ARCH_BOX   = document.getElementById("archiveView");
 const archSel    = document.getElementById("dateSel");
@@ -606,7 +654,7 @@ const FOOT_LIVE = pageFooter ? pageFooter.innerHTML : "";
 let ARCH_LATEST = "2026-11-24";
 
 function archToggle(on){
-  [".condbar", "#kpiGrid", ".controls", "#list", "#empty", "#etcLabel", "details.etc", "#jobsInfo"].forEach(sel => {
+  [".condbar", "#kpiGrid", "#kbLabel", "#jobKanban", ".controls", "#list", "#empty", "#etcLabel", "details.etc", "#jobsInfo"].forEach(sel => {
     const el = document.querySelector(sel);
     if(el) el.classList.toggle("hidden", on);
   });

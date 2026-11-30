@@ -176,6 +176,23 @@
   [data-theme="dark"] .hb.w{color:#ffd08a;background:#3a2c12;border-color:#5a4419}
   [data-theme="dark"] .hb.r{color:#ffb3b3;background:#3a1c1c;border-color:#5c2b29}
   /* ── 날짜 선택기 · 과거 기록 ─────────────────────────── */
+  /* ── 12월 카운트다운 ── */
+  .cd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 4px;box-shadow:var(--shadow);margin:0 0 12px}
+  .cd-h{display:flex;align-items:baseline;gap:7px}
+  .cd-h b{font-size:13.5px;font-weight:800;letter-spacing:-.35px}
+  .cd-h span{margin-left:auto;font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:-.2px;white-space:nowrap}
+  .cd-i{display:flex;align-items:center;gap:9px;padding:8px 0;border-top:1px solid var(--line)}
+  .cd-i:first-of-type{border-top:0;padding-top:7px}
+  .cd-b{flex:1;min-width:0}
+  .cd-t{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cd-s{display:block;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:-.2px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cd-d{flex:0 0 auto;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.4px;
+    border-radius:8px;padding:4px 8px;border:1px solid var(--line);background:var(--chip-bg);color:var(--sub2);white-space:nowrap}
+  .cd-d.em{color:#b3261e;background:#fdecec;border-color:#f6cfcd}
+  .cd-d.warn{color:#8a5a00;background:#fff5e0;border-color:#ffe2ad}
+  [data-theme="dark"] .cd-d.em{color:#ffb3b3;background:#3a1c1c;border-color:#5c2b29}
+  [data-theme="dark"] .cd-d.warn{color:#ffd08a;background:#3a2c12;border-color:#5a4419}
+
   .datebar{display:flex;align-items:center;gap:8px;margin:0 0 10px}
   .datebar .dl{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:-.1px}
   .datebar select{flex:1 1 auto;min-width:0;max-width:100%;appearance:none;-webkit-appearance:none;
@@ -270,6 +287,22 @@
   <div id="archiveView" class="hidden"></div>
 
   <div id="liveView">
+    <section class="cd" aria-label="12월 카운트다운">
+      <div class="cd-h"><b>12월 카운트다운</b><span>3건</span></div>
+      <div class="cd-i">
+        <div class="cd-b"><span class="cd-t">쿠팡체험단 오픈</span><span class="cd-s">12/01(화) 16:00 · 식품 우선</span></div>
+        <span class="cd-d" data-due="2026-12-01">D-1</span>
+      </div>
+      <div class="cd-i">
+        <div class="cd-b"><span class="cd-t">JLPT N1 시험</span><span class="cd-s">12/06(일) 09:40 입실 · 금오공업고</span></div>
+        <span class="cd-d" data-due="2026-12-06">D-6</span>
+      </div>
+      <div class="cd-i">
+        <div class="cd-b"><span class="cd-t">고향사랑기부 10만 원</span><span class="cd-s">우기 명의 · 피자 회신 대기</span></div>
+        <span class="cd-d" data-due="2026-12-31">D-31</span>
+      </div>
+    </section>
+
     <div id="decide"></div>
     <div id="tl3"></div>
 
@@ -822,6 +855,20 @@ setTheme(saved);
 themeBtn.addEventListener("click", () => {
   setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
 });
+
+/* ── 12월 카운트다운 D-day — 오늘 기준 남은 날, D-3 이하 긴급 · D-4~7 임박 색 ── */
+(function dueChips(){
+  const now = new Date();
+  const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  document.querySelectorAll("[data-due]").forEach(el => {
+    const due = new Date(el.dataset.due + "T00:00:00");
+    if(isNaN(due.getTime())) return;
+    const n = Math.round((due - base) / 86400000);
+    el.textContent = n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "+" + Math.abs(n);
+    el.classList.toggle("em", n <= 3);
+    el.classList.toggle("warn", n > 3 && n <= 7);
+  });
+})();
 
 /* ── 과거 기록 ─────────────────────────────────────────── */
 const ARCH_BOX   = document.getElementById("archiveView");

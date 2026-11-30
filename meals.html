@@ -351,6 +351,23 @@
   .fbox .fb-body{padding:0 13px 8px}
 
   /* ── 날짜 선택기 · 과거 기록 ─────────────────────────── */
+  /* ── 냉장고 소비기한 임박 ── */
+  .fx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);margin:0 0 9px}
+  .fx-h{display:flex;align-items:baseline;gap:6px;margin-bottom:6px}
+  .fx-h b{font-size:12px;font-weight:800;letter-spacing:-.3px}
+  .fx-h span{margin-left:auto;font-size:10px;font-weight:700;color:var(--sub);letter-spacing:-.2px;white-space:nowrap}
+  .fx-c{display:flex;flex-wrap:wrap;gap:5px}
+  .fx-i{display:inline-flex;align-items:baseline;gap:4px;font-size:11px;font-weight:800;letter-spacing:-.2px;
+    border-radius:8px;padding:4px 8px;border:1px solid var(--line);background:var(--chip-bg);color:var(--sub2);white-space:nowrap}
+  .fx-i b{font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
+  .fx-i.u{border-color:#f6cfcd;background:#fdecec;color:#8f1f18}
+  .fx-i.u b{color:#b3261e}
+  .fx-i.s{border-color:#ffe2ad;background:#fff5e0;color:#7a5000}
+  .fx-i.s b{color:#8a5a00}
+  [data-theme="dark"] .fx-i.u{border-color:#5c2b29;background:#3a1c1c;color:#ffc9c9}
+  [data-theme="dark"] .fx-i.u b{color:#ffb3b3}
+  [data-theme="dark"] .fx-i.s{border-color:#5a4419;background:#3a2c12;color:#ffe0ad}
+  [data-theme="dark"] .fx-i.s b{color:#ffd08a}
   .datebar{display:flex;align-items:center;gap:8px;margin:0 0 10px}
   .datebar .dl{flex:0 0 auto;font-size:12px;font-weight:700;color:var(--sub);letter-spacing:-.1px}
   .datebar select{flex:1 1 auto;min-width:0;max-width:100%;appearance:none;-webkit-appearance:none;
@@ -399,6 +416,18 @@
   </div>
 
   <div id="archiveView" class="hidden"></div>
+
+  <!-- 냉장고 소비기한 임박 · 5종 -->
+  <section class="fx" id="fridgeChip" aria-label="냉장고 소비기한 임박">
+    <div class="fx-h"><b>냉장고 임박</b><span>11/29 재고 · 71종</span></div>
+    <div class="fx-c">
+      <span class="fx-i u">우삼겹 <b>D+10</b></span>
+      <span class="fx-i u">쯔유 <b>D+14</b></span>
+      <span class="fx-i u">멸치액젓 <b>D+15</b></span>
+      <span class="fx-i u">땅콩버터 <b>D+15</b></span>
+      <span class="fx-i s">부침가루 <b>D-18</b></span>
+    </div>
+  </section>
 
   <div class="tabwrap">
     <div class="mtabs" role="tablist" aria-label="식단 보기">
@@ -1130,7 +1159,7 @@ const FOOT_LIVE = pageFooter ? pageFooter.innerHTML : "";
 let ARCH_LATEST = "2026-11-24";
 
 function archToggle(on){
-  [".tabwrap", "#panel-shop", "#panel-fridge", "#panel-an"].forEach(sel => {
+  [".tabwrap", ".fx", "#panel-shop", "#panel-fridge", "#panel-an"].forEach(sel => {
     const el = document.querySelector(sel);
     if(el) el.classList.toggle("hidden", on);
   });
