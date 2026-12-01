@@ -313,6 +313,9 @@
   [data-theme="dark"] .stp.on{background:#1b2a45;border-color:#2b4470;color:#a8c6ff}
   .dtr-c{margin-left:auto;min-width:0;padding-left:4px;font-size:10px;font-weight:700;color:var(--sub);letter-spacing:-.2px;
     overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dtr-g{font-size:10px;font-weight:800;color:var(--sub);letter-spacing:-.2px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
+  .dtr-g:first-of-type{margin-top:4px;padding-top:0;border-top:0}
+  .dtr-g + .dtr-i{border-top:0;padding-top:4px}
 
   /* ── 쿠팡 리뷰 점수·등수 추이 ── */
   .trc{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px 12px;box-shadow:var(--shadow);margin-top:9px}
@@ -603,9 +606,15 @@
 
   <button class="isachip" id="isaChip" type="button" aria-label="ISA 주식 보기"></button>
 
-  <!-- 당첨 마감 D-Day (도착 → 작성 → 완료) -->
+  <!-- 당첨 마감 D-Day (12월 당첨 · 11월 당첨 구분) -->
   <section class="dtr" aria-label="당첨 마감 D-Day">
-    <div class="dtr-h"><b>당첨 마감 D-Day</b><span>5건 · 12/04부터</span></div>
+    <div class="dtr-h"><b>당첨 마감 D-Day</b><span>12월 1건 · 11월 5건</span></div>
+    <div class="dtr-g">12월 당첨</div>
+    <div class="dtr-i">
+      <div class="dtr-t"><span class="dtr-n">클라우드리뷰 레더포스1 클리너 (가죽시트)</span><span class="dtr-d warn">마감 미정</span></div>
+      <div class="dtr-p"><span class="stp on">선정</span><i>›</i><span class="stp">전자서명</span><i>›</i><span class="stp">작성</span><span class="dtr-c">12/01 08:59 · 전자서명 필요</span></div>
+    </div>
+    <div class="dtr-g">11월 당첨 · 리뷰 진행 3건</div>
     <div class="dtr-i">
       <div class="dtr-t"><span class="dtr-n">체험뷰 유다의 어머니 (도서)</span><span class="dtr-d" data-due="2026-12-04">D-4</span></div>
       <div class="dtr-p"><span class="stp on">도착</span><i>›</i><span class="stp">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">배송중 · 도서 후기</span></div>
@@ -618,6 +627,7 @@
       <div class="dtr-t"><span class="dtr-n">택배의여왕 잡스 바퀴살충제</span><span class="dtr-d" data-due="2026-12-10">D-10</span></div>
       <div class="dtr-p"><span class="stp done">도착</span><i>›</i><span class="stp on">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">영상 1 · 사진 15 · 800자</span></div>
     </div>
+    <div class="dtr-g">11월 당첨 · 완료 2건</div>
     <div class="dtr-i">
       <div class="dtr-t"><span class="dtr-n">웹경품 투썸 1만 원권</span><span class="dtr-d ok">유효 2027-01-26</span></div>
       <div class="dtr-p"><span class="stp done">수령</span><i>›</i><span class="stp done">완료</span><span class="dtr-c">후기 의무 없음</span></div>
@@ -657,11 +667,11 @@
   </section>
 
   <!-- 체험단 채널별 신청·선정 -->
-  <div class="sec-label">채널별 신청·선정 <span class="sub">· 12/01 08:19 최종</span></div>
+  <div class="sec-label">채널별 신청·선정 <span class="sub">· 12/01 08:59 선정 반영</span></div>
   <section class="chx" aria-label="채널별 신청·선정 현황">
     <div class="chx-h"><span>채널</span><span>신청</span><span>선정</span></div>
     <div class="chx-r"><span class="chx-n">지그재그</span><span class="chx-v">357</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">클라우드리뷰</span><span class="chx-v">126</span><span class="chx-w">0</span></div>
+    <div class="chx-r"><span class="chx-n">클라우드리뷰</span><span class="chx-v">125</span><span class="chx-w on">1</span></div>
     <div class="chx-r"><span class="chx-n">리뷰플레이스</span><span class="chx-v">109</span><span class="chx-w">0</span></div>
     <div class="chx-r"><span class="chx-n">레뷰</span><span class="chx-v">68</span><span class="chx-w">0</span></div>
     <div class="chx-r"><span class="chx-n">클립뷰</span><span class="chx-v">54</span><span class="chx-w">—</span></div>
@@ -687,18 +697,18 @@
     </div>
     <div class="card result">
       <div class="k">발표 완료</div>
-      <div class="v c-blue" id="vDone">247</div>
-      <div class="s">지그재그 <b>69</b> · 무신사 <b>66</b> · 레뷰 <b>35</b> · 택배의여왕 <b>21</b> · 링블 <b>12</b> · 11번가 <b>12</b> · 체험뷰 <b>11</b> · SSG <b>8</b> · 네이버+ <b>4</b> · 스타일씨 <b>4</b> · 리뷰노트 <b>3</b> · 카카오 <b>1</b> · <b>웹 경품 1</b>(투썸)</div>
+      <div class="v c-blue" id="vDone">248</div>
+      <div class="s">지그재그 <b>69</b> · 무신사 <b>66</b> · 레뷰 <b>35</b> · 택배의여왕 <b>21</b> · 링블 <b>12</b> · 11번가 <b>12</b> · 체험뷰 <b>11</b> · SSG <b>8</b> · 네이버+ <b>4</b> · 스타일씨 <b>4</b> · 리뷰노트 <b>3</b> · 클라우드리뷰 <b>1</b> · 카카오 <b>1</b> · <b>웹 경품 1</b>(투썸)</div>
     </div>
     <div class="card result">
       <div class="k">당첨</div>
-      <div class="v c-green" id="vWin">5</div>
-      <div class="s">카카오 오르골 무드등 <b>33,900원</b> · 무신사 디에스앤더가 [샘플] 디베이저 2ml <b>10,400원</b>(무신사 판매가) · 체험뷰 유다의 어머니(도서) <b>16,650원</b>(4대 서점 판매가) · 택배의여왕 잡스 바퀴살충제 <b>10,770원</b>(에누리 최저가·1개) · <b>웹 경품 투썸플레이스 1만원권 10,000원</b>(11/27)</div>
+      <div class="v c-green" id="vWin">6</div>
+      <div class="s"><b>12월 1건</b> 클라우드리뷰 레더포스1 클리너 · <b>11월 5건</b>(오르골 33,900 · 디베이저 10,400 · 도서 16,650 · 잡스 10,770 · 투썸 10,000)</div>
     </div>
     <div class="card result">
       <div class="k">당첨률</div>
-      <div class="v c-green" id="vRate">2.0<small>%</small></div>
-      <div class="s">5 ÷ 247</div>
+      <div class="v c-green" id="vRate">2.4<small>%</small></div>
+      <div class="s">누적 6 ÷ 248 · 12월 1 ÷ 126(0.8%)</div>
     </div>
     <div class="card wide">
       <div class="k">발표 대기</div>
@@ -708,7 +718,7 @@
     <div class="card wide">
       <div class="k">대표 할 일</div>
       <div class="v c-purple" id="vTodo">5</div>
-      <div class="s">엔키 청약 09:30 알림 · SSG 09:00 점검 후 발표 2건 · 7건 결정 대기</div>
+      <div class="s">엔키 청약 09:30 알림 · SSG 09:00 점검 후 발표 2건 · 클라우드리뷰 전자서명 · 7건 결정 대기</div>
     </div>
   </section>
 
@@ -741,7 +751,7 @@
       <div class="todo-item">
         <div class="todo-num">!</div>
         <div>
-          <div class="todo-t">오늘 +157 — 07:15 회차 최종 157건 · 신규 당첨 0</div>
+          <div class="todo-t">오늘 +157 — 07:15 회차 최종 157건 · 08:59 클라우드리뷰 선정 1</div>
           <div class="todo-d">지그재그 43 · 클라우드리뷰 48 · 리뷰노트 20 · 레뷰 14 · 스타일씨 7 · 택배의여왕 5 · 링블 4 · 11번가 4 · 리뷰플레이스 3 · 강남맛집 3 · 체험뷰 2 · 아싸뷰·티블·서울오빠·클립뷰 각 1. 포포몬 0(프로필 0%·SNS 팝업 차단) · SSG 참여 13(09:00 점검 후).</div>
         </div>
       </div>
@@ -820,7 +830,7 @@
       <div class="card result">
         <div class="k">체험단 당첨 가치</div>
         <div class="v c-green">71,720<small>원</small></div>
-        <div class="s">오르골 무드등 33,900 + 디베이저 2ml 10,400(무신사 판매가) + 도서 16,650(4대 서점 판매가) + 잡스 10,770(에누리 최저가·1개) = 가액 확인 4건 (체험단 당첨 4건)</div>
+        <div class="s">오르골 무드등 33,900 + 디베이저 2ml 10,400(무신사 판매가) + 도서 16,650(4대 서점 판매가) + 잡스 10,770(에누리 최저가·1개) = 가액 확인 4건(11월) · 12월 1건(레더포스1 클리너)은 가액 미정</div>
       </div>
       <div class="card result">
         <div class="k">웹 경품 당첨 가치</div>
@@ -1062,7 +1072,7 @@
     <div class="stknote">부업은 <b>12월 중순 JLPT 이후</b> 순서로 진행 · 진행 상태는 그때그때 이 탭에서 갱신</div>
   </div><!-- /viewBiz -->
 
-  <footer>2026-12-01 08:20 기준 · 총 <b>2,607건</b>(오늘 +157) · 당첨 5건 · 다음 갱신 12/01 18:00 · 검색 비공개 페이지</footer>
+  <footer>2026-12-01 09:05 기준 · 총 <b>2,607건</b>(오늘 +157) · 당첨 6건(12월 1 · 11월 5) · 다음 갱신 12/01 18:00 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
@@ -1084,7 +1094,7 @@ const CHANNELS = [
   {name:"스타일씨", group:"contest", owners:["콩떡"], c13:true, total:59, done:4, wait:55, win:0, today:7, ann:"캠페인별", status:"신청중 31 · 선정 0", st:"", exclude:"42", note:"오늘 +7 · 신청중 31(기간종료 12) · 12/01 발표 5건 11:00 공개"},
   {name:"SSG 테스터존", group:"contest", owners:["콩떡"], c13:true, total:13, done:8, wait:5, win:0, today:0, ann:"12/01", status:"참여 13 · 09:00 점검 후", st:"fail", exclude:"—", note:"법인 분할 시스템 전환으로 09:00까지 정기점검 · 발표 2건 09:00 후 확인"},
   {name:"아싸뷰", group:"contest", owners:["콩떡"], c13:true, total:43, done:0, wait:43, win:0, today:1, ann:"캠페인별", status:"선정대기 41 · 미션 0", st:"", exclude:"14", note:"오늘 +1 · 선정대기 41(모집중 31·종료 9)"},
-  {name:"클라우드리뷰", group:"contest", owners:["콩떡"], c13:false, total:294, done:0, wait:294, win:0, today:48, ann:"캠페인별", status:"신청중 126 · 선정 0", st:"always", exclude:"안경 1", note:"오늘 +48 · 신청중 126 · 선정 0"},
+  {name:"클라우드리뷰", group:"contest", owners:["콩떡"], c13:false, total:294, done:1, wait:293, win:1, today:48, ann:"캠페인별", status:"신청중 125 · 선정 1", st:"win", exclude:"안경 1", note:"오늘 +48 · 신청중 125 · 선정 1(레더포스1 클리너 12/01 08:59 · 전자서명 필요)"},
   {name:"카카오 선물하기", group:"contest", owners:["인절미"], c13:false, total:483, done:null, wait:null, win:1, today:0, ann:"11/27~12/01", status:"당첨 1", st:"win", exclude:"107", note:"APPLIED 483 · 당첨 1(오르골)"},
   {name:"포포몬", group:"contest", owners:["인절미","콩떡"], c13:false, total:44, done:0, wait:44, win:0, today:0, ann:"—", status:"프로필 0% · SNS 팝업 차단", st:"", exclude:"—", note:"hee_journal 블로그 등록 시 후보 15건 즉시 신청 가능 · 350981 회신 6일째"},
   {name:"놀러와체험단", group:"contest", owners:["인절미"], c13:false, total:7, done:0, wait:7, win:0, today:0, ann:"—", status:"대기", st:"", exclude:"—", note:"신청 7 · 선정 0"},
