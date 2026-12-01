@@ -667,7 +667,7 @@
   </section>
 
   <!-- 체험단 채널별 신청·선정 -->
-  <div class="sec-label">채널별 신청·선정 <span class="sub">· 12/01 08:59 선정 반영</span></div>
+  <div class="sec-label">채널별 신청·선정 <span class="sub">· 12/01 17:40 기준</span></div>
   <section class="chx" aria-label="채널별 신청·선정 현황">
     <div class="chx-h"><span>채널</span><span>신청</span><span>선정</span></div>
     <div class="chx-r"><span class="chx-n">지그재그</span><span class="chx-v">357</span><span class="chx-w">0</span></div>
@@ -1091,8 +1091,8 @@ const CHANNELS = [
   {name:"강남맛집", group:"contest", owners:["콩떡"], c13:true, total:28, done:0, wait:28, win:0, today:4, ann:"11/30~", status:"신청 13 · 선정 0", st:"", exclude:"—", note:"오늘 +4 · 산삼주(2374484) 신청 · 굴구이·오르골·자이로볼 3건 제외"},
   {name:"리뷰플레이스", group:"contest", owners:["콩떡"], c13:true, total:114, done:0, wait:114, win:0, today:3, ann:"캠페인별", status:"신청 109 · 선정 0", st:"", exclude:"14", note:"오늘 +3 · 코웨이 322145 취소 완료 · 미처리 0"},
   {name:"11번가", group:"contest", owners:["콩떡"], c13:true, total:31, done:12, wait:19, win:0, today:4, ann:"캠페인별", status:"신청 15 · 미당첨 12 · 당첨 0", st:"fail", exclude:"—", note:"오늘 +4 · 전체 27 = 신청 15 + 미당첨 12"},
-  {name:"스타일씨", group:"contest", owners:["콩떡"], c13:true, total:59, done:4, wait:55, win:0, today:7, ann:"캠페인별", status:"신청중 31 · 선정 0", st:"", exclude:"42", note:"오늘 +7 · 신청중 31(기간종료 12) · 12/01 발표 5건 11:00 공개"},
-  {name:"SSG 테스터존", group:"contest", owners:["콩떡"], c13:true, total:13, done:8, wait:5, win:0, today:0, ann:"12/01", status:"참여 13 · 09:00 점검 후", st:"fail", exclude:"—", note:"법인 분할 시스템 전환으로 09:00까지 정기점검 · 발표 2건 09:00 후 확인"},
+  {name:"스타일씨", group:"contest", owners:["콩떡"], c13:true, total:59, done:4, wait:55, win:0, today:7, ann:"캠페인별", status:"신청중 31 · 선정 0", st:"", exclude:"42", note:"오늘 +7 · 신청중 31(기간종료 12) · 발표 5건 미확인"},
+  {name:"SSG 테스터존", group:"contest", owners:["콩떡"], c13:true, total:13, done:8, wait:5, win:0, today:0, ann:"12/01", status:"참여 13 · 발표 미확인", st:"", exclude:"—", note:"발표 2건 미확인 · 오후 회차 미실행으로 이월"},
   {name:"아싸뷰", group:"contest", owners:["콩떡"], c13:true, total:43, done:0, wait:43, win:0, today:1, ann:"캠페인별", status:"선정대기 41 · 미션 0", st:"", exclude:"14", note:"오늘 +1 · 선정대기 41(모집중 31·종료 9)"},
   {name:"클라우드리뷰", group:"contest", owners:["콩떡"], c13:false, total:294, done:1, wait:293, win:1, today:48, ann:"캠페인별", status:"신청중 126 · 선정 1(동의서작성)", st:"win", exclude:"안경 1", note:"오늘 +48 · 신청중 126 · 선정 1(레더포스1 클리너 12/01 08:59 · 마감 12/08 · 26,000원 · 전자서명 필요)"},
   {name:"카카오 선물하기", group:"contest", owners:["인절미"], c13:false, total:483, done:null, wait:null, win:1, today:0, ann:"11/27~12/01", status:"당첨 1", st:"win", exclude:"107", note:"APPLIED 483 · 당첨 1(오르골)"},
@@ -1593,7 +1593,7 @@ function renderIsa(){
     <div class="card result"><div class="k">평가손익</div><div class="v" style="font-size:19.5px;${isaNeg(d.pl) ? "color:var(--red)" : "color:var(--green)"}">${d.pl || "–"}</div>
       <div class="s">${d.rate || ""}</div></div>
     <div class="card result"><div class="k">전일 대비</div><div class="v" style="font-size:19.5px;${isaNeg(d.day) ? "color:var(--red)" : "color:var(--green)"}">${d.day || "–"}</div>
-      <div class="s">${d.dayRate || ""} · 11/30 국내장</div></div>
+      <div class="s">${d.dayRate || ""} · 12/01 국내장</div></div>
     <div class="card result"><div class="k">물타기 신호</div><div class="v" style="color:var(--orange)">${sigOn}<small>/${sigTot}</small></div>
       <div class="s">${(sg.items || []).filter(x => !x.ok).map(x => x.t).join(" · ") || "전부 해소"}</div></div>`);
   setH("isaHoldCount", `${holds.length}종목 · 삼성증권 중개형 ISA`);
