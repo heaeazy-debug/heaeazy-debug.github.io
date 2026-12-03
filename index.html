@@ -311,8 +311,8 @@
   .stp.done{color:var(--sub2)}
   .stp.on{background:#eef4ff;border-color:#c9dcff;color:#2554b8}
   [data-theme="dark"] .stp.on{background:#1b2a45;border-color:#2b4470;color:#a8c6ff}
-  .dtr-c{margin-left:auto;min-width:0;padding-left:4px;font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:0;
-    overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dtr-c{margin-left:auto;flex:1 1 auto;min-width:0;padding-left:4px;font-size:10.5px;font-weight:700;color:var(--sub);letter-spacing:0;
+    text-align:right;overflow-wrap:anywhere;word-break:keep-all}
   .dtr-g{font-size:10px;font-weight:800;color:var(--sub);letter-spacing:-.2px;margin-top:9px;padding-top:8px;border-top:1px solid var(--line)}
   .dtr-g:first-of-type{margin-top:4px;padding-top:0;border-top:0}
   .dtr-g + .dtr-i{border-top:0;padding-top:4px}
@@ -527,7 +527,8 @@
   .srow .ck.off{color:#8a5a00;background:#fff5e0;border-color:#ffe2ad}
   [data-theme="dark"] .srow .ck.on{color:#9ff0cd;background:#12302a;border-color:#1e4d41}
   [data-theme="dark"] .srow .ck.off{color:#ffd08a;background:#3a2c12;border-color:#5a4419}
-  .srow .st{margin-left:auto;flex:0 0 auto;font-size:10.5px;font-weight:800;color:var(--sub);text-align:right}
+  .srow .st{margin-left:auto;flex:1 1 auto;min-width:0;font-size:10.5px;font-weight:800;color:var(--sub);text-align:right;overflow-wrap:anywhere;word-break:keep-all}
+  .srow > span:not(.ck):not(.st){min-width:0;overflow-wrap:anywhere;word-break:keep-all}
   .ikv{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .ikv > div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:7px 9px;min-width:0}
   .ikv .kk{font-size:10px;color:var(--sub);font-weight:700;letter-spacing:-.1px}
@@ -542,7 +543,7 @@
 
   /* ── 채널별 신청·선정 ── */
   .chx{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 13px 9px;box-shadow:var(--shadow)}
-  .chx-h,.chx-r{display:grid;grid-template-columns:1fr 58px 44px;gap:6px;align-items:baseline}
+  .chx-h,.chx-r{display:grid;grid-template-columns:1fr 46px 34px 52px;gap:6px;align-items:baseline}
   .chx-h{padding:7px 0 5px;font-size:9.5px;font-weight:800;color:var(--sub);letter-spacing:-.1px;border-bottom:1px solid var(--line)}
   .chx-h span:not(:first-child),.chx-v,.chx-w{text-align:right;font-variant-numeric:tabular-nums}
   .chx-r{padding:5px 0;border-top:1px solid var(--line)}
@@ -597,8 +598,8 @@
   .uv-n small{font-size:11px;font-weight:700;margin-left:3px}
   .uv-n.sm{font-size:15.5px;letter-spacing:-.3px}
   .uv-n.c-blue{color:var(--blue)}
-  .uv-d{display:block;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:0;line-height:1.45;
-    margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .uv-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:0;line-height:1.4;
+    margin-top:6px;overflow:hidden;overflow-wrap:anywhere;word-break:keep-all}
   .uv-d .c-red{font-weight:700}
 
   /* ── 당첨 내역 · 월별 ────────────────────────────── */
@@ -624,6 +625,35 @@
   .wl-b span{display:block;font-size:10px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:2px}
   .wl-v{font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:0;text-align:right;white-space:nowrap}
   .wl-f{font-size:10px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:9px;padding-top:8px;border-top:1px dashed var(--line);line-height:1.5}
+  /* ── 체크리스트 · 칩 분리 · 누적 보조 ── */
+  .cumline{font-size:10.5px;color:var(--sub);margin:-2px 2px 10px;letter-spacing:-.1px;line-height:1.5}
+  .cumline b{color:var(--sub2);font-weight:800}
+  .todo2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px 8px;box-shadow:var(--shadow);margin:0 0 10px}
+  .todo2-h{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+  .todo2-h b{font-size:13px;font-weight:800;letter-spacing:-.35px}
+  .todo2-h span{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--sub)}
+  .todo2-i{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:1px solid var(--line);min-width:0}
+  .todo2-i:first-of-type{border-top:0}
+  .todo2-i input{flex:0 0 auto;width:15px;height:15px;margin:1px 0 0;accent-color:#12805a}
+  .todo2-i .t2t{flex:1 1 auto;min-width:0;font-size:12px;font-weight:700;letter-spacing:-.25px;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
+  .todo2-i.done .t2t{color:var(--sub);text-decoration:line-through}
+  .dtr-k,.dtr-m{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px;min-width:0}
+  .kb{font-size:9.5px;font-weight:900;letter-spacing:-.2px;border-radius:6px;padding:2px 6px;border:1px solid var(--line);
+    background:var(--chip-bg);color:var(--sub2);white-space:nowrap}
+  .kb.sign{color:#8a5a00;background:#fff5e0;border-color:#ffe2ad}
+  .kb.act{color:#2554b8;background:#eef4ff;border-color:#c9dcff}
+  .kb.photo{color:#7a3ea8;background:#f6eefc;border-color:#e6d3f5}
+  .kb.done{color:#12805a}
+  .mchip{font-size:9.5px;font-weight:800;letter-spacing:-.2px;border-radius:6px;padding:2px 6px;
+    border:1px dashed var(--line);color:var(--sub);white-space:nowrap}
+  .chx-s{font-size:9px;font-weight:900;letter-spacing:-.2px;border-radius:5px;padding:2px 4px;text-align:center;
+    border:1px solid var(--line);background:var(--chip-bg);color:var(--sub2);white-space:nowrap;justify-self:end}
+  .chx-s.ok{color:#12805a;border-color:#c6eedd;background:#eefaf3}
+  .chx-s.un{color:#8a5a00;border-color:#ffe2ad;background:#fff5e0}
+  [data-theme="dark"] .kb.sign,[data-theme="dark"] .chx-s.un{color:#ffd08a;background:#3a2c12;border-color:#5a4419}
+  [data-theme="dark"] .kb.act{color:#a8c6ff;background:#1b2a45;border-color:#2b4470}
+  [data-theme="dark"] .kb.photo{color:#dcc0f2;background:#2b1c3a;border-color:#463057}
+  [data-theme="dark"] .chx-s.ok{color:#7ee2a8;background:#12301f;border-color:#1e4d41}
 </style>
 </head>
 <body>
@@ -632,7 +662,7 @@
   <header class="top">
     <div>
       <h1>수익 현황</h1>
-      <div class="basis">2026-12-03 (목) 12:55 기준 · 총 2,929건 (오늘 +101) · ISA 34,647,070원 (-19.81%) · 결정 대기 8건</div>
+      <div class="basis">2026-12-03 (목) 13:00 기준 · 총 2,929건 (오늘 +101) · ISA 34,647,070원 (-19.81%) · 결정 대기 0건</div>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -657,22 +687,32 @@
 
   <div id="archiveView" class="hidden"></div>
 
-  <section class="hero1" aria-label="이번 달 순수 부수익">
-    <div class="h1k">
-      <div class="h1t">이번 달 순수 부수익 <span class="tagm">결제적립 제외</span></div>
-      <div class="h1s">12월 누적 · 네이버페이 103원(12/01 81 + 12/02 22) · 11월 마감 88,898원 (당첨 81,720 + 네이버페이 7,178)</div>
-    </div>
-    <div class="h1v">103<small>원</small></div>
+  <section class="todo2" aria-label="직접 손대야 할 일">
+    <div class="todo2-h"><b>직접 손대야 할 일</b><span id="todo2N">5건</span></div>
+    <label class="todo2-i" data-todo="yuda"><input type="checkbox"><span class="t2t">유다의 어머니 사진·영상 전달</span><span class="dtr-d" data-due="2026-12-04">D-</span></label>
+    <label class="todo2-i" data-todo="leather"><input type="checkbox"><span class="t2t">레더포스1 전자서명</span><span class="dtr-d" data-due="2026-12-08">D-</span></label>
+    <label class="todo2-i" data-todo="rother"><input type="checkbox"><span class="t2t">로더톰버 입금·주문 확인</span><span class="dtr-d" data-due="2026-12-09">D-</span></label>
+    <label class="todo2-i" data-todo="blog"><input type="checkbox"><span class="t2t">블로그 임시저장 3편 발행</span></label>
+    <label class="todo2-i" data-todo="zigzag"><input type="checkbox"><span class="t2t">지그재그 배송지 확인</span></label>
   </section>
 
+  <section class="hero1" aria-label="12월 이번 달 실적">
+    <div class="h1k">
+      <div class="h1t">12월 이번 달 <span class="tagm">결제적립 제외</span></div>
+      <div class="h1s"><b>당첨 4건 95,900원</b> · 신청 101건 · 포인트 103원</div>
+    </div>
+    <div class="h1v">95,900<small>원</small></div>
+  </section>
+  <div class="cumline">누적 보조 — 당첨 <b>9건 179,470원</b> · 총 제출 <b>2,929건</b> · 포인트 <b>9,019P</b> · ISA 34,647,070원</div>
+
   <!-- 부수익 통합 5축 (당첨 · 포인트 · 주식 · 부업 · 리뷰) -->
-  <div class="sec-label uvlbl">부수익 통합 <span class="sub">· 현금성 합계 158,739원 · ISA 별도</span></div>
+  <div class="sec-label uvlbl">부수익 통합 <span class="sub">· 현금성 합계 188,489원 · ISA 별도</span></div>
   <section class="uv" aria-label="부수익 통합 5축">
     <div class="uv-g">
       <button class="uv-c" type="button" data-jump="contest" aria-label="당첨 내역 보기">
         <span class="uv-t">당첨</span>
-        <span class="uv-n">149,720<small>원</small></span>
-        <span class="uv-d">8건 · 12월 3건 68,000원 · 11월 5건</span>
+        <span class="uv-n">179,470<small>원</small></span>
+        <span class="uv-d">9건 · 12월 4건 95,900 · 11월 5건</span>
       </button>
       <button class="uv-c" type="button" data-jump="money" aria-label="포인트 내역 보기">
         <span class="uv-t">포인트</span>
@@ -692,25 +732,30 @@
       <button class="uv-c" type="button" data-jump="money" aria-label="리뷰 현황 보기">
         <span class="uv-t">리뷰</span>
         <span class="uv-n c-blue">53,140<small>점</small></span>
-        <span class="uv-d">281,435등 · 미제출 6건</span>
+        <span class="uv-d">281,435등 · 미제출 7건</span>
       </button>
     </div>
   </section>
 
   <!-- 월별 · 건별 당첨 상세 (기본 접힘) -->
   <details class="fold" id="foldWin">
-    <summary>월별 · 건별 당첨 <span class="f-m">12월 3건 68,000 · 11월 81,720</span></summary>
+    <summary>월별 · 건별 당첨 <span class="f-m">12월 4건 95,900 · 11월 83,570</span></summary>
     <div class="f-b">
       <section class="wl" aria-label="월별 당첨 내역">
     <div class="wl-tot">
-      <div><div class="tm">2026년 12월</div><div class="tv">68,000<small>원 · 3건</small></div></div>
-      <div><div class="tm">2026년 11월</div><div class="tv">81,720<small>원 · 5건</small></div></div>
+      <div><div class="tm">2026년 12월</div><div class="tv">95,900<small>원 · 4건</small></div></div>
+      <div><div class="tm">2026년 11월</div><div class="tv">83,570<small>원 · 5건</small></div></div>
     </div>
-    <div class="wl-m"><b>12월</b><span>3건 68,000원 (레더포스 26,000 + 도서 2건 42,000)</span></div>
+    <div class="wl-m"><b>12월</b><span>4건 95,900원 (레더포스 26,000 + 로더톰버 27,900 + 도서 42,000)</span></div>
     <div class="wl-r">
       <span class="wl-d">12/01</span>
       <div class="wl-b"><b>클라우드리뷰 레더포스1 클리너</b><span>체험단 · 동의서 서명 진행</span></div>
       <span class="wl-v">26,000원</span>
+    </div>
+    <div class="wl-r">
+      <span class="wl-d now">12/02</span>
+      <div class="wl-b"><b>클라우드리뷰 로더톰버 방향제</b><span>체험단 · 입금·주문 확인 · 리뷰 12/3~12/9</span></div>
+      <span class="wl-v">27,900원</span>
     </div>
     <div class="wl-r">
       <span class="wl-d now">12/03</span>
@@ -722,7 +767,7 @@
       <div class="wl-b"><b>성장의 감각 (도서)</b><span>체험뷰 · 체험중 · 12/17 마감</span></div>
       <span class="wl-v">22,000원</span>
     </div>
-    <div class="wl-m"><b>11월</b><span>5건 · 81,720원 (체험단 71,720 + 웹 경품 10,000)</span></div>
+    <div class="wl-m"><b>11월</b><span>5건 · 83,570원 (체험단 73,570 + 웹 경품 10,000)</span></div>
     <div class="wl-r">
       <span class="wl-d">11/27</span>
       <div class="wl-b"><b>투썸플레이스 1만 원권</b><span>웹 경품 · 수령</span></div>
@@ -736,7 +781,7 @@
     <div class="wl-r">
       <span class="wl-d">11/24</span>
       <div class="wl-b"><b>체험뷰 유다의 어머니 (도서)</b><span>체험단 · 작성</span></div>
-      <span class="wl-v">16,650원</span>
+      <span class="wl-v">18,500원</span>
     </div>
     <div class="wl-r">
       <span class="wl-d">11/24</span>
@@ -755,44 +800,57 @@
 
   <!-- 당첨 후기 마감 D-Day (기본 접힘) -->
   <details class="fold" id="foldDday">
-    <summary>당첨 후기 마감 D-Day <span class="f-m">8건 · 최단 12/04</span></summary>
+    <summary>당첨 후기 마감 D-Day <span class="f-m">7건 · 최단 12/04</span></summary>
     <div class="f-b">
   <section class="dtr" aria-label="당첨 후기 마감 D-Day">
-    <div class="dtr-h"><b>후기 마감</b><span>12월 3건 · 11월 5건</span></div>
-    <div class="dtr-g">12월 당첨</div>
+    <div class="dtr-h"><b>후기 마감</b><span>12월 4건 · 11월 5건</span></div>
+    <div class="dtr-g">12월 당첨 · 미제출 4건</div>
     <div class="dtr-i">
-      <div class="dtr-t"><span class="dtr-n">클라우드리뷰 레더포스1 클리너 (가죽시트)</span><span class="dtr-d" data-due="2026-12-08">D-7</span></div>
-      <div class="dtr-p"><span class="stp on">선정</span><i>›</i><span class="stp">동의서</span><i>›</i><span class="stp">작성</span><span class="dtr-c">26,000원 · 12/02 ~ 12/08 · 동의서 서명 진행 중</span></div>
+      <div class="dtr-t"><span class="dtr-n">클라우드리뷰 레더포스1 클리너 (가죽시트)</span><span class="dtr-d" data-due="2026-12-08">D-</span></div>
+      <div class="dtr-k"><span class="kb sign">서명 필요</span><span class="kb act">작성 대기</span></div>
+      <div class="dtr-m"><span class="mchip">26,000원</span><span class="mchip">리뷰 12/02~12/08</span></div>
     </div>
     <div class="dtr-i">
-      <div class="dtr-t"><span class="dtr-n">체험뷰 수능 끝 논술 역전 전략 (도서)</span><span class="dtr-d" data-due="2026-12-17">D-14</span></div>
-      <div class="dtr-p"><span class="stp">도착</span><i>›</i><span class="stp on">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">12/03 당첨 · 미제출 · 정가 20,000원</span></div>
+      <div class="dtr-t"><span class="dtr-n">클라우드리뷰 로더톰버 방향제</span><span class="dtr-d" data-due="2026-12-09">D-</span></div>
+      <div class="dtr-k"><span class="kb sign">입금·주문 확인</span><span class="kb act">작성 대기</span></div>
+      <div class="dtr-m"><span class="mchip">27,900원</span><span class="mchip">리뷰 12/3~12/9</span></div>
     </div>
     <div class="dtr-i">
-      <div class="dtr-t"><span class="dtr-n">체험뷰 성장의 감각 (도서)</span><span class="dtr-d" data-due="2026-12-17">D-14</span></div>
-      <div class="dtr-p"><span class="stp">도착</span><i>›</i><span class="stp on">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">12/03 당첨 · 미제출 · 정가 22,000원</span></div>
+      <div class="dtr-t"><span class="dtr-n">체험뷰 수능 끝 논술 역전 전략 (도서)</span><span class="dtr-d" data-due="2026-12-17">D-</span></div>
+      <div class="dtr-k"><span class="kb act">작성 대기</span></div>
+      <div class="dtr-m"><span class="mchip">정가 20,000원</span><span class="mchip">12/03 당첨</span></div>
+    </div>
+    <div class="dtr-i">
+      <div class="dtr-t"><span class="dtr-n">체험뷰 성장의 감각 (도서)</span><span class="dtr-d" data-due="2026-12-17">D-</span></div>
+      <div class="dtr-k"><span class="kb act">작성 대기</span></div>
+      <div class="dtr-m"><span class="mchip">정가 22,000원</span><span class="mchip">12/03 당첨</span></div>
     </div>
     <div class="dtr-g">11월 당첨 · 리뷰 진행 3건</div>
     <div class="dtr-i">
-      <div class="dtr-t"><span class="dtr-n">체험뷰 유다의 어머니 (도서)</span><span class="dtr-d" data-due="2026-12-04">D-4</span></div>
-      <div class="dtr-p"><span class="stp on">도착</span><i>›</i><span class="stp">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">배송중 · 도서 후기</span></div>
+      <div class="dtr-t"><span class="dtr-n">체험뷰 유다의 어머니 (도서)</span><span class="dtr-d" data-due="2026-12-04">D-</span></div>
+      <div class="dtr-k"><span class="kb photo">사진·영상 전달</span><span class="kb act">작성 대기</span></div>
+      <div class="dtr-m"><span class="mchip">정가 18,500원</span></div>
     </div>
     <div class="dtr-i">
-      <div class="dtr-t"><span class="dtr-n">무신사 디에스앤더가 디베이저 2ml</span><span class="dtr-d" data-due="2026-12-07">D-7</span></div>
-      <div class="dtr-p"><span class="stp done">도착</span><i>›</i><span class="stp on">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">사진 필수 · 10,400원</span></div>
+      <div class="dtr-t"><span class="dtr-n">무신사 디에스앤더가 디베이저 2ml</span><span class="dtr-d" data-due="2026-12-07">D-</span></div>
+      <div class="dtr-k"><span class="kb photo">사진·영상 대기</span></div>
+      <div class="dtr-m"><span class="mchip">10,400원</span><span class="mchip">사진 필수</span></div>
     </div>
     <div class="dtr-i">
-      <div class="dtr-t"><span class="dtr-n">택배의여왕 잡스 바퀴살충제</span><span class="dtr-d" data-due="2026-12-10">D-10</span></div>
-      <div class="dtr-p"><span class="stp done">도착</span><i>›</i><span class="stp on">작성</span><i>›</i><span class="stp">완료</span><span class="dtr-c">영상 1 · 사진 15 · 800자</span></div>
+      <div class="dtr-t"><span class="dtr-n">택배의여왕 잡스 바퀴살충제</span><span class="dtr-d" data-due="2026-12-10">D-</span></div>
+      <div class="dtr-k"><span class="kb photo">사진·영상 대기</span></div>
+      <div class="dtr-m"><span class="mchip">사진 15</span><span class="mchip">영상 1</span><span class="mchip">800자</span></div>
     </div>
     <div class="dtr-g">11월 당첨 · 완료 2건</div>
     <div class="dtr-i">
       <div class="dtr-t"><span class="dtr-n">웹경품 투썸 1만 원권</span><span class="dtr-d ok">유효 2027-01-26</span></div>
-      <div class="dtr-p"><span class="stp done">수령</span><i>›</i><span class="stp done">완료</span><span class="dtr-c">후기 의무 없음</span></div>
+      <div class="dtr-k"><span class="kb done">수령 완료</span></div>
+      <div class="dtr-m"><span class="mchip">10,000원</span><span class="mchip">후기 의무 없음</span></div>
     </div>
     <div class="dtr-i">
       <div class="dtr-t"><span class="dtr-n">카카오 오르골 무드등</span><span class="dtr-d ok">완료</span></div>
-      <div class="dtr-p"><span class="stp done">도착</span><i>›</i><span class="stp done">작성</span><i>›</i><span class="stp done">완료</span><span class="dtr-c">후기 등록 완료</span></div>
+      <div class="dtr-k"><span class="kb done">후기 등록 완료</span></div>
+      <div class="dtr-m"><span class="mchip">33,900원</span></div>
     </div>
   </section>
     </div>
@@ -836,26 +894,25 @@
     <summary>채널별 신청 · 선정 <span class="f-m">18곳 · 12/03 12:55</span></summary>
     <div class="f-b">
   <section class="chx" aria-label="채널별 신청·선정 현황">
-    <div class="chx-h"><span>채널</span><span>신청</span><span>선정</span></div>
-    <div class="chx-r"><span class="chx-n">리뷰노트</span><span class="chx-v">208</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">지그재그</span><span class="chx-v">430</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">클라우드리뷰</span><span class="chx-v">142</span><span class="chx-w on">1</span></div>
-    <div class="chx-r"><span class="chx-n">리뷰플레이스</span><span class="chx-v">129</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">링블</span><span class="chx-v">93</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">클립뷰</span><span class="chx-v">65</span><span class="chx-w">—</span></div>
-    <div class="chx-r"><span class="chx-n">레뷰</span><span class="chx-v">69</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">아싸뷰</span><span class="chx-v">47</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">스타일씨</span><span class="chx-v">42</span><span class="chx-w">—</span></div>
-    <div class="chx-r"><span class="chx-n">서울오빠</span><span class="chx-v">40</span><span class="chx-w">—</span></div>
-    <div class="chx-r"><span class="chx-n">택배의여왕</span><span class="chx-v">34</span><span class="chx-w on">1</span></div>
-    <div class="chx-r"><span class="chx-n">뷰티의여왕</span><span class="chx-v">34</span><span class="chx-w on">1</span></div>
-    <div class="chx-r"><span class="chx-n">체험뷰</span><span class="chx-v">28</span><span class="chx-w on">3</span></div>
-    <div class="chx-r"><span class="chx-n">11번가</span><span class="chx-v">19</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">네이버+</span><span class="chx-v">20</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">강남맛집</span><span class="chx-v">16</span><span class="chx-w">0</span></div>
-    <div class="chx-r"><span class="chx-n">티블</span><span class="chx-v">10</span><span class="chx-w">—</span></div>
-    <div class="chx-r"><span class="chx-n">SSG 테스터존</span><span class="chx-v">13</span><span class="chx-w">0</span></div>
-    <div class="chx-f">12/03 12:55 · 오늘 101건(잔여 지그재그 16 · 레뷰 13 · 리뷰플레이스 3 포함) · 11번가 전체 40(미당첨 21) · 레뷰 미선정 75 · 포포몬 제외</div>
+    <div class="chx-h"><span>채널</span><span>신청</span><span>선정</span><span>확인</span></div>
+    <div class="chx-r"><span class="chx-n">리뷰노트</span><span class="chx-v">208</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">지그재그</span><span class="chx-v">430</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">클라우드리뷰</span><span class="chx-v">142</span><span class="chx-w on">2</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">리뷰플레이스</span><span class="chx-v">129</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">링블</span><span class="chx-v">93</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">클립뷰</span><span class="chx-v">65</span><span class="chx-w">—</span><span class="chx-s un">미확인</span></div>
+    <div class="chx-r"><span class="chx-n">레뷰</span><span class="chx-v">69</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">아싸뷰</span><span class="chx-v">47</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">스타일씨</span><span class="chx-v">42</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">서울오빠</span><span class="chx-v">40</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">퀸즈 (택배·뷰티)</span><span class="chx-v">34</span><span class="chx-w on">1</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">체험뷰</span><span class="chx-v">28</span><span class="chx-w on">3</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">11번가</span><span class="chx-v">19</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">네이버+</span><span class="chx-v">20</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">강남맛집</span><span class="chx-v">16</span><span class="chx-w">0</span><span class="chx-s ok">확인</span></div>
+    <div class="chx-r"><span class="chx-n">티블</span><span class="chx-v">10</span><span class="chx-w">—</span><span class="chx-s un">미확인</span></div>
+    <div class="chx-r"><span class="chx-n">SSG 테스터존</span><span class="chx-v">13</span><span class="chx-w">—</span><span class="chx-s un">미확인</span></div>
+    <div class="chx-f">잡스 선정 1건은 택배·뷰티 통합 1건으로 표기(중복 제거) · 미확인은 로그인·캡차로 이번 회차 확인 불가 · 오늘 101건</div>
   </section>
     </div>
   </details>
@@ -875,12 +932,12 @@
     </div>
     <div class="card result">
       <div class="k">당첨</div>
-      <div class="v c-green" id="vWin">8</div>
-      <div class="s"><b>12월 3건</b> 68,000원 · <b>11월 5건</b> 71,720원</div>
+      <div class="v c-green" id="vWin">9</div>
+      <div class="s"><b>12월 4건</b> 95,900원 · <b>11월 5건</b> 83,570원</div>
     </div>
     <div class="card result">
       <div class="k">당첨률</div>
-      <div class="v c-green" id="vRate">2.6<small>%</small></div>
+      <div class="v c-green" id="vRate">2.9<small>%</small></div>
       <div class="s">누적 8 ÷ 310 · 12월 3 ÷ 69</div>
     </div>
     <div class="card wide">
@@ -890,8 +947,8 @@
     </div>
     <div class="card wide">
       <div class="k">대표 할 일</div>
-      <div class="v c-purple" id="vTodo">8</div>
-      <div class="s">수육 장보기 · 체험단 확인 4건 · 신규 공고 2건 D-3 · 유다의 어머니 12/04</div>
+      <div class="v c-purple" id="vTodo">3</div>
+      <div class="s">유다의 어머니 12/04 · 디베이저 12/07 · 레더포스 동의서 12/08</div>
     </div>
   </section>
 
@@ -979,11 +1036,11 @@
       <div class="tl-row">
         <div class="tl-date">12/03 (목)</div>
         <div class="tl-body">체험뷰 신규 당첨 2건 등록</div>
-        <div class="tl-sub">수능 끝 논술 역전 전략 · 성장의 감각 · 12/17 마감 D-14</div>
+        <div class="tl-sub">수능 끝 논술 역전 전략 · 성장의 감각 · 12/17 마감 <span class="dtr-d" data-due="2026-12-17">D-</span></div>
       </div>
       <div class="tl-row soon">
         <div class="tl-date">12/04 (금)</div>
-        <div class="tl-body">유다의 어머니 리뷰 마감 (D-1)</div>
+        <div class="tl-body">유다의 어머니 리뷰 마감 (<span class="dtr-d em" data-due="2026-12-04">D-</span>)</div>
         <div class="tl-sub">유다의 어머니 · 도착 완료 · 미제출</div>
       </div>
       <div class="tl-row">
@@ -1013,8 +1070,8 @@
     <section class="grid">
       <div class="card result">
         <div class="k">체험단 당첨 가치</div>
-        <div class="v c-green">139,720<small>원</small></div>
-        <div class="s">12월 3건 <b>68,000</b> (레더포스 26,000 + 도서 42,000) · 11월 4건 <b>71,720</b></div>
+        <div class="v c-green">169,470<small>원</small></div>
+        <div class="s">12월 4건 <b>95,900</b> (레더포스 26,000 + 로더톰버 27,900 + 도서 42,000) · 11월 4건 <b>73,570</b></div>
       </div>
       <div class="card result">
         <div class="k">웹 경품 당첨 가치</div>
@@ -1154,12 +1211,12 @@
       <div class="mc-b">서울오빠 <b>550P</b> (+50) · 링블 <b>300P</b> (+30) · 09:00 출석 완료 · 스타일씨 61C · 네이버페이 오늘 0원 미적립</div>
     </div>
     <div class="mcard">
-      <div class="mc-h"><div class="mc-name">출석 루틴</div><div class="mc-val">08:35<small>네이버페이</small></div></div>
-      <div class="mc-b">매일 <b>08:35 네이버페이 단독</b> — 다이소몰 · 틱톡라이트 제외</div>
+      <div class="mc-h"><div class="mc-name">출석 루틴</div><div class="mc-val">08:35 · 09:00</div></div>
+      <div class="mc-b">매일 <b>08:35 네이버페이</b> · <b>09:00 서울오빠·링블</b> 출석 — 다이소몰 · 틱톡라이트 제외</div>
     </div>
     <div class="mcard">
-      <div class="mc-h"><div class="mc-name">체험단 후기</div><div class="mc-val">6<small>건 미제출</small></div></div>
-      <div class="mc-b">미제출 <b>6건</b> (12/04 · 12/07 · 12/08 · 12/10 · 12/17 2건) · 초안 · 첨부 확인 후 등록</div>
+      <div class="mc-h"><div class="mc-name">체험단 후기</div><div class="mc-val">7<small>건 미제출</small></div></div>
+      <div class="mc-b">미제출 <b>7건</b> (12/04 · 12/07 · 12/08 · 12/09 · 12/10 · 12/17 2건) · 초안 · 첨부 확인 후 등록</div>
     </div>
       </div>
     </details>
@@ -1270,13 +1327,13 @@
     <div class="stknote">부업은 <b>12월 중순 JLPT 이후</b> 순서로 진행 · 진행 상태는 그때그때 이 탭에서 갱신</div>
   </div><!-- /viewBiz -->
 
-  <footer>2026-12-03 12:55 기준 · 총 <b>2,929건</b> (오늘 +101) · 당첨 8건 (12월 3 · 11월 5) · 다음 갱신 12/03 18:00 · 검색 비공개 페이지</footer>
+  <footer>2026-12-03 13:00 기준 · 총 <b>2,929건</b> (오늘 +101) · 당첨 8건 (12월 3 · 11월 5) · 다음 갱신 12/03 18:00 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
 const CHANNELS = [
   {name:"리뷰노트", group:"contest", owners:["콩떡"], c13:true, total:474, done:3, wait:471, win:0, today:31, ann:"11/28~12/02", status:"신청 208 · 진행중 0", st:"soon", exclude:"9+13", note:"오늘 +31 · 신청 208 · 발표 구간 11/28~12/02"},
-  {name:"택배의여왕 · 뷰티의여왕", group:"contest", owners:["콩떡","인절미"], c13:true, total:92, done:21, wait:71, win:1, today:0, ann:"11/24~12/03", status:"신청 34 · 선정 1 · 리뷰 2", st:"win", exclude:"1+", note:"오늘 0 · 잡스 후기 12/10 · 택배·뷰티 각 34"},
+  {name:"택배의여왕 · 뷰티의여왕", group:"contest", owners:["콩떡","인절미"], c13:true, total:92, done:21, wait:71, win:1, today:0, ann:"11/24~12/03", status:"신청 34 · 선정 1 · 리뷰 2", st:"win", exclude:"1+", note:"오늘 0 · 잡스 후기 12/10 · 퀸즈 통합 1건(택배·뷰티 중복 제거)"},
   {name:"지그재그", group:"contest", owners:["콩떡"], c13:true, total:430, done:69, wait:361, win:0, today:16, ann:"11/23~11/28", status:"전체 430 · 당첨 0", st:"soon", exclude:"9", note:"오늘 +16 · 오늘 마감분 16건 신청 완료 · 미당첨 69 · 남은 의류 18건 다음 회차"},
   {name:"무신사", group:"contest", owners:["콩떡"], c13:true, total:253, done:66, wait:187, win:1, today:0, ann:"11/30 · 리뷰 12/07", status:"제외 (앱 전용)", st:"", exclude:"다수", note:"제외 확정(앱 전용) — 누적 253·당첨 1 이력만, 디베이저 2ml 후기만 관리"},
   {name:"링블", group:"contest", owners:["콩떡"], c13:true, total:93, done:12, wait:81, win:0, today:7, ann:"사이트 공지", status:"신청 93 · 리뷰등록중 0", st:"", exclude:"5+", note:"오늘 +7 · 09:00 출석 · 성에방지커버 CN7 규격 확인 대기"},
@@ -1292,7 +1349,7 @@ const CHANNELS = [
   {name:"스타일씨", group:"contest", owners:["콩떡"], c13:true, total:81, done:17, wait:64, win:0, today:4, ann:"캠페인별", status:"신청중 42 · 모집취소 4 · 선정 0", st:"", exclude:"42", note:"오늘 +4 · 12/02 발표 8건 전부 미당첨 · VITA 레몬티 연령인증 확인 대기"},
   {name:"SSG 테스터존", group:"contest", owners:["콩떡"], c13:true, total:13, done:8, wait:5, win:0, today:0, ann:"12/01", status:"참여 13 · 결과 미게시", st:"", exclude:"—", note:"12/01 발표분까지 미게시 · 다음 회차 재확인"},
   {name:"아싸뷰", group:"contest", owners:["콩떡"], c13:true, total:49, done:0, wait:49, win:0, today:4, ann:"캠페인별", status:"선정대기 47 · 모집중 18 · 종료 29", st:"", exclude:"14", note:"오늘 +4 · 선정대기 47"},
-  {name:"클라우드리뷰", group:"contest", owners:["콩떡"], c13:false, total:324, done:1, wait:323, win:1, today:0, ann:"캠페인별", status:"신청중 142 · 선정 1(동의서작성)", st:"win", exclude:"안경 1", note:"선정 1(레더포스1 클리너 · 마감 12/08 · 26,000원 · 동의서 서명 진행)"},
+  {name:"클라우드리뷰", group:"contest", owners:["콩떡"], c13:false, total:324, done:2, wait:322, win:2, today:0, ann:"캠페인별", status:"신청중 142 · 선정 2(서명·입금 확인)", st:"win", exclude:"안경 1", note:"선정 2 — 레더포스1 26,000원(12/08) · 로더톰버 27,900원(12/09, 입금·주문 확인)"},
   {name:"카카오 선물하기", group:"contest", owners:["인절미"], c13:false, total:483, done:null, wait:null, win:1, today:0, ann:"11/27~12/01", status:"당첨 1", st:"win", exclude:"107", note:"APPLIED 483 · 당첨 1(오르골)"},
   {name:"포포몬", group:"contest", owners:["인절미","콩떡"], c13:false, total:44, done:0, wait:44, win:0, today:0, ann:"—", status:"탈퇴·제외", st:"", exclude:"전체", note:"탈퇴·완전 제외 — 누적 44 이력만 · 350981 추적 종료"},
   {name:"놀러와체험단", group:"contest", owners:["인절미"], c13:false, total:7, done:0, wait:7, win:0, today:0, ann:"—", status:"대기", st:"", exclude:"—", note:"신청 7 · 선정 0"},
@@ -1463,7 +1520,7 @@ themeBtn.addEventListener("click", () => {
   setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark");
 });
 
-/* ── 당첨 마감 D-day — 오늘 기준 남은 날 계산, D-3 이하 긴급 · D-4~7 임박 색 ── */
+/* ── 당첨 마감 D-day — 마감일 기준 자동 계산 · D-DAY·D-1 빨강 · D-3 이내 주황 · 마감순 정렬 ── */
 (function postDue(){
   const now = new Date();
   const base = new Date(now.getFullYear(), now.getMonth(), now.getDate());
@@ -1471,11 +1528,41 @@ themeBtn.addEventListener("click", () => {
     const due = new Date(el.dataset.due + "T00:00:00");
     if(isNaN(due.getTime())) return;
     const n = Math.round((due - base) / 86400000);
-    const left = n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "+" + Math.abs(n);
-    el.textContent = left;
-    el.classList.toggle("em", n <= 3);
-    el.classList.toggle("warn", n > 3 && n <= 7);
+    el.textContent = n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "+" + Math.abs(n);
+    el.classList.toggle("em", n <= 1);
+    el.classList.toggle("warn", n > 1 && n <= 3);
   });
+  document.querySelectorAll(".dtr-g").forEach(g => {
+    let p = g.nextElementSibling;
+    const arr = [];
+    while(p && p.classList.contains("dtr-i")){ arr.push(p); p = p.nextElementSibling; }
+    arr.sort((a, b) => {
+      const da = (a.querySelector("[data-due]") || {}).dataset;
+      const db = (b.querySelector("[data-due]") || {}).dataset;
+      return (da && da.due ? da.due : "9999-12-31").localeCompare(db && db.due ? db.due : "9999-12-31");
+    }).forEach(node => g.parentNode.insertBefore(node, p));
+  });
+})();
+
+/* ── 직접 손대야 할 일 체크 상태 ── */
+(function manualTodos(){
+  const KEY = "apply-board-manual-" + new Date().toISOString().slice(0, 10);
+  let st = {};
+  try{ st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ st = {}; }
+  const cnt = document.getElementById("todo2N");
+  const refresh = () => { if(cnt) cnt.textContent = document.querySelectorAll(".todo2-i:not(.done)").length + "건"; };
+  document.querySelectorAll(".todo2-i").forEach(row => {
+    const cb = row.querySelector("input");
+    if(!cb) return;
+    if(st[row.dataset.todo]){ cb.checked = true; row.classList.add("done"); }
+    cb.addEventListener("change", () => {
+      st[row.dataset.todo] = cb.checked;
+      row.classList.toggle("done", cb.checked);
+      try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+      refresh();
+    });
+  });
+  refresh();
 })();
 
 /* ── 상위 탭: 체험단 / 포인트·리뷰 / 주식 / 부업 ─────────── */

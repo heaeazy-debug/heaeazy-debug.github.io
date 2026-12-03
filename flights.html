@@ -43,8 +43,8 @@
   .condbar summary{list-style:none;display:flex;align-items:center;gap:7px;padding:8px 11px;cursor:pointer}
   .condbar summary::-webkit-details-marker{display:none}
   .condbar .cb-l{flex:0 0 auto;font-size:10.5px;font-weight:900;color:var(--blue);letter-spacing:-.2px}
-  .condbar .cb-t{min-width:0;font-size:10.5px;font-weight:700;color:var(--sub2);letter-spacing:-.25px;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .condbar .cb-t{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0;font-size:10.5px;font-weight:700;color:var(--sub2);letter-spacing:-.25px;
+    overflow:hidden;overflow-wrap:anywhere;word-break:keep-all;line-height:1.35}
   .condbar .cb-x{margin-left:auto;flex:0 0 auto;font-size:10px;color:var(--sub);transition:transform .15s}
   .condbar[open] .cb-x{transform:rotate(180deg)}
   .cond{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0 11px 11px;border-top:1px solid var(--line);padding-top:9px}

@@ -185,7 +185,7 @@
   .cd-i:first-of-type{border-top:0;padding-top:7px}
   .cd-b{flex:1;min-width:0}
   .cd-t{display:block;font-size:12.5px;font-weight:800;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .cd-s{display:block;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:-.2px;margin-top:1px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cd-s{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:10.5px;font-weight:600;color:var(--sub);letter-spacing:-.2px;margin-top:1px;overflow:hidden;overflow-wrap:anywhere;word-break:keep-all}
   .cd-d{flex:0 0 auto;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-.4px;
     border-radius:8px;padding:4px 8px;border:1px solid var(--line);background:var(--chip-bg);color:var(--sub2);white-space:nowrap}
   .cd-d.em{color:#b3261e;background:#fdecec;border-color:#f6cfcd}
@@ -253,6 +253,16 @@
   .sxm{display:flex;flex-wrap:wrap;gap:4px;margin:4px 0 0}
   .sxm span{font-size:10.5px;font-weight:800;letter-spacing:-.2px;border-radius:6px;padding:2px 6px;
     background:var(--chip-bg);border:1px solid var(--line);color:var(--sub2);white-space:nowrap}
+  /* ── 직접 손대야 할 일 ── */
+  .todo2{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:11px 14px 8px;box-shadow:var(--shadow);margin:0 0 10px}
+  .todo2-h{display:flex;align-items:baseline;gap:6px;margin-bottom:4px}
+  .todo2-h b{font-size:13px;font-weight:800;letter-spacing:-.35px}
+  .todo2-h span{margin-left:auto;font-size:10.5px;font-weight:800;color:var(--sub)}
+  .todo2-i{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-top:1px solid var(--line);min-width:0}
+  .todo2-i:first-of-type{border-top:0}
+  .todo2-i input{flex:0 0 auto;width:15px;height:15px;margin:1px 0 0;accent-color:#12805a}
+  .todo2-i .t2t{flex:1 1 auto;min-width:0;font-size:12px;font-weight:700;letter-spacing:-.25px;line-height:1.4;overflow-wrap:anywhere;word-break:keep-all}
+  .todo2-i.done .t2t{color:var(--sub);text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -261,7 +271,7 @@
   <header class="top">
     <div>
       <h1>종합 브리핑</h1>
-      <div class="basis">2026-12-03 (목) 12:55 기준 · 총 2,929건(오늘 +101) · ISA 34,647,070원 · 결정 대기 8건</div>
+      <div class="basis">2026-12-03 (목) 13:00 기준 · 총 2,929건(오늘 +101) · ISA 34,647,070원 · 결정 대기 0건</div>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -286,11 +296,20 @@
 
   <div id="archiveView" class="hidden"></div>
 
+  <section class="todo2" aria-label="직접 손대야 할 일">
+    <div class="todo2-h"><b>직접 손대야 할 일</b><span id="todo2N">5건</span></div>
+    <label class="todo2-i" data-todo="yuda"><input type="checkbox"><span class="t2t">유다의 어머니 사진·영상 전달</span><span class="cd-d" data-due="2026-12-04">D-</span></label>
+    <label class="todo2-i" data-todo="leather"><input type="checkbox"><span class="t2t">레더포스1 전자서명</span><span class="cd-d" data-due="2026-12-08">D-</span></label>
+    <label class="todo2-i" data-todo="rother"><input type="checkbox"><span class="t2t">로더톰버 입금·주문 확인</span><span class="cd-d" data-due="2026-12-09">D-</span></label>
+    <label class="todo2-i" data-todo="blog"><input type="checkbox"><span class="t2t">블로그 임시저장 3편 발행</span></label>
+    <label class="todo2-i" data-todo="zigzag"><input type="checkbox"><span class="t2t">지그재그 배송지 확인</span></label>
+  </section>
+
   <div id="liveView">
     <section class="cd" aria-label="12월 카운트다운">
       <div class="cd-h"><b>12월 카운트다운</b><span>6건</span></div>
       <div class="cd-i">
-        <div class="cd-b"><span class="cd-t">수육</span><span class="cd-s">12/03(목) · 돼지고기·향신채·쌈채소 전무 · 장보기 결정 대기</span></div>
+        <div class="cd-b"><span class="cd-t">수육</span><span class="cd-s">12/03(목) · 재료 전무 · 장보기 보류</span></div>
         <span class="cd-d em" data-due="2026-12-03">D-DAY</span>
       </div>
       <div class="cd-i">
@@ -324,28 +343,20 @@
     <div class="attr" style="margin-top:16px;text-align:center">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/">AirKorea</a></div>
   </div>
 
-  <footer>2026-12-03 12:55 기준 · 결정 대기 8건 · 다음 갱신 12/03 18:00 · 검색 비공개 페이지</footer>
+  <footer>2026-12-03 13:00 기준 · 결정 대기 0건 · 다음 갱신 12/03 18:00 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
 const BRIEF = {
   date: "2026-12-03 (목)",
-  basis: "2026-12-03 12:55 기준 · 자동 집계 09:19 · 결정 대기 8건",
+  basis: "2026-12-03 13:00 기준 · 자동 집계 09:19 · 결정 대기 0건",
   decide: {
-    basis: "12:55 · 결정 대기 8건",
-    items: [
-      {t:"신규 공고 2건 — 후보 승격", d:"엘앤에프플러스(4,700만·대구 달성·경력무관) · 세원이엔아이(영천·경력 2년↑) — 둘 다 <b>12/06 마감 D-3</b>", opts:["승격","보류"]},
-      {t:"세원이엔아이 확인 전화", d:"연봉·근무일시·교대 미기재 · 문의 054-330-2007 — 거는지", opts:["전화","보류"]},
-      {t:"오늘 수육 장보기", d:"돼지고기·대파·양파·생마늘·생강·통후추·쌈채소 전무 — 오늘 밤 주문해야 내일 아침 도착", opts:["주문","보류"]},
-      {t:"12/04 골뱅이소면 채소", d:"골뱅이·소면 보유 · 오이·당근·양파·깻잎만 보충", opts:["주문","보류"]},
-      {t:"스타일씨 VITA 레몬티 — 연령인증", d:"신청에 <b>연령인증</b>이 필요 — 인증할지", opts:["인증","보류"]},
-      {t:"빈오너스 원두 2종 — 드립·머신", d:"원두 2종 캠페인 <b>드립·머신 유무</b> 확인해 알려줄지", opts:["확인","보류"]},
-      {t:"캠핑테이블 — 화로대 보유", d:"화로대 겸용 테이블 후기 조건 — <b>화로대 보유</b> 여부", opts:["있음","없음"]},
-      {t:"링블 성에방지커버 — CN7 규격", d:"아반떼 CN7 <b>규격 일치</b> 확인 필요", opts:["확인","보류"]}
-    ],
+    basis: "13:00 · 결정 대기 0건",
+    items: [],
     pending: [
       {t:"체험뷰 유다의 어머니", d:"<b>내일(12/04) 마감 D-1</b> · 미제출 — 오늘 등록 권장"},
       {t:"체험뷰 도서 2건", d:"논술 역전 전략 · 성장의 감각 — <b>12/17 마감 D-14</b> · 미제출"},
+      {t:"클라우드리뷰 로더톰버 방향제", d:"<b>12/09 마감 D-6</b> · 입금·주문 확인 후 작성"},
       {t:"클라우드리뷰 레더포스1 클리너", d:"마감 <b>12/08</b> · 26,000원 · 동의서 서명 진행 후 리뷰"},
       {t:"무신사 디베이저 2ml", d:"후기 <b>12/07 마감</b> · 사진 필수 · 10,400원"},
       {t:"택배의여왕 잡스 바퀴살충제", d:"후기 <b>12/10 마감</b> · 영상 1·사진 15장·800자"},
@@ -354,6 +365,14 @@ const BRIEF = {
       {t:"쿠어스텍 교대·근무시간 전화", d:"공고 미기재 · 면접후기에 교대·특근 질문 기록 · 주간이면 즉시 지원"}
     ],
     done: [
+      {t:"신규 공고 2건 — 보류", d:"엘앤에프플러스·세원이엔아이 미승격 · 후보 9건 유지"},
+      {t:"세원이엔아이 확인 전화 — 보류", d:"연봉·근무일시 미확인 상태로 둠"},
+      {t:"오늘 수육 장보기 — 보류", d:"재료 없이 진행 · 저녁 미정"},
+      {t:"12/04 골뱅이소면 채소 — 보류", d:"오이·당근·양파·깻잎 미보충"},
+      {t:"스타일씨 VITA 레몬티 — 보류", d:"연령인증 미진행"},
+      {t:"빈오너스 원두 2종 — 보류", d:"드립·머신 확인 미진행"},
+      {t:"캠핑테이블 — 화로대 없음", d:"화로대 미보유로 미신청"},
+      {t:"링블 성에방지커버 — 확인 후 신청", d:"CN7 규격 확인 · 신청 진행"},
       {t:"체험뷰 신규 당첨 2건", d:"수능 끝 논술 역전 전략(20,000원) · 성장의 감각(22,000원) — 12/17 마감 · 12월 3건째"},
       {t:"어제 발표 — 전부 미당첨", d:"스타일씨 8건 · 11번가 4건 미당첨 확정"},
       {t:"우리투자스팩1호 — 미참여", d:"오늘 16:00 마감 · 2,000원 · 100주 20만 원 · 기관 1,150:1 · 확약 0%"},
@@ -407,19 +426,19 @@ const BRIEF = {
     ]
   },
   meals: {
-    basis:"12/03 오늘 수육 · 재료 전무 · 12/04 골뱅이소면 채소만 필요",
-    dinner:"수육 · 쌈채소 — 재료 전무 · 장보기 결정 대기",
+    basis:"12/03 오늘 수육 · 재료 전무 · 장보기 보류",
+    dinner:"수육 · 쌈채소 — 재료 전무 · 장보기 보류",
     lunch:"회사 중식 — 유부우동 · 시오콘부볶음밥 · 오징어핫바 · 양념단무지무침 외",
-    todo:"오늘 수육 돼지고기·향신채·쌈채소 0 · 오늘 밤 주문해야 내일 아침 · 12/04 골뱅이소면 채소만 보충",
+    todo:"수육·골뱅이소면 채소 장보기 보류 · 12/04는 보유 재료로",
     tomorrow:"12/04 골뱅이소면(골뱅이·소면 보유) · 12/05 점심 짜슐랭·저녁 고등어+추어탕 · 12/06 JLPT 저녁 카레(감자·당근·양파 필요)"
   },
   contests: {
-    basis:"2026-12-03 12:55 · 오늘 +101 · 당첨 8건",
-    total:"2,929", today:"+101", done:"310", win:"8", rate:"2.6%", remain:"18",
+    basis:"2026-12-03 13:00 · 오늘 +101 · 당첨 9건",
+    total:"2,929", today:"+101", done:"311", win:"9", rate:"2.9%", remain:"18",
     detail:"오늘 +101 — 리뷰노트 31 · 레뷰 25 · 지그재그 16 · 링블 7 · 리뷰플레이스 7 · 아싸뷰 4 · 스타일씨 4 · 체험뷰 3 · 11번가 2 · 서울오빠 2. 07:15 회차 잔여분(지그재그 +16·레뷰 +13·리뷰플레이스 +3)까지 마감. 어제 발표 스타일씨 8 · 11번가 4 전부 미당첨.",
-    win12:"12월 3건 68,000원 — 클라우드리뷰 레더포스1 클리너 26,000원(서명·리뷰 12/08) · 체험뷰 도서 2건 42,000원(20,000+22,000 · 12/17 마감) · 11월 5건 누적",
+    win12:"12월 4건 95,900원 — 클라우드리뷰 레더포스1 클리너 26,000원(서명·리뷰 12/08) · 로더톰버 방향제 27,900원(입금·주문 확인 · 리뷰 12/3~12/9) · 체험뷰 도서 2건 42,000원(20,000+22,000 · 12/17 마감) · 11월 5건 83,570원",
     web12:"클립 4곳 — 가보자·똑똑·스토리앤미디어·원블 병행 · 리뷰타임 가입 진행 중 · 메리트 있는 곳만",
-    todo:"유다의 어머니 내일 12/04 마감 · 체험단 확인 4건(연령인증·원두·화로대·CN7) · 디베이저 12/07 · 레더포스 12/08 · 잡스 12/10 · 도서 2건 12/17"
+    todo:"유다의 어머니 내일 12/04 마감 · 체험단 확인 4건 처리(보류 2·미신청 1·CN7 신청) · 디베이저 12/07 · 레더포스 12/08 · 잡스 12/10 · 도서 2건 12/17"
   },
   reviews: {
     basis:"2026-12-03 12:55 · 포인트 실측",
@@ -429,7 +448,7 @@ const BRIEF = {
       {n:"올리브영(CJ ONE)", v:"1,331P", d:"+900P · 일리윤 100P 적립 예정 · 미작성 0건"},
       {n:"다이소몰", v:"606P", d:"누적 59건 · 출첵 제외"},
       {n:"출석 3곳", v:"서울오빠 550P · 링블 300P · 스타일씨 61C", d:"09:00 출석 · 서울오빠 +50 · 링블 +30"},
-      {n:"리뷰 대기 6건", v:"12/04~12/17", d:"유다의 어머니 12/04 · 디베이저 12/07 · 레더포스1 12/08 · 잡스 12/10 · 도서 2건 12/17"},
+      {n:"리뷰 대기 7건", v:"12/04~12/17", d:"유다의 어머니 12/04 · 디베이저 12/07 · 레더포스1 12/08 · 로더톰버 12/09 · 잡스 12/10 · 도서 2건 12/17"},
       {n:"카카오 선물하기", v:"3건 태그 대기", d:"유빈 1/8 · 한지선 12/17 · 다혜 12/16 · 관계·계기 둘 다 필수"}
     ]
   },
@@ -899,9 +918,30 @@ themeBtn.addEventListener("click", () => {
     if(isNaN(due.getTime())) return;
     const n = Math.round((due - base) / 86400000);
     el.textContent = n > 0 ? "D-" + n : n === 0 ? "D-DAY" : "+" + Math.abs(n);
-    el.classList.toggle("em", n <= 3);
-    el.classList.toggle("warn", n > 3 && n <= 7);
+    el.classList.toggle("em", n <= 1);
+    el.classList.toggle("warn", n > 1 && n <= 3);
   });
+})();
+
+/* ── 직접 손대야 할 일 체크 상태 ── */
+(function manualTodos(){
+  const KEY = "apply-board-manual-" + new Date().toISOString().slice(0, 10);
+  let st = {};
+  try{ st = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; }catch(e){ st = {}; }
+  const cnt = document.getElementById("todo2N");
+  const refresh = () => { if(cnt) cnt.textContent = document.querySelectorAll(".todo2-i:not(.done)").length + "건"; };
+  document.querySelectorAll(".todo2-i").forEach(row => {
+    const cb = row.querySelector("input");
+    if(!cb) return;
+    if(st[row.dataset.todo]){ cb.checked = true; row.classList.add("done"); }
+    cb.addEventListener("change", () => {
+      st[row.dataset.todo] = cb.checked;
+      row.classList.toggle("done", cb.checked);
+      try{ localStorage.setItem(KEY, JSON.stringify(st)); }catch(e){}
+      refresh();
+    });
+  });
+  refresh();
 })();
 
 /* ── 과거 기록 ─────────────────────────────────────────── */
