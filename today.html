@@ -271,7 +271,7 @@
   <header class="top">
     <div>
       <h1>종합 브리핑</h1>
-      <div class="basis">2026-12-03 (목) 17:50 기준 · 총 2,942건(오늘 +114) · ISA 34,898,580원 · 결정 대기 5건</div>
+      <div class="basis">2026-12-03 (목) 18:55 기준 · 총 2,942건(오늘 +114) · ISA 34,898,580원 · 결정 대기 4건</div>
     </div>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -343,21 +343,20 @@
     <div class="attr" style="margin-top:16px;text-align:center">날씨 <a href="https://developer.apple.com/weatherkit/data-source-attribution/">&#xF8FF; Weather</a> · <a href="https://www.airkorea.or.kr/">AirKorea</a></div>
   </div>
 
-  <footer>2026-12-03 17:50 기준 · 결정 대기 5건 · 다음 갱신 12/04 07:50 · 검색 비공개 페이지</footer>
+  <footer>2026-12-03 18:55 기준 · 결정 대기 4건 · 다음 갱신 12/04 07:50 · 검색 비공개 페이지</footer>
 </div>
 
 <script>
 const BRIEF = {
   date: "2026-12-03 (목)",
-  basis: "2026-12-03 17:50 기준 · 결정 대기 5건",
+  basis: "2026-12-03 18:55 기준 · 결정 대기 4건",
   decide: {
-    basis: "17:50 · 결정 대기 5건",
+    basis: "18:55 · 결정 대기 4건",
     items: [
       {t:"체험뷰 유다의 어머니", d:"<b>내일(12/04) 마감 D-1</b> · 미제출 — 사진·영상 전달 여부", opts:["오늘 전달","내일 오전","보류"]},
       {t:"쏠리드윈텍 — 중소 표기 정정", d:"사람인 기업형태 <b>중소기업</b>(98명·439억) · 생산기술·경력 3~10년", opts:["제외","구미 유지"]},
       {t:"발레오 양산구매", d:"대구 달성 구지 · 경력 2~5년 · <b>외국법인·중소 분류</b>", opts:["예외 인정","제외"]},
-      {t:"평화홀딩스 구매·물류 신입", d:"D-10 · 초임 5,476만 · 신입 부문에 생산관리 없음 — <b>경력 인정 전화 여부</b>", opts:["전화 문의","지원만","보류"]},
-      {t:"오늘 저녁 메뉴", d:"수육 장보기 보류 · <b>우삼겹 4팩(D+10) 대체 여부</b>", opts:["우삼겹 4팩","수육 장보기","간단식"]}
+      {t:"평화홀딩스 구매·물류 신입", d:"D-10 · 초임 5,476만 · 신입 부문에 생산관리 없음 — <b>지원·보류만 결정</b>", opts:["지원","보류"]}
     ],
     pending: [
       {t:"체험뷰 도서 2건", d:"<b>12/17 마감</b> · 미제출"},
@@ -368,11 +367,12 @@ const BRIEF = {
       {t:"고향사랑기부 결제·배송지", d:"위기브 전남광주 남구 10만 원 · 결제·배송지 <b>회신 대기</b>"},
       {t:"클립 4곳 · 리뷰타임", d:"가보자·똑똑·스토리앤미디어·원블 병행 · 리뷰타임 인증 대기"},
       {t:"지그재그 배송지 표기", d:"1공단로 197-3과 1공단로9길 30-12가 같은 단지인지 확인"},
-      {t:"SSG 결과 미게시", d:"11/30~12/02 발표분 미게시 — 12/04 재확인"},
-      {t:"쿠어스텍 교대·근무시간 전화", d:"공고 미기재 · 주간이면 즉시 지원"}
+      {t:"SSG 결과 미게시", d:"11/30~12/02 발표분 미게시 — 12/04 재확인"}
     ],
     done: [
-      {t:"점심 결정 8건 — 전부 처리", d:"신규 공고 2건·세원 확인 전화·수육·골뱅이소면 장보기 보류 · VITA·원두 보류 · 캠핑테이블 미신청 · 링블 CN7 신청"},
+      {t:"전화 문의 — 안 함", d:"평화홀딩스·쿠어스텍·세원이엔아이 전화 문의 제외 · 지원·보류로만 결정"},
+      {t:"이번 주 식단 재료 — 구매 완료", d:"12/03 수육 · 12/04 골뱅이소면 채소 4종 · 12/06 카레 채소 3종 · 우삼겹 4팩은 다음 주 냉털 재고"},
+      {t:"점심 결정 8건 — 전부 처리", d:"신규 공고 2건·세원 공고 보류 · VITA·원두 보류 · 캠핑테이블 미신청 · 링블 CN7 신청"},
       {t:"웹 경품 12건 — 제출 완료", d:"14:00 회차 · 전 건 동일 번호 · 중복 없음"},
       {t:"오후 추가 신청 — 없음", d:"추가 신청·발표·당첨 변동 0건"},
       {t:"링블 성에방지커버 — 신청 완료", d:"CN7 L(블랙박스형) · 신청번호 9486251 · 발표 12/10"},
@@ -425,11 +425,11 @@ const BRIEF = {
     ]
   },
   meals: {
-    basis:"12/03 저녁 미정 · 수육 장보기 보류 · 우삼겹 4팩(D+10) 잔여",
-    dinner:"미정 · 수육 장보기 보류 — 우삼겹 4팩 대체 여부",
+    basis:"12/03 수육 · 이번 주 재료 전부 구매 완료 · 우삼겹 4팩은 다음 주 냉털",
+    dinner:"수육 — 재료 구매 완료",
     lunch:"회사 중식 — 유부우동 · 시오콘부볶음밥 · 오징어핫바 · 양념단무지무침 외",
-    todo:"12/04 골뱅이소면 채소 4종 보류 · 12/06 카레 채소 3종 없음",
-    tomorrow:"12/04 골뱅이소면(골뱅이·소면 보유 · 오이·당근·양파·깻잎 필요) · 12/05 점심 짜슐랭·저녁 고등어+추어탕 · 12/06 JLPT 저녁 카레(감자·당근·양파 필요)"
+    todo:"이번 주 재료 구매 완료 · 우삼겹 4팩(D+10)은 다음 주 냉털 재고",
+    tomorrow:"12/04 골뱅이소면(채소 4종 구매 완료) · 12/05 점심 짜슐랭·저녁 고등어+추어탕 · 12/06 JLPT 저녁 카레(채소 3종 구매 완료)"
   },
   contests: {
     basis:"2026-12-03 17:50 · 체험단 +102 · 웹 경품 +12 · 당첨 9건",
@@ -480,11 +480,11 @@ const BRIEF = {
       {n:"엘앤에프플러스", tag:"D-3", role:"운영본부 구매팀 경력(신입 포함)", where:"대구 달성 구지 · ~12/06(일)", pay:"연봉 4,700만 · 주 36시간", note:"보류 유지 · 접수는 홈페이지 · AI역량검사"},
       {n:"세원이엔아이", tag:"D-3", role:"구매팀 경력직 · 원가팀 별건 ~12/20", where:"경북 영천 · ~12/06(일)", pay:"연봉 미기재", note:"보류 유지 · 경력 2년↑ · 연봉 하한 미확인"},
       {n:"(주)선진햄", tag:"D-6", role:"생산관리 담당자(하림그룹 계열)", where:"충북 음성 · ~12/09(화)", pay:"대졸초임 5,050만", note:"경력 2년↑ · 이사 전제"},
-      {n:"쿠어스텍코리아", tag:"D-8", role:"생산관리팀 Production Plan Specialist", where:"구미 4공단 · ~12/11(목)", pay:"평균 5,251만", note:"교대·특근 확인 전화 미실행"},
-      {n:"평화홀딩스", tag:"D-10", role:"신입 물류·구매 수시(생산관리 없음)", where:"대구 달성 · ~12/13(일) 23:00", pay:"신입 초임 5,476만", note:"마감 23:00 정정 · 경력 인정 문의 여부"},
+      {n:"쿠어스텍코리아", tag:"D-8", role:"생산관리팀 Production Plan Specialist", where:"구미 4공단 · ~12/11(목)", pay:"평균 5,251만", note:"중소 표기 유지 · 교대·특근 공고 미기재"},
+      {n:"평화홀딩스", tag:"D-10", role:"신입 물류·구매 수시(생산관리 없음)", where:"대구 달성 · ~12/13(일) 23:00", pay:"신입 초임 5,476만", note:"마감 23:00 · 지원 여부만 결정"},
       {n:"화신", tag:"D-20", role:"생산관리팀 사원급(신입)", where:"대구 달서 · ~12/23(수)", pay:"급여 미기재", note:"주5일 08:00~17:00 명시"},
       {n:"쏠리드윈텍", tag:"D-21", role:"생산기술담당(시험·공정품질)", where:"구미 1공단 · ~12/24(목)", pay:"블라인드 4,964만", note:"사람인 중소기업 표기 · 경력 3~10년"},
-      {n:"애경그룹 코스파", tag:"D-22", role:"생산관리·생산기술(통합생산팀)", where:"경북 김천 · ~12/25(금)", pay:"급여 미기재", note:"근무일시·급여 미기재(교대 확인)"},
+      {n:"애경그룹 코스파", tag:"D-22", role:"생산관리·생산기술(통합생산팀)", where:"경북 김천 · ~12/25(금)", pay:"급여 미기재", note:"근무일시·급여 공고 미기재"},
       {n:"ASM 코리아", tag:"상시", role:"Specialist I, Production Planning", where:"화성 동탄 · 상시채용", pay:"졸업초임 6,950만", note:"화성 이사 전제 · Power Query 우대"}
     ],
     detail:"후보 9건 = 최우선 3 + 일반 3 + 신규 검토 2 + 상시 1 · 제외·보류 47건 · 마감 임박 3건(엘앤에프·세원 D-3 · 선진햄 D-6) · 오늘 신규 조건 충족 0건"
@@ -590,7 +590,7 @@ function decideHTML(d, live){
   return `<div class="dc" data-live="${live ? 1 : 0}" role="region" aria-label="오늘 마감·결정 필요">
     <div class="dc-h"><b>오늘 마감 · 결정 필요</b><span>${esc(d.basis || "")}</span>
       <span class="dc-n">${wait ? wait + "건 대기" : "전부 처리"}</span></div>
-    ${live ? `<div class="dc-note">버튼을 누르면 선택과 함께 저장 · 메모는 적고 [저장]</div>` : ""}
+    ${live ? `<div class="dc-note">버튼을 누르면 선택과 함께 저장 · 이미 끝난 항목은 [완료] · 메모는 적고 [저장]</div>` : ""}
     ${items.map((x, i) => `<div class="dc-i ${doneOf(x) ? "done" : "wait"}">
       <span class="dc-s">${doneOf(x) ? "완료" : "대기"}</span>
       <div class="dc-b"><div class="dc-t">${esc(x.t)}</div><div class="dc-d">${x.d || ""}</div>${live ? decCtrl(i) : ""}</div>
@@ -634,7 +634,8 @@ function decKeep(){
 }
 function decCtrl(i){
   const it = DEC_ITEMS[i] || {}, name = decName(it), st = DEC_STATE[name] || {};
-  const opts = (Array.isArray(it.opts) && it.opts.length) ? it.opts : DEF_OPTS;
+  const base = (Array.isArray(it.opts) && it.opts.length) ? it.opts : DEF_OPTS;
+  const opts = base.indexOf("완료") >= 0 ? base : base.concat("완료");   /* 끝난 항목은 언제나 [완료]로 닫을 수 있게 */
   return `<div class="dc-acts">${opts.map(o => `<button type="button" class="dc-opt${st.opt === o ? " on" : ""}" data-k="${i}" data-opt="${esc(o)}" aria-pressed="${st.opt === o ? "true" : "false"}">${esc(o)}</button>`).join("")}</div>
     <div class="dc-memo">
       <input type="text" class="dc-in" data-k="${i}" maxlength="200" value="${esc(st.memo || "")}" placeholder="필요 내용 메모 (선택)" aria-label="${esc(name)} 메모">
