@@ -406,7 +406,7 @@
   .stop{display:flex;align-items:center;gap:2px;line-height:1}
   .sdn{font-size:9px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
   .scnt{margin-left:auto;font-size:7.5px;font-weight:800;color:var(--sub);letter-spacing:-.2px}
-  .sev{display:flex;align-items:center;gap:1.5px;min-width:0;font-size:8px;font-weight:800;letter-spacing:-.35px;
+  .sev{display:flex;align-items:center;gap:1.5px;min-width:0;font-size:7.5px;font-weight:800;letter-spacing:-.5px;
     white-space:nowrap;overflow:hidden}
   .sev b{flex:0 0 auto;font-size:7px;font-weight:900;border-radius:3px;padding:1px 1.5px;line-height:1.1;
     border:1px solid var(--line);background:var(--chip-bg);color:var(--sub2)}
@@ -614,7 +614,8 @@
   .wl-m{display:flex;align-items:baseline;gap:7px;padding:10px 1px 5px;font-size:10px;font-weight:900;color:var(--sub);
     letter-spacing:0;border-top:1px solid var(--line)}
   .wl-m b{font-size:10.5px;color:var(--sub2)}
-  .wl-m span{margin-left:auto;color:var(--sub2);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .wl-m span{margin-left:auto;min-width:0;color:var(--sub2);font-variant-numeric:tabular-nums;overflow-wrap:anywhere;word-break:keep-all}
+  .wl-m{flex-wrap:wrap}
   .wl-r{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:9px;align-items:center;padding:6px 1px}
   .wl-d{font-size:10px;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:0;text-align:center;
     border-radius:6px;padding:3px 0;background:var(--chip-bg);border:1px solid var(--line);color:var(--sub2)}
