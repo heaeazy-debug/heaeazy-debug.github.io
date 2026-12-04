@@ -384,6 +384,42 @@
   .arch-sum{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;
     box-shadow:var(--shadow);font-size:13px;letter-spacing:-.2px;line-height:1.5;margin-bottom:10px}
   .loadnote{font-size:12px;color:var(--sub);padding:10px 2px;line-height:1.5}
+
+  /* ── 연간 기록(1~12월) ───────────────────────────────── */
+  .mk.a{color:#0f766e;background:#e8f7f4;border-color:#c8eae3;white-space:nowrap}
+  [data-theme="dark"] .mk.a{color:#8ee6d8;background:#12302c;border-color:#1e4d45}
+  .ymbar{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:0 0 7px}
+  .ymbar button{min-width:0;border:1px solid var(--line);background:var(--card);border-radius:10px;
+    padding:6px 1px 5px;font-family:inherit;font-size:11.5px;font-weight:800;color:var(--sub2);
+    letter-spacing:-.3px;line-height:1.2;cursor:pointer;box-shadow:var(--shadow)}
+  .ymbar button em{display:block;font-style:normal;font-size:9px;font-weight:700;color:var(--sub);
+    margin-top:1px;letter-spacing:-.2px}
+  .ymbar button[aria-selected="true"]{background:var(--pill);border-color:var(--pill);color:var(--pill-text)}
+  .ymbar button[aria-selected="true"] em{color:var(--pill-text);opacity:.72}
+  .ymbar button:disabled{opacity:.4;box-shadow:none;cursor:default}
+  .ycal{gap:4px}
+  .ycal .wd{padding-bottom:0}
+  .ycell{appearance:none;border:1px solid var(--line);background:var(--bg);border-radius:9px;
+    padding:4px 2px 3px;min-width:0;min-height:50px;display:flex;flex-direction:column;align-items:center;
+    gap:2px;font-family:inherit;color:var(--text);line-height:1.15;overflow:hidden}
+  .ycell.blank{border-color:transparent;background:transparent}
+  .ycell .yn{font-size:9px;font-weight:800;color:var(--sub);font-variant-numeric:tabular-nums;letter-spacing:-.3px}
+  .ycell .yt{font-size:9.5px;font-weight:800;letter-spacing:-.5px;max-width:100%;text-align:center;
+    overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  .ycell .yc{font-size:8px;font-weight:800;color:var(--purple)}
+  .ycell.on{background:#f7fbf8;border-color:#e3f0e8;cursor:pointer}
+  [data-theme="dark"] .ycell.on{background:#141a17;border-color:#1e2a24}
+  .ycell.sel{background:var(--pill);border-color:var(--pill)}
+  .ycell.sel .yn,.ycell.sel .yt{color:var(--pill-text)}
+  .ycell.sel .yc{color:var(--pill-text);opacity:.8}
+  .yrow{display:flex;gap:7px;padding:5px 0;border-top:1px dashed var(--line);font-size:11.5px;
+    letter-spacing:-.2px;line-height:1.45;min-width:0}
+  .yrow:first-child{border-top:0;padding-top:2px}
+  .yrow .yd{flex:0 0 38px;font-size:10.5px;font-weight:800;color:var(--sub2);
+    font-variant-numeric:tabular-nums;padding-top:1px}
+  .yrow .yd em{display:block;font-style:normal;font-size:9.5px;color:var(--sub);font-weight:700}
+  .yrow .ym{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;color:var(--sub2)}
+  .yrow .ym b{font-weight:800;color:var(--text)}
 </style>
 </head>
 <body>
@@ -392,7 +428,7 @@
   <header class="top">
     <div>
       <h1>주간 식단·장보기</h1>
-      <div class="basis">2026-12-04 07:50 기준 · 11/1~12/06 기기 캘린더 실측 · 이번 주 재료 구매 완료</div>
+      <div class="basis">2026-12-04 09:10 기준 · 1~12월 기기 캘린더 기록 266건 · 이번 주 재료 구매 완료</div>
     </div>
     <button class="theme-btn" id="themeBtn" aria-label="다크 모드 전환">◐</button>
   </header>
@@ -435,6 +471,7 @@
       <button type="button" role="tab" id="tab-shop" aria-controls="panel-shop" data-tab="shop" aria-selected="false">장보기</button>
       <button type="button" role="tab" id="tab-fridge" aria-controls="panel-fridge" data-tab="fridge" aria-selected="false">냉장고</button>
       <button type="button" role="tab" id="tab-an" aria-controls="panel-an" data-tab="an" aria-selected="false">통합 분석</button>
+      <button type="button" role="tab" id="tab-year" aria-controls="panel-year" data-tab="year" aria-selected="false">1~12월</button>
     </div>
   </div>
 
@@ -647,9 +684,29 @@
     </div>
   </section>
 
+  <!-- ── 탭 5: 연간 기록(1~12월) ───────────────────────── -->
+  <section id="panel-year" role="tabpanel" aria-labelledby="tab-year" class="hidden">
+    <div class="sumline" id="yearSum"></div>
+
+    <div class="ymbar" id="ymBar" role="tablist" aria-label="월 선택"></div>
+
+    <div class="cal ycal" id="yCal" role="grid" aria-label="2026년 월별 식단 달력"></div>
+
+    <div class="cal-legend"><span class="lg-t">칸은 그날 대표 메뉴 · 누르면 그날 전체 기록 봄 · <b>+n</b>은 추가 기록</span></div>
+
+    <div class="detail" id="yDetail"></div>
+
+    <details class="fbox" id="yListBox">
+      <summary><span class="fb-t">이 달 전체 기록</span><span class="fb-s" id="yListCnt"></span><span class="fb-x">▾</span></summary>
+      <div class="fb-body" id="yList"></div>
+    </details>
+
+    <div class="an-foot" id="yFoot" style="font-size:10.5px;color:var(--sub);margin:8px 2px 0"></div>
+  </section>
+
   <div id="archiveFoot" class="hidden"></div>
 
-  <footer>2026-12-04 07:50 기준 · 11/1~12/06 기기 캘린더 실측 · 냉장고 재고 71종(11/29 기준) · 검색 비공개 페이지</footer>
+  <footer>2026-12-04 09:10 기준 · 1~12월 기기 캘린더 기록 266건(1/1~12/4) · 이번 주 재료 구매 완료 · 냉장고 재고 71종(11/29 기준) · 검색 비공개 페이지</footer>
 </div>
 
 <script>
@@ -1064,6 +1121,7 @@ document.querySelectorAll(".mtabs button").forEach(btn => {
     document.getElementById("panel-shop").classList.toggle("hidden", on !== "shop");
     document.getElementById("panel-fridge").classList.toggle("hidden", on !== "fridge");
     document.getElementById("panel-an").classList.toggle("hidden", on !== "an");
+    document.getElementById("panel-year").classList.toggle("hidden", on !== "year");
     window.scrollTo({top:0, behavior:"instant"});
   });
 });
@@ -1160,10 +1218,11 @@ const FOOT_LIVE = pageFooter ? pageFooter.innerHTML : "";
 let ARCH_LATEST = "2026-11-24";
 
 function archToggle(on){
-  [".tabwrap", ".fx", "#panel-shop", "#panel-fridge", "#panel-an"].forEach(sel => {
+  [".tabwrap", ".fx", "#panel-shop", "#panel-fridge", "#panel-an", "#panel-year"].forEach(sel => {
     const el = document.querySelector(sel);
     if(el) el.classList.toggle("hidden", on);
   });
+  if(on){ const pc = document.getElementById("panel-cal"); if(pc) pc.classList.remove("hidden"); }
   ARCH_BOX.classList.toggle("hidden", !on);
   ARCH_FOOT.classList.toggle("hidden", !on);
   pastBanner.classList.toggle("hidden", !on);
@@ -1225,7 +1284,7 @@ function archShowLatest(){
   {
     const cur = document.querySelector('.mtabs button[aria-selected="true"]');
     const on = (cur && cur.dataset.tab) || "cal";
-    ["cal", "shop", "fridge", "an"].forEach(t => {
+    ["cal", "shop", "fridge", "an", "year"].forEach(t => {
       const p = document.getElementById("panel-" + t);
       if(p) p.classList.toggle("hidden", t !== on);
     });
@@ -1269,6 +1328,384 @@ archSel.addEventListener("change", () => {
       archSel.disabled = true;
     });
 })();
+
+/* 2026 희욱 캘린더 식단 — [날짜, 시각, 메뉴] */
+const YEAR_MEALS = [
+["01-03","12:00","라면"],
+["01-03","19:00","삼치구이 김쌈"],
+["01-04","10:00","떡국"],
+["01-04","19:00","자투리고기덮밥"],
+["01-05","19:00","매운크림새우파스타"],
+["01-06","19:00","간장 닭봉 조림"],
+["01-07","19:00","통살치킨너겟"],
+["01-08","19:00","집들이"],
+["01-09","19:00","라멘"],
+["01-10","12:00","갈치조림"],
+["01-10","18:00","맵크파"],
+["01-11","12:00","된장찌개"],
+["01-11","18:00","수육"],
+["01-12","19:00","대패김치볶음&들기름두부구이&상추겉절이"],
+["01-13","19:00","계란볶음밥"],
+["01-14","19:00","오므라이스 너겟 비빔면"],
+["01-15","19:00","마라로제엽떡"],
+["01-16","19:00","마라로제엽떡"],
+["01-18","12:00","파리바게트 쿠폰"],
+["01-18","19:00","멸치칼국수"],
+["01-19","19:00","항정살 조림"],
+["01-20","19:00","시금치파스타"],
+["01-21","19:00","된장찌개"],
+["01-22","19:00","삼겹살"],
+["01-23","19:00","마파두부"],
+["01-24","12:00","홍게"],
+["01-24","14:00","에그타르트"],
+["01-24","19:00","묵은지 참치말이"],
+["01-25","12:00","골뱅이소면"],
+["01-25","19:00","감바스"],
+["01-26","19:00","훈제오리부추볶음"],
+["01-27","19:00","부추전"],
+["01-28","19:00","콩나물불고기"],
+["01-29","19:00","불닭볶음면+감자치즈전"],
+["01-30","19:00","바몬드 카레"],
+["01-31","12:00","닭안심 데리야끼 구이"],
+["01-31","19:00","에그인헬"],
+["02-01","12:00","멸치칼국수"],
+["02-01","19:00","고추장불고기"],
+["02-02","19:00","묵은지 참치말이+치킨+라면"],
+["02-03","19:00","감자전+부추전+꽃게어묵탕"],
+["02-05","19:00","삼겹살김치찜"],
+["02-08","19:00","연어덮밥"],
+["02-09","19:00","봉골레파스타"],
+["02-10","19:00","바지락순두부찌개"],
+["02-13","19:00","바지락 술찜"],
+["02-21","12:00","로제파스타"],
+["02-22","10:00","곰탕"],
+["02-22","14:00","에그인헬"],
+["02-22","18:00","순두부찌개"],
+["02-23","19:00","스팸마요덮밥"],
+["02-24","19:00","대패숙주볶음"],
+["02-25","19:00","알리오올리오"],
+["02-26","19:00","간장계란밥"],
+["03-07","18:00","두부계란전"],
+["03-08","12:00","콩불"],
+["03-08","19:00","봄동비빔면"],
+["03-09","19:00","김치찌개"],
+["03-10","19:00","봄동비빔밥"],
+["03-11","19:00","알리오올리오"],
+["03-16","19:00","카레"],
+["03-17","19:00","김치찌개"],
+["03-18","19:00","카레"],
+["03-19","19:00","신라면 골드"],
+["03-25","19:00","갈비"],
+["03-27","19:00","마파두부"],
+["03-29","19:00","요뽀끼"],
+["03-30","19:00","베이컨"],
+["03-31","19:00","제육볶음"],
+["04-01","19:00","오리주물럭"],
+["04-02","19:00","마파두부"],
+["04-04","18:00","카프레제, 연어, 광어, 우럭, 와잍와인"],
+["04-05","12:00","김치찜"],
+["04-05","19:00","김치찜"],
+["04-05","22:00","왕뚜껑"],
+["04-06","19:00","카레"],
+["04-07","19:00","카레"],
+["04-08","19:00","바질파스타"],
+["04-09","19:00","회"],
+["04-10","12:00","국밥"],
+["04-10","19:00","햄볶음"],
+["04-11","12:00","햄볶음, 카레"],
+["04-11","19:00","지코바"],
+["04-12","12:00","지코바볶음밥"],
+["04-12","19:00","냉동치킨 컵라면"],
+["04-13","19:00","김치찌개"],
+["04-14","19:00","아보카도 명란 비빔밥"],
+["04-19","19:00","훈제오리"],
+["04-20","19:00","닭볶음탕"],
+["04-21","19:00","바몬드카레"],
+["04-22","19:00","된장찌개"],
+["04-23","19:00","치맥 불막창"],
+["04-26","19:00","순두부 계란 그라탕"],
+["04-27","19:00","불닭 오리고기"],
+["04-28","19:00","족발"],
+["04-29","19:00","짱어덮밥"],
+["04-30","19:00","대패김치볶음밥"],
+["05-01","16:00","등산 후 참숯돼지구이"],
+["05-02","19:00","뽈항정살덮밥"],
+["05-03","15:00","물회+섭국"],
+["05-03","21:00","회"],
+["05-04","10:00","가오리찜"],
+["05-04","22:00","우삼겹 라볶이"],
+["05-05","19:00","김치두부찜"],
+["05-06","12:00","우동"],
+["05-06","19:00","통삼겹수육 + 김치 + 쌈채소"],
+["05-07","19:00","회식"],
+["05-10","18:00","어머니 반찬"],
+["05-11","19:00","우삼겹 숙주볶음"],
+["05-12","19:00","토달볶"],
+["05-13","19:00","새우알리오올리오"],
+["05-14","19:00","아보카도 명란 비빔밥"],
+["05-15","19:00","뽈항정 + 불닭 냉면 + 채소"],
+["05-16","12:00","푸팟퐁커리 · 쌀국수 · 모닝글로리"],
+["05-17","12:00","잡곡유부초밥 + 계란초밥"],
+["05-18","19:00","마파두부"],
+["05-20","19:00","참숯돼지구이"],
+["05-21","19:00","짜파게티"],
+["05-22","19:00","치킨"],
+["05-24","19:00","고등어구이 + 쌈채소"],
+["05-25","12:00","토달볶"],
+["05-25","19:00","만두+비빔면"],
+["05-26","19:00","감자탕"],
+["05-27","19:00","삼겹살 비빔면"],
+["05-28","19:00","옛날통닭"],
+["05-29","19:00","새우알리오올리오"],
+["05-30","12:00","부타동"],
+["05-31","10:00","만두그라탕"],
+["05-31","16:00","쿠우쿠우"],
+["06-01","19:00","김치찜"],
+["06-02","19:00","김치찜"],
+["06-03","12:30","연어포케, 그릭요거트"],
+["06-03","18:00","연어양파, 닭가슴살 샐러드"],
+["06-04","18:30","고등어구이"],
+["06-06","12:00","카레"],
+["06-06","19:00","두부김치"],
+["06-07","12:00","치킨 샐러드"],
+["06-07","19:00","황올"],
+["06-08","18:00","갈비"],
+["06-09","19:00","두부김치"],
+["06-10","19:00","고등어구이 간장계란밥"],
+["06-11","19:00","야끼니꾸"],
+["06-13","15:00","이월드 한솥"],
+["06-13","18:00","카페 피자소금빵"],
+["06-14","09:00","명란아보카도덮밥"],
+["06-14","12:00","떡볶이"],
+["06-14","18:00","고등어 떡볶이"],
+["06-15","18:00","닭가슴살, 계란"],
+["06-16","18:00","명란아보카도덮밥"],
+["06-17","18:00","명란 파스타"],
+["06-18","18:00","닭가슴살, 계란"],
+["06-29","19:00","방토+닭가슴살"],
+["06-30","08:00","국 밥"],
+["07-01","19:00","생새우회"],
+["07-02","19:00","닭가슴살"],
+["07-04","14:00","오이시스시"],
+["07-04","20:00","멸치/묵은지 유부초밥"],
+["07-05","08:00","마살라 먼 소스 밥"],
+["07-06","18:00","콩불"],
+["07-07","19:00","치킨"],
+["07-08","19:00","치킨"],
+["07-09","19:00","회식"],
+["07-10","18:00","브리또"],
+["07-11","12:00","명란아보카도덮밥"],
+["07-11","18:00","우삼겹라볶이+삶은계란"],
+["07-12","09:00","고등어구이"],
+["07-12","16:00","스테이크 과카몰리"],
+["07-18","11:00","참치마요 삼각김밥 진비빔면 복숭아 산딸기 요거트"],
+["07-18","15:00","불고기치미창가 스시 라멘 야끼소바빵"],
+["07-19","12:00","짜파게티"],
+["07-19","18:00","농어회 진밀면 매운탕 베라"],
+["07-20","19:00","오징어젓갈 치즈김밥 + 삼겹살"],
+["07-21","19:00","삼겹살 + 김치찌개"],
+["07-24","19:00","아보카도명란덮밥"],
+["08-16","12:00","떡볶이"],
+["08-16","12:00","김치고기볶음"],
+["08-17","09:00","명란 아보카도 덮밥"],
+["08-18","18:00","명란아보카도 덮밥"],
+["08-19","18:00","명란아보카도덮밥"],
+["08-20","18:00","치맥"],
+["08-24","18:00","명란아보카도덮밥"],
+["09-08","18:00","치돈&비빔면"],
+["09-21","18:00","카레"],
+["09-26","12:30","시바스시"],
+["09-26","18:00","외식"],
+["09-28","18:00","닭가슴살스팸김치볶음밥"],
+["09-29","18:00","우삼겹불닭, 두부김치"],
+["09-30","18:00","10첩 반상"],
+["10-01","18:00","만재네"],
+["10-02","18:00","족발정"],
+["10-03","12:00","신라면"],
+["10-03","18:00","뿌링커링클 불닭볶음면"],
+["10-04","12:00","콩나물무침+된장찌개"],
+["10-04","18:00","규카츠"],
+["10-04","20:00","육회"],
+["10-05","10:00","통삼겹+닭꼬치+오뎅탕"],
+["10-05","18:00","고등어구이"],
+["10-06","19:00","막창, 소구이"],
+["10-07","18:00","카레"],
+["10-08","18:00","육회"],
+["10-09","19:00","카레+돈까스"],
+["10-10","09:00","오징어젓갈김밥, 참치마요김밥"],
+["10-10","18:00","족발"],
+["10-11","12:00","계란볶음밥"],
+["10-11","18:00","고갈비"],
+["10-12","18:00","막창"],
+["10-13","18:00","간계밥 + 까르보불닭"],
+["10-14","18:00","맛초킹"],
+["10-15","18:00","소고기, 가브리살, 와인"],
+["10-16","19:00","족발"],
+["10-17","12:00","스팸김치볶음밥"],
+["10-17","18:00","카레"],
+["10-18","12:00","카레+돈까스"],
+["10-18","18:00","교촌 레드윙봉 + 스팸마요 덮밥"],
+["10-19","18:00","쭈꾸미 + 감자피자 + 참치마요 주먹밥"],
+["10-20","18:00","김치찌개 + 계란후라이"],
+["10-21","18:00","회"],
+["10-22","18:00","파스타데이-알리오올리오"],
+["10-23","18:00","막창"],
+["10-24","12:00","라면 + 계란볶음밥"],
+["10-24","12:00","등촌샤브칼국수"],
+["10-25","12:00","미나리 삼겹살 +된장찌개"],
+["10-26","18:00","아보카도 명란 덮밥"],
+["10-27","18:00","치킨"],
+["10-28","18:00","아보카도 명란 덮밥"],
+["10-29","18:00","어묵탕"],
+["10-30","12:00","우삼겹 양파 덮밥 + 된장찌개"],
+["11-01","18:00","오모리 김치찌개 + 스팸"],
+["11-02","18:00","간계밥"],
+["11-03","18:00","샤브샤브"],
+["11-04","18:00","파스타데이-맵크파"],
+["11-05","18:00","회식 · 명륜진사갈비"],
+["11-06","18:00","남경수산 (회)"],
+["11-07","12:00","삼계탕"],
+["11-07","18:00","치킨"],
+["11-08","12:00","봄동비빔밥 + 된찌"],
+["11-08","18:00","삼겹살 목살"],
+["11-09","18:00","샵샵"],
+["11-10","18:00","양갈비"],
+["11-10","18:00","차돌구이+계란후라이"],
+["11-11","18:00","삼겹살"],
+["11-12","18:00","회식 · 족발정"],
+["11-13","18:00","삼겹살"],
+["11-14","16:00","대구뽈찜"],
+["11-15","18:00","치킨"],
+["11-18","18:00","파스타데이-라구파스타 + 스테이크"],
+["11-19","18:00","냉털(에그인헬)"],
+["11-20","12:00","배키우동"],
+["11-20","18:00","대게 🦀 + 가리비구이"],
+["11-21","18:00","방어회"],
+["11-22","12:00","순두부찌개"],
+["11-22","18:00","맥도날드 (고추장버터맛)"],
+["11-23","18:00","소고기 미역국 + 수육 + 쌈채소"],
+["11-24","18:00","연어구이 + 샐러드"],
+["11-25","18:00","소고기 샤브샤브"],
+["11-26","20:00","히카리"],
+["11-27","18:00","컵라면"],
+["11-28","12:00","에그인헬"],
+["11-28","18:00","바지락술찜"],
+["11-29","12:00","라면"],
+["11-29","18:00","치킨"],
+["11-30","18:00","육회"],
+["12-01","18:00","참치마요 덮밥 + 미역국"],
+["12-02","18:00","참돔밀치회"],
+["12-03","18:00","수육"],
+["12-04","18:00","골뱅이소면"]
+];
+/* ── 연간 기록: 2026년 1월~12/04 기기 캘린더 식단 ──────────── */
+const YDOW = ["월","화","수","목","금","토","일"];
+const YMM  = ["01","02","03","04","05","06","07","08","09","10","11","12"];
+const Y_DROPPED = 19;   // 여행·생일·기념일·운동 등 식단 외 일정
+const YMAP = {}, YCNT = {}, YDAYSET = {};
+YEAR_MEALS.forEach(r => {
+  const d = r[0], m = d.slice(0, 2);
+  if(!YMAP[m]) YMAP[m] = {};
+  if(!YMAP[m][d]) YMAP[m][d] = [];
+  YMAP[m][d].push({t: r[1], n: r[2]});
+  YCNT[m] = (YCNT[m] || 0) + 1;
+  YDAYSET[d] = 1;
+});
+const Y_TOTAL = YEAR_MEALS.length, Y_DAYS = Object.keys(YDAYSET).length;
+let yMonth = "12", ySel = "";
+const yBarEl    = document.getElementById("ymBar");
+const yCalEl    = document.getElementById("yCal");
+const yDetailEl = document.getElementById("yDetail");
+const yListEl   = document.getElementById("yList");
+const ySumEl    = document.getElementById("yearSum");
+const yFootEl   = document.getElementById("yFoot");
+const yListCntEl = document.getElementById("yListCnt");
+const yEsc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const ySlot = t => { const h = Number(t.slice(0, 2)); return h < 11 ? "아침" : h < 17 ? "점심" : h < 21 ? "저녁" : "야식"; };
+const ySlotCls = s => s === "아침" ? "mk a" : s === "점심" ? "mk l" : s === "야식" ? "mk u" : "mk";
+const yDowOf = (m, d) => YDOW[(new Date(Date.UTC(2026, Number(m) - 1, Number(d))).getUTCDay() + 6) % 7];
+function yMain(arr){
+  const order = ["저녁", "점심", "아침", "야식"];
+  for(let i = 0; i < order.length; i++){
+    const hit = arr.find(x => ySlot(x.t) === order[i]);
+    if(hit) return hit;
+  }
+  return arr[0];
+}
+function yPaintBar(){
+  yBarEl.innerHTML = YMM.map(m => {
+    const n = YCNT[m] || 0;
+    return `<button type="button" role="tab" data-m="${m}" aria-selected="${m === yMonth}"${n ? "" : " disabled"}>${Number(m)}월<em>${n ? n + "건" : "기록 없음"}</em></button>`;
+  }).join("");
+}
+function yPaintCal(){
+  const mi = Number(yMonth);
+  const lead = (new Date(Date.UTC(2026, mi - 1, 1)).getUTCDay() + 6) % 7;
+  const last = new Date(Date.UTC(2026, mi, 0)).getUTCDate();
+  const head = YDOW.map(d => `<div class="wd${d === "토" || d === "일" ? " we" : ""}">${d}</div>`).join("");
+  const cells = [];
+  for(let i = 0; i < lead; i++) cells.push(`<div class="ycell blank" aria-hidden="true"></div>`);
+  for(let day = 1; day <= last; day++){
+    const key = yMonth + "-" + String(day).padStart(2, "0");
+    const arr = (YMAP[yMonth] || {})[key] || [];
+    if(!arr.length){ cells.push(`<div class="ycell"><span class="yn">${day}</span></div>`); continue; }
+    const main = yMain(arr), extra = arr.length - 1;
+    const cls = ["ycell", "on"]; if(key === ySel) cls.push("sel");
+    cells.push(`<button type="button" class="${cls.join(" ")}" data-d="${key}"
+      aria-label="${mi}월 ${day}일 ${arr.map(x => x.t + " " + x.n).join(", ")}">
+      <span class="yn">${day}</span><span class="yt">${yEsc(main.n)}</span>${extra ? `<span class="yc">+${extra}</span>` : ""}
+    </button>`);
+  }
+  yCalEl.innerHTML = head + cells.join("");
+}
+function yPaintDetail(){
+  if(!ySel || ySel.slice(0, 2) !== yMonth){
+    yDetailEl.innerHTML = `<div class="loadnote">날짜를 누르면 그날 기록 전체를 봄 — 아침·점심·저녁·야식.</div>`;
+    return;
+  }
+  const day = Number(ySel.slice(3));
+  const arr = (YMAP[yMonth] || {})[ySel] || [];
+  if(!arr.length){ yDetailEl.innerHTML = `<div class="loadnote">${Number(yMonth)}월 ${day}일 기록 없음.</div>`; return; }
+  yDetailEl.innerHTML = `<div class="dc-top">
+      <span class="dc-date">${yMonth}/${String(day).padStart(2, "0")}<em>${yDowOf(yMonth, day)}</em></span>
+      <span class="chip">${arr.length}건</span>
+    </div>
+    ${arr.map(x => `<div class="mrow">
+      <span class="${ySlotCls(ySlot(x.t))}">${ySlot(x.t)}</span>
+      <span class="mv">${yEsc(x.n)}<span class="sm">${x.t}</span></span>
+    </div>`).join("")}`;
+}
+function yPaintList(){
+  const days = Object.keys(YMAP[yMonth] || {}).sort();
+  yListCntEl.textContent = `${YCNT[yMonth] || 0}건 · ${days.length}일`;
+  yListEl.innerHTML = days.map(d => {
+    const arr = (YMAP[yMonth][d] || []).slice().sort((a, b) => a.t < b.t ? -1 : 1);
+    const meals = arr.map(x => `<b>${ySlot(x.t)}</b> ${yEsc(x.n)}`).join(" · ");
+    return `<div class="yrow"><span class="yd">${Number(d.slice(3))}일<em>${yDowOf(yMonth, d.slice(3))}</em></span>
+      <span class="ym">${meals}</span></div>`;
+  }).join("");
+}
+function yPaintSum(){
+  ySumEl.innerHTML = `<span>1~12월 <b>${Y_TOTAL}건</b></span><span class="dot"></span>
+    <span>기록한 날 <b>${Y_DAYS}일</b></span><span class="dot"></span>
+    <span class="ok">${Number(yMonth)}월 <b>${YCNT[yMonth] || 0}건</b></span>`;
+  yFootEl.innerHTML = `2026-01-01~12/04 기기 캘린더 기록 · 여행·생일·기념일·운동 등 식단 외 <b>${Y_DROPPED}건</b>은 빼고 정리함 · 12/05 이후 예정 식단은 달력 식단 탭.`;
+}
+function yPaintAll(){ yPaintSum(); yPaintBar(); yPaintCal(); yPaintDetail(); yPaintList(); }
+
+yBarEl.addEventListener("click", e => {
+  const b = e.target.closest("[data-m]");
+  if(!b || b.disabled) return;
+  yMonth = b.dataset.m; ySel = "";
+  yPaintAll();
+});
+yCalEl.addEventListener("click", e => {
+  const c = e.target.closest("[data-d]");
+  if(!c) return;
+  ySel = c.dataset.d;
+  yPaintCal(); yPaintDetail();
+});
+yPaintAll();
 </script>
 </body>
 </html>
