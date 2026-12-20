@@ -618,19 +618,62 @@ function my(){
 }
 $('y-stat').onclick=e=>{const b=e.target.closest('[data-go]');if(b){TS.st=b.dataset.go;go('list')}};
 $('y-theme').onclick=e=>{const b=e.target.closest('[data-th]');if(b){S.prefs.theme=b.dataset.th;save();theme();my();if(map)map.invalidateSize()}};
+let bkPending=null;
+const bkDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:'';
+const bkTime=v=>typeof v==='string'&&/^\d{2}:\d{2}$/.test(v)?v:'';
+function bkNormExp(x){
+ if(!x||typeof x!=='object')return null;
+ const title=String(x.title||'').trim().slice(0,120);if(!title)return null;
+ const e={id:String(x.id||uid()).slice(0,64),title,plat:String(x.plat||'etc').slice(0,40),type:['방문형','배송형','기자단'].includes(x.type)?x.type:'방문형',
+  offer:String(x.offer||'').slice(0,200),value:Math.max(0,Math.round(+x.value||0)),status:['applied','selected','done'].includes(x.status)?x.status:'applied',
+  applyEnd:bkDate(x.applyEnd),announce:bkDate(x.announce),visit:bkDate(x.visit),visitTime:bkTime(x.visitTime),reviewEnd:bkDate(x.reviewEnd),doneAt:bkDate(x.doneAt),
+  addr:String(x.addr||'').slice(0,200),link:/^https?:\/\//i.test(x.link||'')?String(x.link).slice(0,500):'',memo:String(x.memo||'').slice(0,1000),created:+x.created||Date.now(),sample:false};
+ if(x.lat!=null&&x.lng!=null&&x.lat!==''&&x.lng!==''&&Number.isFinite(+x.lat)&&Number.isFinite(+x.lng)){e.lat=+x.lat;e.lng=+x.lng}
+ return e;
+}
+function bkParse(data){
+ let expsIn,platsIn;
+ if(Array.isArray(data)){expsIn=data;platsIn=[]}
+ else if(data&&typeof data==='object'&&Array.isArray(data.exps)&&(data.plats===undefined||Array.isArray(data.plats))){expsIn=data.exps;platsIn=data.plats||[]}
+ else return null;
+ const seen=new Set(),exps=[];
+ for(const x of expsIn){const e=bkNormExp(x);if(!e||seen.has(e.id))continue;seen.add(e.id);exps.push(e)}
+ const plats=[];
+ for(const p of platsIn){if(!p||typeof p!=='object')continue;const id=String(p.id||'').trim().slice(0,40),name=String(p.name||'').trim().slice(0,60);if(!id||!name||plats.some(q=>q.id===id))continue;
+  plats.push({id,name,url:/^https:\/\//i.test(p.url||'')?String(p.url).slice(0,300):'',c:/^#[0-9a-f]{6}$/i.test(p.c||'')?p.c:'#9a948a'})}
+ return {exps,plats,skipped:expsIn.length-exps.length};
+}
+function bkPreview(message){
+ const box=$('bk-prev');if(!box)return;
+ if(!bkPending){box.innerHTML=`<p class="small" style="color:#c0392b;margin:8px 0 0">${esc(message)}</p>`;return}
+ const p=bkPending,cnt=s=>p.exps.filter(e=>e.status===s).length;
+ box.innerHTML=`<div class="paste"><p>${esc(p.name)} · 체험단 ${p.exps.length}건${p.plats.length?` · 사이트 ${p.plats.length}곳`:''}</p><p>신청 ${cnt('applied')} · 선정 ${cnt('selected')} · 완료 ${cnt('done')}${p.skipped?` · 빈 항목 ${p.skipped}건 제외`:''}</p></div>
+ <div class="acts"><button class="btn" data-act="bkApply" data-mode="merge">기존 기록에 더하기</button><button class="btn p" data-act="bkApply" data-mode="replace">파일 내용으로 바꾸기</button></div>
+ ${S.exps.some(e=>e.sample)?'<p class="mute small" style="margin:8px 0 0">불러오면 예시 체험단은 지워져요.</p>':''}`;
+}
 $('y-backup').onclick=()=>{
+ bkPending=null;
  sheet(`<h2>백업·복원</h2><p class="mute small" style="margin:0">기록은 이 휴대폰 브라우저에만 저장돼요. 아래 백업 글을 복사해 카톡 나에게 보내기나 메모장에 보관하세요. 다른 휴대폰에서는 붙여 넣고 복원하면 돼요.</p>
  <div class="acts"><button class="btn p" data-act="bkCopy">백업 복사</button><button class="btn" data-act="bkFile">파일로 저장</button></div>
  <label class="l" for="bk-in">백업 붙여 넣어 복원</label><textarea class="t" id="bk-in" placeholder="백업 글을 붙여 넣으세요"></textarea>
  <div class="acts"><button class="btn" data-act="bkLoad">복원하기</button></div>
- <label class="l" for="bk-file">파일에서 추가로 불러오기</label><p class="mute small" style="margin:0 0 8px">지금 기록은 그대로 두고, 파일 안의 체험단만 더해요. 이미 있는 건 건너뛰고 예시는 지워요.</p>
- <input type="file" id="bk-file" accept=".json,application/json" hidden><div class="acts"><button class="btn p" data-act="bkPick">파일 고르기</button></div>`);
- $('bk-file').onchange=async ev=>{const fl=ev.target.files[0];if(!fl)return;try{const o=JSON.parse(await fl.text());const xs=Array.isArray(o)?o:o.exps;if(!Array.isArray(xs))throw 0;
-  const have=new Set(S.exps.filter(e=>!e.sample).map(e=>e.id));S.exps=S.exps.filter(e=>!e.sample);let n=0;
-  for(const p of (o.plats||[]))if(p&&p.id&&p.name&&!S.plats.some(q=>q.id===p.id))S.plats.push({id:String(p.id),name:String(p.name),url:/^https:\/\//.test(p.url||'')?p.url:'',c:/^#[0-9a-f]{6}$/i.test(p.c)?p.c:'#9a948a'});
-  const ST=['applied','selected','done'];
-  for(const x of xs){if(!x||!x.title)continue;const id=String(x.id||uid());if(have.has(id))continue;have.add(id);S.exps.push({type:'방문형',value:0,created:Date.now(),...x,id,status:ST.includes(x.status)?x.status:'applied',sample:false});n++}
-  save();close();refresh();toast(n?`${n}건을 불러왔어요`:'새로 더할 체험단이 없어요')}catch(_){toast('불러올 수 없는 파일이에요')}};};
+ <label class="l" for="bk-file">JSON 파일로 불러오기</label><p class="mute small" style="margin:0 0 8px">체험수첩 내 데이터(.json)나 백업 파일을 고르면 내용을 검사한 뒤, 기존 기록에 더하거나 파일 내용으로 바꿀 수 있어요.</p>
+ <input type="file" id="bk-file" accept=".json,application/json" hidden><div class="acts"><button class="btn p" data-act="bkPick">파일 고르기</button></div><div id="bk-prev"></div>`);
+ $('bk-file').onchange=async ev=>{const fl=ev.target.files[0];ev.target.value='';if(!fl)return;
+  try{const o=JSON.parse(await fl.text());const r=bkParse(o);
+   if(!r||!r.exps.length){bkPending=null;bkPreview('불러올 체험단이 없어요. 체험수첩 형식(exps·plats)의 JSON 파일인지 확인해 주세요.');return}
+   bkPending={...r,name:fl.name};bkPreview();toast(`체험단 ${r.exps.length}건을 읽었어요. 아래에서 불러오기 방법을 골라 주세요`)}
+  catch(_){bkPending=null;bkPreview('불러올 수 없는 파일이에요. JSON 형식이 올바른지 확인해 주세요')}};
+};
+function bkApply(mode){
+ const p=bkPending;if(!p)return;let n=0;
+ if(mode==='replace'){S={exps:p.exps.map(x=>({...x})),plats:(p.plats.length?p.plats:(S.plats.length?S.plats:PLATS0.map(({k,...x})=>x))).map(x=>({...x})),prefs:S.prefs||{theme:'light',tips:{}}}}
+ else{const have=new Set(S.exps.filter(e=>!e.sample).map(e=>String(e.id)));S.exps=S.exps.filter(e=>!e.sample);
+  for(const x of p.plats)if(!S.plats.some(q=>q.id===x.id))S.plats.push({...x});
+  for(const x of p.exps){if(have.has(x.id))continue;have.add(x.id);S.exps.push({...x});n++}}
+ picking=null;mSel=null;bkPending=null;save();theme();close();refresh();
+ toast(mode==='replace'?`체험단 ${p.exps.length}건으로 바꿨어요`:n?`${n}건을 불러왔어요`:'새로 더할 체험단이 없어요');
+}
 $('y-plat').onclick=()=>platEdit();
 $('h-edit').onclick=()=>platEdit();
 $('y-tips').onclick=()=>{S.prefs.tips={};save();toast('화면마다 안내가 다시 나와요');tipFor(cur)};
@@ -712,6 +755,7 @@ document.addEventListener('click',async e=>{
   case 'bkCopy':try{await navigator.clipboard.writeText(JSON.stringify(S));toast('백업을 복사했어요')}catch(_){toast('복사하지 못했어요')}break;
   case 'bkFile':{const b=new Blob([JSON.stringify(S)],{type:'application/json'}),u=URL.createObjectURL(b),l=document.createElement('a');l.href=u;l.download='체험수첩-백업-'+T()+'.json';document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);break}
   case 'bkPick':$('bk-file').click();break;
+  case 'bkApply':{if(!bkPending)break;const mode=a.dataset.mode;if(mode==='replace'&&a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent=`지금 기록이 ${bkPending.exps.length}건으로 바뀝니다. 한 번 더 누르기`;break}bkApply(mode);break}
   case 'bkLoad':try{const o=JSON.parse($('bk-in').value);if(!Array.isArray(o.exps)||!Array.isArray(o.plats))throw 0;if(a.dataset.sure!=='1'){a.dataset.sure='1';a.textContent=`지금 기록을 ${o.exps.length}건으로 바꿀까요? 한 번 더 누르기`;return}S=o;S.prefs=S.prefs||{theme:'light',tips:{}};save();theme();close();refresh();toast('복원했어요')}catch(_){toast('백업 글이 올바르지 않아요')}break;
   case 'mosUndo':{const h=mos.hist.pop();if(h)$('cv').getContext('2d').putImageData(h,0,0);break}
   case 'mosOpen':$('mosfile').click();break;
