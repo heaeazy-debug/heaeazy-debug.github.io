@@ -27,6 +27,7 @@ svg{flex:none}
 [hidden]{display:none!important}
 #map{position:fixed;inset:0;background:var(--sea)}
 .leaflet-container{font:inherit;background:var(--sea)}
+.leaflet-control-attribution{font-size:10px;line-height:1.2;padding:0 5px;background:#ffffffd0}
 /* 상단 칩 */
 .top{position:fixed;top:0;left:0;right:0;z-index:600;padding:max(10px,env(safe-area-inset-top)) 0 0;pointer-events:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 12px 10px;scrollbar-width:none;pointer-events:auto}
@@ -41,8 +42,19 @@ svg{flex:none}
 .fab{position:fixed;right:12px;z-index:600;width:48px;height:48px;border-radius:50%;border:0;background:var(--bg);box-shadow:0 2px 10px #0003;display:grid;place-items:center}
 .fab svg{width:24px;height:24px}
 #themebtn{top:calc(62px + env(safe-area-inset-top))}
-.leaflet-tile-pane{transition:filter .2s}
-:root[data-theme=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}
+#map[data-mt=dark] .leaflet-tile-pane,#mini[data-mt=dark] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9)}
+#maptypebtn{top:calc(118px + env(safe-area-inset-top))}
+#maptypepop{position:fixed;right:12px;top:calc(174px + env(safe-area-inset-top));z-index:750;width:148px;padding:6px;border-radius:16px;background:var(--bg);box-shadow:0 4px 18px #0004;display:grid;gap:2px}
+#maptypepop[hidden]{display:none}
+#maptypepop button{display:flex;align-items:center;gap:9px;width:100%;height:40px;padding:0 10px;border:0;border-radius:10px;background:none;font-size:14px;font-weight:600;color:var(--ink);text-align:left}
+#maptypepop button[aria-pressed=true]{background:var(--tint);color:var(--brandd);font-weight:800}
+#maptypepop button::after{content:"✓";margin-left:auto;font-weight:800;opacity:0}
+#maptypepop button[aria-pressed=true]::after{opacity:1}
+#maptypepop i{flex:none;width:18px;height:18px;border-radius:5px;border:1px solid var(--line)}
+#maptypepop i.n{background:#e6efd8}
+#maptypepop i.d{background:#2c3033}
+#maptypepop i.s{background:linear-gradient(135deg,#3f6d4a 0 50%,#7ea7cb 50%)}
+#maptypepop i.t{background:linear-gradient(135deg,#d9c9a3 0 50%,#9db789 50%)}
 #locbtn{bottom:calc(96px + env(safe-area-inset-bottom))}
 #addbtn{bottom:calc(152px + env(safe-area-inset-bottom));background:var(--brand);color:#fff}
 body.sel #locbtn{bottom:calc(214px + env(safe-area-inset-bottom))}
@@ -54,7 +66,7 @@ body.sel #listbtn{display:none}
 .banner.on{display:flex}
 .banner button{margin-left:auto;border:0;border-radius:10px;height:38px;padding:0 14px;background:var(--bg);color:var(--ink);font-weight:700}
 /* 마커 하단 카드 */
-#peek{position:fixed;left:8px;right:8px;bottom:calc(8px + env(safe-area-inset-bottom));z-index:650;background:var(--bg);border-radius:22px;box-shadow:0 6px 24px #0003;padding:8px 18px 18px;display:none;max-width:560px;margin:0 auto}
+#peek{position:fixed;left:8px;right:8px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:650;background:var(--bg);border-radius:22px;box-shadow:0 6px 24px #0003;padding:8px 18px 18px;display:none;max-width:560px;margin:0 auto}
 body.sel #peek{display:block}
 .grab{width:40px;height:5px;border-radius:3px;background:var(--line);margin:2px auto 10px}
 #peek h2{margin:0 0 8px;font-size:20px;font-weight:800}
@@ -171,6 +183,13 @@ textarea.t{height:88px;padding:10px 12px;resize:vertical}
 <div class="banner" id="loadbar"><span id="loadtext">공고 불러오는 중…</span><button id="loadretry" hidden>다시 시도</button></div>
 <button class="fab" id="addbtn" aria-label="체험단 직접 등록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <button class="fab" id="themebtn" aria-label="밝은 화면, 어두운 화면 바꾸기"></button>
+<button class="fab" id="maptypebtn" aria-label="지도 유형" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5 9-5zM3 13l9 5 9-5"/></svg></button>
+<div id="maptypepop" aria-label="지도 유형" hidden>
+ <button type="button" data-mt="normal" aria-pressed="false"><i class="n"></i>일반</button>
+ <button type="button" data-mt="dark" aria-pressed="false"><i class="d"></i>다크</button>
+ <button type="button" data-mt="sat" aria-pressed="false"><i class="s"></i>위성</button>
+ <button type="button" data-mt="topo" aria-pressed="false"><i class="t"></i>지형</button>
+</div>
 <button class="fab" id="locbtn" aria-label="내 위치"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 <button id="listbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>목록으로 보기 <span id="listcount"></span></button>
 <div id="peek" role="dialog" aria-label="체험단 정보"><div class="grab"></div><h2>체험단 정보</h2><div id="peekbody"></div></div>
@@ -304,10 +323,48 @@ function item(c,short){
  ${+c.slots>0?`<span class="r">경쟁률 <b>${ratio(c).toFixed(1)} : 1</b> · 지원 ${+c.applied||0} / 모집 ${+c.slots||0}</span>`:`<span class="r">${esc(c.platform||'')}</span>`}</span></button>`}
 
 // 지도
+const MAPTYPES={
+ normal:{n:'일반',url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',opts:{maxZoom:19,attribution:'© OpenStreetMap contributors'}},
+ dark:{n:'다크',url:'https://tile.openstreetmap.org/{z}/{x}/{y}.png',opts:{maxZoom:19,attribution:'© OpenStreetMap contributors'}},
+ sat:{n:'위성',url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',opts:{maxZoom:19,attribution:'Tiles © Esri — Esri, Maxar, Earthstar Geographics'}},
+ topo:{n:'지형',url:'https://tile.opentopomap.org/{z}/{x}/{y}.png',opts:{maxZoom:19,maxNativeZoom:17,attribution:'© OpenStreetMap contributors, SRTM | © OpenTopoMap (CC-BY-SA)'}}
+};
+let theme='light';try{theme=localStorage.getItem('chp.theme')||'light'}catch(e){}
+let mapTypeStored=null;try{mapTypeStored=localStorage.getItem('chp.maptype')}catch(e){}
+if(!MAPTYPES[mapTypeStored])mapTypeStored=null;
 const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:6,maxZoom:18,maxBounds:[[32,123.5],[39.5,132]],zoomSnap:.5}).setView([35.75,128.7],7.5);
-const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
-tiles.once('tileload',()=>{realTiles=true;for(const g of geoLayers)g.remove();geoLayers=[];L.control.attribution({prefix:false,position:'bottomleft'}).addTo(map)});
 const layer=L.layerGroup().addTo(map);
+let mapType='normal',mainBase=null,mainLabels=null;
+const attrCtl=L.control.attribution({prefix:false,position:'bottomleft'}).addTo(map);
+const autoMapType=()=>theme==='dark'?'dark':'normal';
+const roJosa=w=>{const n=String(w).charCodeAt(String(w).length-1);return n>=0xac00&&n<=0xd7a3&&(n-0xac00)%28?'으로':'로'};
+function syncAttrCtl(){if(!attrCtl)return;const el=attrCtl.getContainer();el.hidden=!el.textContent.trim()}
+function onRealTiles(){realTiles=true;for(const g of geoLayers)g.remove();geoLayers=[]}
+function updateMapTypeUI(){
+ const c=MAPTYPES[mapType];if(!c)return;
+ document.querySelectorAll('#maptypepop [data-mt]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mt===mapType)))}
+function applyMapType(t,opt={}){
+ if(!MAPTYPES[t])t='normal';mapType=t;
+ if(map&&map.getContainer)map.getContainer().dataset.mt=t;
+ if(mainBase){mainBase.remove();mainBase=null}
+ if(mainLabels){mainLabels.remove();mainLabels=null}
+ const c=MAPTYPES[t];
+ mainBase=L.tileLayer(c.url,{...c.opts}).addTo(map);
+ if(c.labels)mainLabels=L.tileLayer(c.labels.url,{...c.labels.opts}).addTo(map);
+ mainBase.once('tileload',onRealTiles);
+ updateMapTypeUI();syncAttrCtl();
+ if(!opt.silent)toast(`지도 유형을 ‘${c.n}’${roJosa(c.n)} 바꿨어요`)}
+function bindMapTypeUI(){
+ const btn=$('maptypebtn'),pop=$('maptypepop');if(!btn||!pop||btn.dataset.bound)return;btn.dataset.bound='1';
+ const close=()=>{pop.hidden=true;btn.setAttribute('aria-expanded','false')};
+ btn.onclick=e=>{e.stopPropagation();const open=pop.hidden;pop.hidden=!open;btn.setAttribute('aria-expanded',String(open))};
+ pop.onclick=e=>{const b=e.target.closest('[data-mt]');if(!b)return;mapTypeStored=b.dataset.mt;try{localStorage.setItem('chp.maptype',mapTypeStored)}catch(err){}applyMapType(mapTypeStored);close()};
+ map.on('click',close);
+ document.addEventListener('pointerdown',e=>{if(!pop.hidden&&!e.target.closest('#maptypepop')&&!e.target.closest('#maptypebtn'))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!pop.hidden)close()});
+}
+bindMapTypeUI();
+applyMapType(mapTypeStored||autoMapType(),{silent:true});
 let meMk=null,baseMk=null,newMk=null;
 const zcls=()=>{const n=map.getZoom()>=11;$('map').classList.toggle('znear',n);$('map').classList.toggle('zfar',!n)};
 map.on('zoomend',()=>{zcls();draw()});map.on('moveend',draw);zcls();
@@ -427,13 +484,21 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeP
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('fscrim').classList.contains('on'))$('fscrim').classList.remove('on');else if(stack.length)closePage();else select(null)});
 
 // 상세
-const mini={map:null,mk:null,ready:false,geoOff:false,
- init(){this.map=L.map('mini',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false});this.ready=true;this.base();
-  const tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(this.map);
-  tl.once('tileload',()=>{this.geoOff=true;if(this.k){this.k.remove();this.k=null}if(this.s){this.s.remove();this.s=null}L.control.attribution({prefix:false,position:'bottomleft'}).addTo(this.map)})},
+const mini={map:null,mk:null,ready:false,geoOff:false,type:null,baseLayer:null,labelLayer:null,attr:null,
+ init(){this.map=L.map('mini',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false});this.attr=L.control.attribution({prefix:false,position:'bottomleft'}).addTo(this.map);this.ready=true;this.base();this.setType(mapType)},
+ syncAttr(){if(!this.attr)return;const el=this.attr.getContainer();el.hidden=!el.textContent.trim()},
+ setType(t){if(!this.map||this.type===t)return;this.type=t;
+  this.map.getContainer().dataset.mt=t;
+  if(this.baseLayer){this.baseLayer.remove();this.baseLayer=null}
+  if(this.labelLayer){this.labelLayer.remove();this.labelLayer=null}
+  const c=MAPTYPES[t]||MAPTYPES.normal;
+  this.baseLayer=L.tileLayer(c.url,{...c.opts}).addTo(this.map);
+  if(c.labels)this.labelLayer=L.tileLayer(c.labels.url,{...c.labels.opts}).addTo(this.map);
+  this.syncAttr();
+  this.baseLayer.once('tileload',()=>{this.geoOff=true;if(this.k){this.k.remove();this.k=null}if(this.s){this.s.remove();this.s=null}})},
  base(){if(!this.map||this.geoOff)return;if(geoK&&!this.k)this.k=L.geoJSON(geoK,{style:{color:'var(--edge)',weight:1,fillColor:'var(--land)',fillOpacity:1},interactive:false}).addTo(this.map);
   if(geoS&&!this.s)this.s=L.geoJSON(geoS,{style:{color:'var(--edge)',weight:1.5,fillColor:'var(--gu)',fillOpacity:1},interactive:false,onEachFeature:(f,l)=>l.bindTooltip(f.properties.name,{permanent:true,direction:'center',className:'lbl'})}).addTo(this.map)},
- show(c){if(!this.map)this.init();this.map.invalidateSize();this.map.setView([c.lat,c.lng],14);if(this.mk)this.mk.remove();
+ show(c){if(!this.map)this.init();this.setType(mapType);this.map.invalidateSize();this.map.setView([c.lat,c.lng],14);if(this.mk)this.mk.remove();
   this.mk=L.marker([c.lat,c.lng],{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="pin sel"><i>${icon(c.cat)}</i></div>`})}).addTo(this.map)}};
 let cur=null;
 function detail(id){
@@ -529,9 +594,8 @@ function refresh(){chips();draw();if(sel&&byId(sel))$('peekbody').innerHTML=item
 addEventListener('claude:export',e=>e.detail.setRows('#list',filtered().map(c=>({'가게':c.store,'지역':reg(c),'제공':c.offer,'카테고리':cat(c.cat).n,'채널':c.ch,'마감':c.end,'지원':c.applied,'모집':c.slots,'제공 금액':c.value||'','진행 사이트':c.platform||'','링크':c.link||'','신청 완료':isDone(c.id)?'예':'','찜':isFav(c.id)?'예':''}))));
 
 const SUN=P('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),MOON=P('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>');
-let theme='light';try{theme=localStorage.getItem('chp.theme')||'light'}catch(e){}
 function setTheme(t){theme=t;document.documentElement.dataset.theme=t;document.querySelector('meta[name=theme-color]').content=t==='dark'?'#262624':'#faf9f5';$('themebtn').innerHTML=t==='dark'?SUN:MOON;$('themebtn').setAttribute('aria-label',t==='dark'?'밝은 화면으로':'어두운 화면으로');try{localStorage.setItem('chp.theme',t)}catch(e){}}
-$('themebtn').onclick=()=>{setTheme(theme==='dark'?'light':'dark');toast(theme==='dark'?'어두운 화면으로 바꿨어요':'밝은 화면으로 바꿨어요')};
+$('themebtn').onclick=()=>{setTheme(theme==='dark'?'light':'dark');if(!mapTypeStored)applyMapType(autoMapType(),{silent:true});toast(theme==='dark'?'어두운 화면으로 바꿨어요':'밝은 화면으로 바꿨어요')};
 setTheme(theme);
 resetForm();showBase();refresh();
 Promise.all(['korea.json','seoul.json'].map(u=>fetch(u).then(r=>r.json()).catch(()=>null))).then(([k,s])=>{geoK=k;geoS=s;for(const c of all())delete c._r;drawBase();refresh()});
