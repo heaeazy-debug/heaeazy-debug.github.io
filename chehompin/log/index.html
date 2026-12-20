@@ -668,9 +668,10 @@ $('y-backup').onclick=()=>{
 function bkApply(mode){
  const p=bkPending;if(!p)return;let n=0;
  if(mode==='replace'){S={exps:p.exps.map(x=>({...x})),plats:(p.plats.length?p.plats:(S.plats.length?S.plats:PLATS0.map(({k,...x})=>x))).map(x=>({...x})),prefs:S.prefs||{theme:'light',tips:{}}}}
- else{const have=new Set(S.exps.filter(e=>!e.sample).map(e=>String(e.id)));S.exps=S.exps.filter(e=>!e.sample);
+ else{const ek=e=>String(e.plat||'')+'|'+String(e.title||'').trim().toLowerCase();
+  const have=new Set(S.exps.filter(e=>!e.sample).map(e=>String(e.id))),haveK=new Set(S.exps.filter(e=>!e.sample).map(ek));S.exps=S.exps.filter(e=>!e.sample);
   for(const x of p.plats)if(!S.plats.some(q=>q.id===x.id))S.plats.push({...x});
-  for(const x of p.exps){if(have.has(x.id))continue;have.add(x.id);S.exps.push({...x});n++}}
+  for(const x of p.exps){if(have.has(x.id)||haveK.has(ek(x)))continue;have.add(x.id);haveK.add(ek(x));S.exps.push({...x});n++}}
  picking=null;mSel=null;bkPending=null;save();theme();close();refresh();
  toast(mode==='replace'?`체험단 ${p.exps.length}건으로 바꿨어요`:n?`${n}건을 불러왔어요`:'새로 더할 체험단이 없어요');
 }
