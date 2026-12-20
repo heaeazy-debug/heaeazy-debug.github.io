@@ -498,7 +498,7 @@ const mini={map:null,mk:null,ready:false,geoOff:false,type:null,baseLayer:null,l
   this.baseLayer.once('tileload',()=>{this.geoOff=true;if(this.k){this.k.remove();this.k=null}if(this.s){this.s.remove();this.s=null}})},
  base(){if(!this.map||this.geoOff)return;if(geoK&&!this.k)this.k=L.geoJSON(geoK,{style:{color:'var(--edge)',weight:1,fillColor:'var(--land)',fillOpacity:1},interactive:false}).addTo(this.map);
   if(geoS&&!this.s)this.s=L.geoJSON(geoS,{style:{color:'var(--edge)',weight:1.5,fillColor:'var(--gu)',fillOpacity:1},interactive:false,onEachFeature:(f,l)=>l.bindTooltip(f.properties.name,{permanent:true,direction:'center',className:'lbl'})}).addTo(this.map)},
- show(c){if(!this.map)this.init();this.setType(mapType);this.map.invalidateSize();this.map.setView([c.lat,c.lng],14);if(this.mk)this.mk.remove();
+ show(c){if(!this.map)this.init();this.setType(mapType);this.map.invalidateSize();this.map.setView([c.lat,c.lng],14);this.syncAttr();if(this.mk)this.mk.remove();
   this.mk=L.marker([c.lat,c.lng],{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="pin sel"><i>${icon(c.cat)}</i></div>`})}).addTo(this.map)}};
 let cur=null;
 function detail(id){
