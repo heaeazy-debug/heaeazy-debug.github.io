@@ -427,9 +427,11 @@ document.addEventListener('click',e=>{if(e.target.closest('[data-close]'))closeP
 addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('fscrim').classList.contains('on'))$('fscrim').classList.remove('on');else if(stack.length)closePage();else select(null)});
 
 // 상세
-const mini={map:null,mk:null,ready:false,
- init(){this.map=L.map('mini',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false});this.ready=true;this.base()},
- base(){if(!this.map)return;if(geoK&&!this.k)this.k=L.geoJSON(geoK,{style:{color:'var(--edge)',weight:1,fillColor:'var(--land)',fillOpacity:1},interactive:false}).addTo(this.map);
+const mini={map:null,mk:null,ready:false,geoOff:false,
+ init(){this.map=L.map('mini',{zoomControl:false,attributionControl:false,dragging:false,scrollWheelZoom:false,doubleClickZoom:false,touchZoom:false,boxZoom:false,keyboard:false});this.ready=true;this.base();
+  const tl=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19}).addTo(this.map);
+  tl.once('tileload',()=>{this.geoOff=true;if(this.k){this.k.remove();this.k=null}if(this.s){this.s.remove();this.s=null}L.control.attribution({prefix:false,position:'bottomleft'}).addTo(this.map)})},
+ base(){if(!this.map||this.geoOff)return;if(geoK&&!this.k)this.k=L.geoJSON(geoK,{style:{color:'var(--edge)',weight:1,fillColor:'var(--land)',fillOpacity:1},interactive:false}).addTo(this.map);
   if(geoS&&!this.s)this.s=L.geoJSON(geoS,{style:{color:'var(--edge)',weight:1.5,fillColor:'var(--gu)',fillOpacity:1},interactive:false,onEachFeature:(f,l)=>l.bindTooltip(f.properties.name,{permanent:true,direction:'center',className:'lbl'})}).addTo(this.map)},
  show(c){if(!this.map)this.init();this.map.invalidateSize();this.map.setView([c.lat,c.lng],14);if(this.mk)this.mk.remove();
   this.mk=L.marker([c.lat,c.lng],{interactive:false,icon:L.divIcon({className:'',iconSize:[0,0],html:`<div class="pin sel"><i>${icon(c.cat)}</i></div>`})}).addTo(this.map)}};
