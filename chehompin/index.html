@@ -161,8 +161,6 @@ textarea.t{height:88px;padding:10px 12px;resize:vertical}
 .locbox .btn{height:44px}
 .toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:3000;max-width:calc(100% - 32px);opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
 .toast.on{opacity:1}
-.sample{position:fixed;left:12px;bottom:calc(80px + env(safe-area-inset-bottom));z-index:590;font-size:12px;color:var(--mute);background:var(--bg);padding:2px 8px;border-radius:8px;opacity:.9}
-body.sel .sample{display:none}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -170,11 +168,11 @@ body.sel .sample{display:none}
 <div id="map" class="zfar" aria-label="체험단 지도"></div>
 <div class="top"><div class="chips" id="cats" role="toolbar" aria-label="필터와 카테고리"></div></div>
 <div class="banner" id="pickbar"><span id="picktext">지도에서 위치를 탭하세요</span><button id="pickcancel">취소</button></div>
+<div class="banner" id="loadbar"><span id="loadtext">공고 불러오는 중…</span><button id="loadretry" hidden>다시 시도</button></div>
 <button class="fab" id="addbtn" aria-label="체험단 직접 등록"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button>
 <button class="fab" id="themebtn" aria-label="밝은 화면, 어두운 화면 바꾸기"></button>
 <button class="fab" id="locbtn" aria-label="내 위치"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></button>
 <button id="listbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h1M3 12h1M3 18h1"/></svg>목록으로 보기 <span id="listcount"></span></button>
-<span class="sample">샘플 데이터 포함</span>
 <div id="peek" role="dialog" aria-label="체험단 정보"><div class="grab"></div><h2>체험단 정보</h2><div id="peekbody"></div></div>
 
 <section class="page" id="plist" aria-label="체험단 목록">
@@ -202,14 +200,14 @@ body.sel .sample{display:none}
  <div class="bar"><button class="ib" data-close aria-label="뒤로"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><h1 id="addtitle">체험단 등록</h1></div>
  <form class="form wrap" id="form" autocomplete="off">
   <p class="sub" style="margin-top:8px">찾은 체험단 공고를 지도에 올려 두세요. 나만 볼 수 있어요.</p>
-  <label for="f-store">가게 이름</label><input class="t" id="f-store" required placeholder="예: 오후세시 성수">
+  <label for="f-store">가게 이름</label><input class="t" id="f-store" required placeholder="예: 우리동네 빵집">
   <label for="f-offer">제공 내역</label><input class="t" id="f-offer" required placeholder="예: 4만원 체험권 (2인 기준)">
   <div class="two"><div><label for="f-cat">카테고리</label><select class="t" id="f-cat"></select></div><div><label for="f-ch">채널</label><select class="t" id="f-ch"></select></div></div>
   <span class="lab">위치</span><div class="locbox" id="locbox"><span id="loctext">아직 위치를 고르지 않았어요</span><button type="button" class="btn" id="pickbtn">지도에서 고르기</button></div>
-  <label for="f-addr">주소 (선택)</label><input class="t" id="f-addr" placeholder="예: 서울 성동구 연무장길 00">
+  <label for="f-addr">주소 (선택)</label><input class="t" id="f-addr" placeholder="예: 경북 구미시 인동가산로 11">
   <div class="two"><div><label for="f-value">제공 금액 (원)</label><input class="t" id="f-value" type="number" min="0" step="1000" inputmode="numeric" placeholder="40000"></div><div><label for="f-end">모집 마감일</label><input class="t" id="f-end" type="date" required></div></div>
   <div class="two"><div><label for="f-slots">모집 인원</label><input class="t" id="f-slots" type="number" min="1" inputmode="numeric" value="5"></div><div><label for="f-applied">지원자 수</label><input class="t" id="f-applied" type="number" min="0" inputmode="numeric" value="0"></div></div>
-  <label for="f-platform">진행 사이트</label><input class="t" id="f-platform" list="platforms" placeholder="예: 업체 직접 신청"><datalist id="platforms"></datalist>
+  <label for="f-platform">진행 사이트</label><input class="t" id="f-platform" list="platforms" placeholder="예: 리뷰노트"><datalist id="platforms"></datalist>
   <label for="f-link">신청 링크 (선택)</label><input class="t" id="f-link" type="url" inputmode="url" placeholder="https://">
   <label for="f-mission">미션·메모 (선택)</label><textarea class="t" id="f-mission" placeholder="예: 방문 후 7일 내 리뷰, 사진 15장"></textarea>
   <div style="display:flex;gap:8px;margin-top:22px"><button type="button" class="btn" id="fdel" hidden>삭제</button><button class="btn p" id="fsave">지도에 등록</button></div>
@@ -234,8 +232,8 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const plus=n=>{const d=today();d.setDate(d.getDate()+n);return ymd(d)};
 const parse=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
-const dleft=s=>Math.round((parse(s)-today())/864e5);
-const ddl=s=>{const n=dleft(s);return n<0?'마감':n===0?'D-DAY':'D-'+n};
+const dleft=s=>{if(!s)return 9999;const [y,m,d]=String(s).split('-').map(Number);return Math.round((new Date(y,(m||1)-1,d||1)-today())/864e5)};
+const ddl=s=>{if(!s)return '마감일 미정';const n=dleft(s);return n<0?'마감':n===0?'D-DAY':'D-'+n};
 const won=v=>!v?'':v%10000===0?(v/10000)+'만원':(+v).toLocaleString('ko-KR')+'원';
 const ratio=c=>c.slots?c.applied/c.slots:0;
 const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),2600)};
@@ -254,41 +252,14 @@ const CH=['블로그','클립','인스타','릴스','유튜브','숏츠','틱톡
 const cat=id=>CATS.find(c=>c.id===id)||CATS[7];
 const icon=id=>P(cat(id).i);
 
-// 샘플: 가게·사이트 이름은 모두 가상, 마감일은 오늘 기준
-const S=(id,store,offer,c,ch,lat,lng,addr,value,slots,applied,end,platform,mission)=>({id:'s'+id,store,offer,cat:c,ch,lat,lng,addr,value,slots,applied,end:plus(end),platform,mission,sample:true});
-const SAMPLES=[
- S(1,'오후세시 성수','브런치 2인 세트 체험권','cafe','블로그',37.5446,127.0557,'서울 성동구 성수동2가',40000,5,38,3,'리뷰모아','방문 후 7일 내 블로그 리뷰, 사진 15장 이상'),
- S(2,'망원 소금빵 공방','소금빵 6종 + 음료 2잔','cafe','인스타',37.556,126.905,'서울 마포구 망원동',25000,3,2,1,'업체 직접 신청','피드 1회 + 스토리 1회'),
- S(3,'연남 화로 숯불구이','숯불 2인 코스 체험권','food','블로그',37.5627,126.9245,'서울 마포구 연남동',80000,4,61,5,'체험플러스','방문 후 10일 내 리뷰, 동영상 1개'),
- S(4,'연남 국수상회','4만원 식사권 (2인 기준)','food','블로그',37.5605,126.9262,'서울 마포구 연남동',40000,5,4,2,'리뷰모아','방문 후 리뷰'),
- S(5,'더핏 필라테스 강남','1:1 레슨 2회권','sport','블로그',37.499,127.029,'서울 강남구 역삼동',120000,2,9,7,'체험플러스','2회 수강 후 리뷰'),
- S(6,'살롱 드 결','두피 클리닉 + 커트','beauty','인스타',37.527,127.0283,'서울 강남구 신사동',120000,3,26,2,'뷰티로그','시술 전후 사진 포함 피드'),
- S(7,'홍대 보드게임 라운지','2인 3시간 이용권','culture','블로그',37.5551,126.9227,'서울 마포구 서교동',30000,5,3,9,'업체 직접 신청','방문 후 리뷰'),
- S(8,'을지로 노포 우동','4만원 체험권 (2인)','food','블로그',37.566,126.991,'서울 중구 을지로3가',40000,4,33,0,'리뷰모아','방문 후 7일 내 리뷰'),
- S(9,'송리단길 젤라또 바','젤라또 3컵 + 커피 2잔','cafe','릴스',37.5105,127.108,'서울 송파구 송파동',30000,3,7,11,'체험플러스','15초 이상 릴스 1개'),
- S(10,'이태원 타코 키친','타코 플래터 2인 세트','food','인스타',37.5345,126.994,'서울 용산구 이태원동',50000,4,45,4,'뷰티로그','피드 1회, 위치 태그'),
- S(11,'여의도 네일 아뜰리에','시즌 젤네일 아트','beauty','블로그',37.5219,126.9245,'서울 영등포구 여의도동',60000,2,18,6,'뷰티로그','시술 후 5일 내 리뷰'),
- S(12,'서촌 한옥스테이 담','주중 1박 (2인)','stay','블로그',37.579,126.97,'서울 종로구 누하동',180000,1,57,12,'리뷰모아','숙박 후 리뷰, 사진 20장'),
- S(13,'공릉 떡볶이 연구소','3만원 체험권 (2인)','food','블로그',37.6253,127.073,'서울 노원구 공릉동',30000,5,0,8,'업체 직접 신청','방문 후 리뷰'),
- S(14,'목동 키즈 쿠킹클래스','아이 1명 쿠킹 클래스','culture','블로그',37.5265,126.875,'서울 양천구 목동',45000,3,21,10,'체험플러스','수업 후 리뷰'),
- S(15,'신림 마라 공방','2인 식사권','food','숏츠',37.4842,126.9297,'서울 관악구 신림동',30000,4,11,2,'리뷰모아','숏츠 1개'),
- S(16,'건대 두피 스파','두피 스케일링 90분','beauty','블로그',37.5405,127.07,'서울 광진구 화양동',90000,2,15,14,'뷰티로그','방문 후 리뷰'),
- S(17,'합정 와인 비스트로','페어링 디너 2인','food','인스타',37.5495,126.9135,'서울 마포구 합정동',100000,2,40,-2,'체험플러스','피드 1회 + 스토리 2회'),
- S(18,'성수 셀프 세탁 라운지','세탁 + 건조 3회권','life','블로그',37.5425,127.0505,'서울 성동구 성수동1가',20000,10,6,5,'업체 직접 신청','이용 후 리뷰'),
- S(19,'뚝섬 클라이밍짐','1일 체험 + 장비 대여 2인','sport','유튜브',37.5475,127.0445,'서울 성동구 성수동1가',50000,2,5,6,'체험플러스','3분 이상 영상'),
- S(20,'행궁동 디저트 하우스','디저트 플레이트 + 음료 2','cafe','블로그',37.283,127.015,'경기 수원시 팔달구 행궁동',35000,4,8,6,'리뷰모아','방문 후 리뷰'),
- S(21,'정자동 파스타 테이블','파스타 2인 코스','food','블로그',37.366,127.108,'경기 성남시 분당구 정자동',70000,3,19,3,'체험플러스','방문 후 리뷰'),
- S(22,'송도 오션뷰 스테이','디럭스 1박 + 조식','stay','유튜브',37.392,126.643,'인천 연수구 송도동',250000,1,23,16,'리뷰모아','5분 이상 영상'),
- S(23,'해운대 바다 스테이','오션뷰 1박 (2인)','stay','블로그',35.16,129.163,'부산 해운대구 중동',200000,2,30,9,'체험플러스','숙박 후 리뷰'),
- S(24,'전포 로스터리','원두 200g + 디저트 2','cafe','인스타',35.1565,129.064,'부산 부산진구 전포동',35000,3,10,5,'업체 직접 신청','피드 1회'),
- S(25,'애월 감귤 체험농장','가족 4인 감귤 따기','culture','블로그',33.463,126.33,'제주 제주시 애월읍',40000,4,25,13,'리뷰모아','체험 후 리뷰'),
- S(26,'은행동 빵 공방','빵 5종 세트','cafe','당근',36.329,127.427,'대전 중구 은행동',25000,4,13,7,'업체 직접 신청','동네 후기 1건')];
+// 실제 방문형 공고 — 시작 시 ./listings.json을 불러와 채운다
+let LISTINGS=[],listState='loading';
 
 // 상태
 const F0=()=>({cat:'',ch:new Set(),within:'',ratio:'',slots:'',hideDone:false,onlyFav:false,platform:''});
 let F=F0(),draft=null,mine=[],marks={},dbref=null,base=null,me=null,sel=null,editing=null,loc=null,picking=null;
 try{mine=JSON.parse(localStorage.getItem('chp.mine')||'[]');marks=JSON.parse(localStorage.getItem('chp.marks')||'{}');base=JSON.parse(localStorage.getItem('chp.base')||'null')}catch(e){}
-const all=()=>[...mine,...SAMPLES];
+const all=()=>[...mine,...LISTINGS];
 const byId=id=>all().find(c=>c.id===id);
 const isDone=id=>!!marks[id]?.done, isFav=id=>!!marks[id]?.fav;
 const persist=()=>{try{localStorage.setItem('chp.mine',JSON.stringify(mine.map(({_r,...c})=>c)));localStorage.setItem('chp.marks',JSON.stringify(marks));localStorage.setItem('chp.base',JSON.stringify(base))}catch(e){}};
@@ -330,10 +301,10 @@ function item(c,short){
  <span><span class="badges"><span class="b${n<=1?' hot':''}">${ddl(c.end)}</span><span class="b ch">${esc(c.ch)}</span>${short?'':`<span class="c">${cat(c.cat).n}</span>`}${done?'<span class="b ok">신청 완료</span>':''}${isFav(c.id)?'<span class="b hot">찜</span>':''}</span>
  <span class="s" style="display:block">[${esc(reg(c))}] ${esc(c.store)}</span>
  <span class="o" style="display:-webkit-box">${esc(c.offer)}</span>
- <span class="r">경쟁률 <b>${ratio(c).toFixed(1)} : 1</b> · 지원 ${+c.applied||0} / 모집 ${+c.slots||0}</span></span></button>`}
+ ${+c.slots>0?`<span class="r">경쟁률 <b>${ratio(c).toFixed(1)} : 1</b> · 지원 ${+c.applied||0} / 모집 ${+c.slots||0}</span>`:`<span class="r">${esc(c.platform||'')}</span>`}</span></button>`}
 
 // 지도
-const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:6,maxZoom:18,maxBounds:[[32,123.5],[39.5,132]],zoomSnap:.5}).setView([37.545,126.99],12);
+const map=L.map('map',{zoomControl:false,attributionControl:false,minZoom:6,maxZoom:18,maxBounds:[[32,123.5],[39.5,132]],zoomSnap:.5}).setView([35.75,128.7],7.5);
 const tiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
 tiles.once('tileload',()=>{realTiles=true;for(const g of geoLayers)g.remove();geoLayers=[];L.control.attribution({prefix:false,position:'bottomleft'}).addTo(map)});
 const layer=L.layerGroup().addTo(map);
@@ -344,12 +315,29 @@ map.on('click',e=>{if(picking){picked(e.latlng);return}select(null)});
 const pinIcon=(c)=>L.divIcon({className:'',iconSize:[0,0],html:`<div class="pin${sel===c.id?' sel':''}${isDone(c.id)?' done':''}"><i>${icon(c.cat)}</i></div>`});
 function draw(){
  layer.clearLayers();
- const arr=filtered(),groups=[];
- const R=map.getZoom()>=15?0:46;
- for(const c of arr){
-  const p=map.latLngToLayerPoint([c.lat,c.lng]);
-  const g=R&&c.id!==sel?groups.find(g=>!g.lock&&Math.abs(g.p.x-p.x)<R&&Math.abs(g.p.y-p.y)<R):null;
-  if(g)g.m.push(c);else groups.push({p,m:[c],lock:c.id===sel})}
+ const arr=filtered();
+ const zoom=map.getZoom();
+ const vb=map.getBounds().pad(0.08);
+ let vis=0;
+ for(const c of arr)if(vb.contains([c.lat,c.lng]))vis++;
+ const cell=zoom>=15?(vis>260?28:0):46;
+ const groups=[];
+ if(cell){
+  const buckets=new Map();
+  for(const c of arr){
+   if(c.id===sel){groups.push({m:[c],lock:true});continue}
+   if(!vb.contains([c.lat,c.lng]))continue;
+   const p=map.latLngToLayerPoint([c.lat,c.lng]);
+   const k=Math.floor(p.x/cell)+':'+Math.floor(p.y/cell);
+   let g=buckets.get(k);if(!g){g={m:[]};buckets.set(k,g)}g.m.push(c);
+  }
+  for(const g of buckets.values())groups.push(g);
+ }else{
+  for(const c of arr){
+   if(c.id!==sel&&!vb.contains([c.lat,c.lng]))continue;
+   groups.push({m:[c]});
+  }
+ }
  for(const g of groups){
   if(g.m.length===1){const c=g.m[0];
    const m=L.marker([c.lat,c.lng],{icon:pinIcon(c),zIndexOffset:sel===c.id?1000:0,keyboard:true,title:c.store});
@@ -391,7 +379,7 @@ function fsheet(){
  $('fbody').innerHTML=
   `<div class="fg"><b>카테고리</b><div class="opts">${op('cat','','전체',!d.cat)}${CATS.map(k=>op('cat',k.id,k.n,d.cat===k.id,icon(k.id))).join('')}</div></div>`+
   `<div class="fg"><b>채널</b><div class="opts">${op('ch','','전체',!d.ch.size)}${CH.map(k=>op('ch',k,k,d.ch.has(k))).join('')}</div></div>`+
-  ['within:모집 마감','ratio:경쟁률','slots:모집 인원'].map(s=>{const[k,t]=s.split(':');return `<div class="fg"><b>${t}</b><div class="opts">${OPT[k].map(([v,l])=>op(k,v,l,d[k]===v)).join('')}</div></div>`}).join('')+
+  ['within:모집 마감',...(all().some(c=>+c.slots>0)?['ratio:경쟁률','slots:모집 인원']:[])].map(s=>{const[k,t]=s.split(':');return `<div class="fg"><b>${t}</b><div class="opts">${OPT[k].map(([v,l])=>op(k,v,l,d[k]===v)).join('')}</div></div>`}).join('')+
   `<div class="fg"><b>신청한 곳</b><div class="opts">${op('hideDone','','전체',!d.hideDone)}${op('hideDone','1','신청한 곳 숨기기',d.hideDone)}</div></div>`+
   `<div class="fg"><b>찜</b><div class="opts">${op('onlyFav','','전체',!d.onlyFav)}${op('onlyFav','1','찜한 곳만',d.onlyFav)}</div></div>`+
   `<div class="fg"><b>진행 사이트</b><div class="opts">${op('platform','','전체',!d.platform)}${plats.map(p=>op('platform',p,p,d.platform===p)).join('')}</div></div>`;
@@ -408,12 +396,26 @@ $('fapply').onclick=()=>{F=draft;$('fscrim').classList.remove('on');select(null)
 $('fscrim').onclick=e=>{if(e.target===$('fscrim'))$('fscrim').classList.remove('on')};
 $('listfilter').onclick=openFilter;
 
-// 목록
+// 목록 (한 번에 80건씩 지연 렌더링)
+const PAGE=80;let listArr=[],listShown=0;
 function list(){
  const how=$('sort').value,o=base||me||map.getCenter();
- const arr=filtered().sort({dday:(a,b)=>dleft(a.end)-dleft(b.end),near:(a,b)=>dist(o,a)-dist(o,b),ratio:(a,b)=>ratio(a)-ratio(b),value:(a,b)=>(b.value||0)-(a.value||0)}[how]);
- $('lsub').textContent=`${arr.length}개${how==='near'?' · '+(base?'기준 위치':me?'내 위치':'지도 중심')+'에서':''}`;
- $('list').innerHTML=arr.length?arr.map(c=>item(c)).join(''):'<div class="empty"><b>조건에 맞는 체험단이 없어요</b>필터를 줄이거나 지도를 옮겨 보세요.</div>'}
+ listArr=filtered().sort({dday:(a,b)=>dleft(a.end)-dleft(b.end),near:(a,b)=>dist(o,a)-dist(o,b),ratio:(a,b)=>ratio(a)-ratio(b),value:(a,b)=>(b.value||0)-(a.value||0)}[how]);
+ listShown=0;const box=$('list');box.innerHTML='';
+ if(!listArr.length){
+  box.innerHTML=listState==='loading'?'<div class="empty"><b>공고를 불러오는 중…</b>잠시만 기다려 주세요.</div>':listState==='error'?'<div class="empty"><b>공고를 불러오지 못했어요</b>목록 화면을 닫고 다시 시도해 주세요.</div>':'<div class="empty"><b>조건에 맞는 체험단이 없어요</b>필터를 줄이거나 지도를 옮겨 보세요.</div>';
+  $('lsub').textContent='0개';return}
+ renderMore()}
+function renderMore(){
+ const box=$('list');const old=box.querySelector('#morewrap');if(old)old.remove();
+ const next=listArr.slice(listShown,listShown+PAGE);listShown+=next.length;
+ box.insertAdjacentHTML('beforeend',next.map(c=>item(c)).join(''));
+ const left=listArr.length-listShown;
+ if(left>0)box.insertAdjacentHTML('beforeend',`<div id="morewrap" style="padding:16px 0;display:flex;justify-content:center"><button class="btn" id="more">더 보기 (${left.toLocaleString('ko-KR')}개 남음)</button></div>`);
+ const how=$('sort').value;
+ $('lsub').textContent=`${listArr.length}개${how==='near'?' · '+(base?'기준 위치':me?'내 위치':'지도 중심')+'에서':''}${left>0?` · ${listShown}개 표시 중`:''}`}
+$('list').addEventListener('click',e=>{if(e.target.closest('#more'))renderMore()});
+$('plist').addEventListener('scroll',()=>{const p=$('plist');if(listShown<listArr.length&&p.scrollTop+p.clientHeight>p.scrollHeight-240)renderMore()},{passive:true});
 $('sort').onchange=list;
 $('listbtn').onclick=()=>{list();openPage('plist')};
 
@@ -436,10 +438,11 @@ function detail(id){
  const c=byId(id);if(!c)return;cur=id;
  const n=dleft(c.end),link=/^https?:\/\//i.test(c.link||'')?c.link:'';
  $('dhero').innerHTML=`<div>${icon(c.cat)}</div>`;
- $('dtop').innerHTML=`<div class="badges"><span class="b${n<=1?' hot':''}">${ddl(c.end)}</span><span class="b ch">${esc(c.ch)}</span><span class="b">${cat(c.cat).n}</span>${c.sample?'<span class="c">샘플</span>':''}</div><h2>[${esc(reg(c))}] ${esc(c.store)}</h2><div class="o">${esc(c.offer)}</div>`;
- const pd=parse(c.end);
- $('dinfo').innerHTML=`<dt>모집 마감</dt><dd>${pd.getMonth()+1}월 ${pd.getDate()}일까지 <small>${n<0?'마감됨':n===0?'오늘 마감':n+'일 남음'}</small></dd>
-  <dt>경쟁률</dt><dd>${ratio(c).toFixed(1)} : 1 <small>지원 ${+c.applied||0}명, 모집 ${+c.slots||0}명</small></dd>
+ $('dtop').innerHTML=`<div class="badges"><span class="b${n<=1?' hot':''}">${ddl(c.end)}</span><span class="b ch">${esc(c.ch)}</span><span class="b">${cat(c.cat).n}</span></div><h2>[${esc(reg(c))}] ${esc(c.store)}</h2><div class="o">${esc(c.offer)}</div>`;
+ const pd=c.end?parse(c.end):null;
+ $('dinfo').innerHTML=`<dt>모집 마감</dt><dd>${pd?`${pd.getMonth()+1}월 ${pd.getDate()}일까지 <small>${n<0?'마감됨':n===0?'오늘 마감':n+'일 남음'}</small>`:'마감일 미정'}</dd>
+  ${+c.slots>0?`<dt>경쟁률</dt><dd>${ratio(c).toFixed(1)} : 1 <small>지원 ${+c.applied||0}명, 모집 ${+c.slots||0}명</small></dd>`:''}
+  ${c.platform?`<dt>진행 사이트</dt><dd>${esc(c.platform)}</dd>`:''}
   ${c.value?`<dt>제공 금액</dt><dd>${won(c.value)} 상당</dd>`:''}
   ${c.mission?`<dt>미션</dt><dd>${esc(c.mission)}</dd>`:''}`;
  $('daddr').textContent=c.addr||reg(c);
@@ -448,7 +451,7 @@ function detail(id){
  const near=all().filter(x=>x.id!==c.id&&dleft(x.end)>=0).sort((a,b)=>dist(c,a)-dist(c,b)).slice(0,5);
  $('dnear').innerHTML=near.map(x=>item(x,true).replace('<span class="r">',`<span class="r">${kmt(dist(c,x))} · `)).join('');
  const plat=c.platform||'업체';
- $('dnote').textContent=`신청과 선정은 ${plat}에서 진행돼요.`+(c.sample?' 샘플 체험단이라 실제 공고가 아니에요.':'');
+ $('dnote').textContent=`신청과 선정은 ${plat}에서 진행돼요.`;
  const a=$('dapply');a.textContent=link?`${plat}에서 신청하기`:'신청 링크 없음';
  if(link){a.href=link;a.removeAttribute('aria-disabled')}else{a.removeAttribute('href');a.setAttribute('aria-disabled','true')}
  $('ddone').setAttribute('aria-pressed',isDone(id));$('dfav').setAttribute('aria-pressed',isFav(id));
@@ -458,7 +461,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('.item[data-id]')
 $('dapply').onclick=e=>{if(!$('dapply').getAttribute('href')){e.preventDefault();toast('이 체험단엔 신청 링크가 없어요')}};
 $('ddone').onclick=()=>{const on=!isDone(cur);mark(cur,{done:on});$('ddone').setAttribute('aria-pressed',on);toast(on?'신청 완료로 표시했어요':'신청 완료 표시를 지웠어요')};
 $('dfav').onclick=()=>{const on=!isFav(cur);mark(cur,{fav:on});$('dfav').setAttribute('aria-pressed',on);toast(on?'찜했어요':'찜을 풀었어요')};
-$('dshare').onclick=async()=>{const c=byId(cur);const t=`[${reg(c)}] ${c.store} · ${c.offer} · ${ddl(c.end)} (${c.end} 마감)${c.link?' '+c.link:''}`;
+$('dshare').onclick=async()=>{const c=byId(cur);const t=`[${reg(c)}] ${c.store} · ${c.offer} · ${ddl(c.end)}${c.end?` (${c.end} 마감)`:''}${c.link?' '+c.link:''}`;
  try{await navigator.clipboard.writeText(t);toast('공유할 문구를 복사했어요')}catch(e){toast('복사하지 못했어요')}};
 $('dedit').onclick=()=>edit(byId(cur));
 $('dbase').onclick=()=>{startPick('기준 위치로 쓸 곳을 지도에서 탭하세요','base')};
@@ -521,7 +524,7 @@ function mark(id,patch){
  refresh()}
 function refresh(){chips();draw();if(sel&&byId(sel))$('peekbody').innerHTML=item(byId(sel),false);if($('plist').classList.contains('on'))list()}
 
-addEventListener('claude:export',e=>e.detail.setRows('#list',filtered().map(c=>({'가게':c.store,'지역':reg(c),'제공':c.offer,'카테고리':cat(c.cat).n,'채널':c.ch,'마감':c.end,'지원':c.applied,'모집':c.slots,'제공 금액':c.value||'','진행 사이트':c.platform||'','링크':c.link||'','신청 완료':isDone(c.id)?'예':'','찜':isFav(c.id)?'예':'','샘플':c.sample?'예':''}))));
+addEventListener('claude:export',e=>e.detail.setRows('#list',filtered().map(c=>({'가게':c.store,'지역':reg(c),'제공':c.offer,'카테고리':cat(c.cat).n,'채널':c.ch,'마감':c.end,'지원':c.applied,'모집':c.slots,'제공 금액':c.value||'','진행 사이트':c.platform||'','링크':c.link||'','신청 완료':isDone(c.id)?'예':'','찜':isFav(c.id)?'예':''}))));
 
 const SUN=P('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),MOON=P('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>');
 let theme='light';try{theme=localStorage.getItem('chp.theme')||'light'}catch(e){}
@@ -530,6 +533,27 @@ $('themebtn').onclick=()=>{setTheme(theme==='dark'?'light':'dark');toast(theme==
 setTheme(theme);
 resetForm();showBase();refresh();
 Promise.all(['korea.json','seoul.json'].map(u=>fetch(u).then(r=>r.json()).catch(()=>null))).then(([k,s])=>{geoK=k;geoS=s;for(const c of all())delete c._r;drawBase();refresh()});
+async function loadListings(){
+ const bar=$('loadbar'),tx=$('loadtext'),btn=$('loadretry');
+ listState='loading';bar.classList.add('on');tx.textContent='공고 불러오는 중…';btn.hidden=true;
+ try{
+  const r=await fetch('./listings.json',{cache:'no-cache'});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const d=await r.json();
+  if(!Array.isArray(d))throw new Error('잘못된 형식');
+  LISTINGS=d.filter(c=>c&&c.id&&typeof c.lat==='number'&&typeof c.lng==='number').map(c=>({...c,sample:false}));
+  if(!LISTINGS.length)throw new Error('빈 목록');
+  listState='ready';bar.classList.remove('on');
+  $('platforms').innerHTML=[...new Set(all().map(c=>c.platform).filter(Boolean))].map(p=>`<option value="${esc(p)}">`).join('');
+  if(!base&&!me){try{map.fitBounds(L.latLngBounds(LISTINGS.map(c=>[c.lat,c.lng])),{padding:[30,30],maxZoom:9})}catch(e){}}
+  refresh();
+ }catch(e){
+  listState='error';tx.textContent='공고를 불러오지 못했어요. 네트워크를 확인한 뒤 다시 시도해 주세요.';btn.hidden=false;
+  if($('plist').classList.contains('on'))list();
+ }
+}
+$('loadretry').onclick=loadListings;
+loadListings();
 
 (async()=>{
  try{
